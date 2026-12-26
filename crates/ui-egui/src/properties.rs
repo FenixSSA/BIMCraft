@@ -7499,7 +7499,7 @@ impl BimApp {
                                                 "Vertical turns this column's heading on its side. Use schedule setting follows the Heading orientation in Appearance.",
                                             ));
                                             let current = match fields[i].heading_orientation {
-                                                None => "Use schedule setting",
+                                                None => msg!("Use schedule setting"),
                                                 Some(schedule::HeadingOrientation::Horizontal) => "Horizontal",
                                                 Some(schedule::HeadingOrientation::Vertical) => "Vertical",
                                             };
@@ -7508,7 +7508,7 @@ impl BimApp {
                                                 .width(180.0)
                                                 .show_ui(ui, |ui| {
                                                     for (value, label) in [
-                                                        (None, "Use schedule setting"),
+                                                        (None, msg!("Use schedule setting")),
                                                         (Some(schedule::HeadingOrientation::Horizontal), "Horizontal"),
                                                         (Some(schedule::HeadingOrientation::Vertical), "Vertical"),
                                                     ] {
@@ -7527,7 +7527,7 @@ impl BimApp {
                                                 "Vertical turns this column's cell text on its side. Use schedule setting follows the Cells orientation in Appearance.",
                                             ));
                                             let current = match fields[i].cell_orientation {
-                                                None => "Use schedule setting",
+                                                None => msg!("Use schedule setting"),
                                                 Some(schedule::HeadingOrientation::Horizontal) => "Horizontal",
                                                 Some(schedule::HeadingOrientation::Vertical) => "Vertical",
                                             };
@@ -7536,7 +7536,7 @@ impl BimApp {
                                                 .width(180.0)
                                                 .show_ui(ui, |ui| {
                                                     for (value, label) in [
-                                                        (None, "Use schedule setting"),
+                                                        (None, msg!("Use schedule setting")),
                                                         (Some(schedule::HeadingOrientation::Horizontal), "Horizontal"),
                                                         (Some(schedule::HeadingOrientation::Vertical), "Vertical"),
                                                     ] {
@@ -7641,20 +7641,20 @@ impl BimApp {
                                                 "Letters this column's heading as typed, in capitals or in lowercase on the sheet. Use schedule setting follows Heading > Case in Appearance.",
                                             ));
                                             let current = match fields[i].heading_case {
-                                                None => "Use schedule setting",
-                                                Some(schedule::TextCase::AsTyped) => "As typed",
-                                                Some(schedule::TextCase::Upper) => "Uppercase",
-                                                Some(schedule::TextCase::Lower) => "Lowercase",
+                                                None => msg!("Use schedule setting"),
+                                                Some(schedule::TextCase::AsTyped) => msg!("As typed"),
+                                                Some(schedule::TextCase::Upper) => msg!("Uppercase"),
+                                                Some(schedule::TextCase::Lower) => msg!("Lowercase"),
                                             };
                                             let c = ComboBox::from_id_salt(("schedule-field-heading-case", i))
                                                 .selected_text(t(current))
                                                 .width(180.0)
                                                 .show_ui(ui, |ui| {
                                                     for (value, label) in [
-                                                        (None, "Use schedule setting"),
-                                                        (Some(schedule::TextCase::AsTyped), "As typed"),
-                                                        (Some(schedule::TextCase::Upper), "Uppercase"),
-                                                        (Some(schedule::TextCase::Lower), "Lowercase"),
+                                                        (None, msg!("Use schedule setting")),
+                                                        (Some(schedule::TextCase::AsTyped), msg!("As typed")),
+                                                        (Some(schedule::TextCase::Upper), msg!("Uppercase")),
+                                                        (Some(schedule::TextCase::Lower), msg!("Lowercase")),
                                                     ] {
                                                         if ui
                                                             .selectable_label(fields[i].heading_case == value, t(label))
@@ -7673,20 +7673,20 @@ impl BimApp {
                                                 "Letters this column's cells as typed, in capitals or in lowercase on the sheet. Use schedule setting follows Cells > Case in Appearance.",
                                             ));
                                             let current = match fields[i].cell_case {
-                                                None => "Use schedule setting",
-                                                Some(schedule::TextCase::AsTyped) => "As typed",
-                                                Some(schedule::TextCase::Upper) => "Uppercase",
-                                                Some(schedule::TextCase::Lower) => "Lowercase",
+                                                None => msg!("Use schedule setting"),
+                                                Some(schedule::TextCase::AsTyped) => msg!("As typed"),
+                                                Some(schedule::TextCase::Upper) => msg!("Uppercase"),
+                                                Some(schedule::TextCase::Lower) => msg!("Lowercase"),
                                             };
                                             let c = ComboBox::from_id_salt(("schedule-field-cell-case", i))
                                                 .selected_text(t(current))
                                                 .width(180.0)
                                                 .show_ui(ui, |ui| {
                                                     for (value, label) in [
-                                                        (None, "Use schedule setting"),
-                                                        (Some(schedule::TextCase::AsTyped), "As typed"),
-                                                        (Some(schedule::TextCase::Upper), "Uppercase"),
-                                                        (Some(schedule::TextCase::Lower), "Lowercase"),
+                                                        (None, msg!("Use schedule setting")),
+                                                        (Some(schedule::TextCase::AsTyped), msg!("As typed")),
+                                                        (Some(schedule::TextCase::Upper), msg!("Uppercase")),
+                                                        (Some(schedule::TextCase::Lower), msg!("Lowercase")),
                                                     ] {
                                                         if ui.selectable_label(fields[i].cell_case == value, t(label)).clicked()
                                                             && fields[i].cell_case != value
@@ -7703,9 +7703,9 @@ impl BimApp {
                                                 "Left, centre or right for this column's cells. Use schedule setting follows the Cells alignment in Appearance.",
                                             ));
                                             let current = match fields[i].alignment {
-                                                None => "Use schedule setting",
+                                                None => msg!("Use schedule setting"),
                                                 Some(schedule::Alignment::Left) => "Left",
-                                                Some(schedule::Alignment::Center) => "Center",
+                                                Some(schedule::Alignment::Center) => msg!("Center"),
                                                 Some(schedule::Alignment::Right) => "Right",
                                             };
                                             let c = ComboBox::from_id_salt(("schedule-alignment", i))
@@ -7713,9 +7713,9 @@ impl BimApp {
                                                 .width(180.0)
                                                 .show_ui(ui, |ui| {
                                                     for (value, label) in [
-                                                        (None, "Use schedule setting"),
+                                                        (None, msg!("Use schedule setting")),
                                                         (Some(schedule::Alignment::Left), "Left"),
-                                                        (Some(schedule::Alignment::Center), "Center"),
+                                                        (Some(schedule::Alignment::Center), msg!("Center")),
                                                         (Some(schedule::Alignment::Right), "Right"),
                                                     ] {
                                                         if ui.selectable_label(fields[i].alignment == value, t(label)).clicked()
@@ -7733,7 +7733,7 @@ impl BimApp {
                                                 "Top, middle or bottom placement of this column's cell text. Use schedule setting follows the Cells vertical alignment in Appearance.",
                                             ));
                                             let current = match fields[i].vertical_alignment {
-                                                None => "Use schedule setting",
+                                                None => msg!("Use schedule setting"),
                                                 Some(schedule::VerticalAlignment::Top) => "Top",
                                                 Some(schedule::VerticalAlignment::Middle) => "Middle",
                                                 Some(schedule::VerticalAlignment::Bottom) => "Bottom",
@@ -7743,7 +7743,7 @@ impl BimApp {
                                                 .width(180.0)
                                                 .show_ui(ui, |ui| {
                                                     for (value, label) in [
-                                                        (None, "Use schedule setting"),
+                                                        (None, msg!("Use schedule setting")),
                                                         (Some(schedule::VerticalAlignment::Top), "Top"),
                                                         (Some(schedule::VerticalAlignment::Middle), "Middle"),
                                                         (Some(schedule::VerticalAlignment::Bottom), "Bottom"),
@@ -7761,9 +7761,9 @@ impl BimApp {
 
                                             let l = ui.label(t("Heading alignment"));
                                             let current = match fields[i].heading_alignment {
-                                                None => "Same as cells",
+                                                None => msg!("Same as cells"),
                                                 Some(schedule::Alignment::Left) => "Left",
-                                                Some(schedule::Alignment::Center) => "Center",
+                                                Some(schedule::Alignment::Center) => msg!("Center"),
                                                 Some(schedule::Alignment::Right) => "Right",
                                             };
                                             let c = ComboBox::from_id_salt(("schedule-heading-alignment", i))
@@ -7771,9 +7771,9 @@ impl BimApp {
                                                 .width(180.0)
                                                 .show_ui(ui, |ui| {
                                                     for (value, label) in [
-                                                        (None, "Same as cells"),
+                                                        (None, msg!("Same as cells")),
                                                         (Some(schedule::Alignment::Left), "Left"),
-                                                        (Some(schedule::Alignment::Center), "Center"),
+                                                        (Some(schedule::Alignment::Center), msg!("Center")),
                                                         (Some(schedule::Alignment::Right), "Right"),
                                                     ] {
                                                         if ui.selectable_label(fields[i].heading_alignment == value, t(label)).clicked()
@@ -7791,7 +7791,7 @@ impl BimApp {
                                                 "Top, middle or bottom placement of this column's heading. Use schedule setting follows Heading, then Cells, vertical alignment in Appearance.",
                                             ));
                                             let current = match fields[i].heading_vertical_alignment {
-                                                None => "Use schedule setting",
+                                                None => msg!("Use schedule setting"),
                                                 Some(schedule::VerticalAlignment::Top) => "Top",
                                                 Some(schedule::VerticalAlignment::Middle) => "Middle",
                                                 Some(schedule::VerticalAlignment::Bottom) => "Bottom",
@@ -7801,7 +7801,7 @@ impl BimApp {
                                                 .width(180.0)
                                                 .show_ui(ui, |ui| {
                                                     for (value, label) in [
-                                                        (None, "Use schedule setting"),
+                                                        (None, msg!("Use schedule setting")),
                                                         (Some(schedule::VerticalAlignment::Top), "Top"),
                                                         (Some(schedule::VerticalAlignment::Middle), "Middle"),
                                                         (Some(schedule::VerticalAlignment::Bottom), "Bottom"),
@@ -7889,9 +7889,9 @@ impl BimApp {
                                             let selected = if fields[i].total {
                                                 "Calculate totals"
                                             } else if fields[i].middle {
-                                                "Calculate middle"
+                                                msg!("Calculate middle")
                                             } else {
-                                                "No calculation"
+                                                msg!("No calculation")
                                             };
                                             ui.add_enabled_ui(numeric, |ui| {
                                                 let c = ComboBox::from_id_salt(("schedule-calculation", i))
@@ -7899,9 +7899,9 @@ impl BimApp {
                                                     .width(180.0)
                                                     .show_ui(ui, |ui| {
                                                         for (mode, label) in [
-                                                            (0, "No calculation"),
+                                                            (0, msg!("No calculation")),
                                                             (1, "Calculate totals"),
-                                                            (2, "Calculate middle"),
+                                                            (2, msg!("Calculate middle")),
                                                         ] {
                                                             let chosen = match mode {
                                                                 0 => !fields[i].total && !fields[i].middle,
@@ -7929,8 +7929,8 @@ impl BimApp {
                                             };
                                             let mode_label = match mode {
                                                 0 => "Use project settings",
-                                                1 => "Display as <varies>",
-                                                _ => "Display custom text",
+                                                1 => msg!("Display as <varies>"),
+                                                _ => msg!("Display custom text"),
                                             };
                                             let c = ComboBox::from_id_salt(("schedule-varies", i))
                                                 .selected_text(t(mode_label))
@@ -7938,8 +7938,8 @@ impl BimApp {
                                                 .show_ui(ui, |ui| {
                                                     for (m, label) in [
                                                         (0, "Use project settings"),
-                                                        (1, "Display as <varies>"),
-                                                        (2, "Display custom text"),
+                                                        (1, msg!("Display as <varies>")),
+                                                        (2, msg!("Display custom text")),
                                                     ] {
                                                         if ui.selectable_label(mode == m, t(label)).clicked() && m != mode {
                                                             fields[i].varies = match m {
@@ -8210,8 +8210,8 @@ impl BimApp {
                         // Appearance's sub-tabs: Styles (text zones and named styles), Table (sizes only) and Lines (the
                         // table's rules and the title's border lines).
                         ui.horizontal(|ui| {
-                            for (tab, label) in [(0, "Styles"), (1, "Table"), (2, "Lines")] {
-                                if ui.selectable_label(d.appearance_tab == tab, t(label)).clicked() {
+                            for (tab, label) in [(0, t("Styles")), (1, lang::tc("schedule", "Table")), (2, t("Lines"))] {
+                                if ui.selectable_label(d.appearance_tab == tab, label).clicked() {
                                     d.appearance_tab = tab;
                                 }
                             }
@@ -8279,7 +8279,7 @@ impl BimApp {
                                 });
                                 ui.add_space(6.0);
                                 ui.horizontal(|ui| {
-                                    for (z, label) in [(0, "Title"), (1, "Heading"), (2, "Cells"), (3, "Totals")] {
+                                    for (z, label) in [(0, "Title"), (1, "Heading"), (2, msg!("Cells")), (3, msg!("Totals"))] {
                                         if ui.selectable_label(d.zone == z, t(label)).clicked() {
                                             d.zone = z;
                                         }
@@ -8353,7 +8353,7 @@ impl BimApp {
                                         let effective = style.alignment.or(legacy_title_alignment).unwrap_or(default_align);
                                         let current = match effective {
                                             schedule::Alignment::Left => "Left",
-                                            schedule::Alignment::Center => "Center",
+                                            schedule::Alignment::Center => msg!("Center"),
                                             schedule::Alignment::Right => "Right",
                                         };
                                         let c = ComboBox::from_id_salt("schedule-zone-alignment")
@@ -8362,7 +8362,7 @@ impl BimApp {
                                             .show_ui(ui, |ui| {
                                                 for (value, label) in [
                                                     (schedule::Alignment::Left, "Left"),
-                                                    (schedule::Alignment::Center, "Center"),
+                                                    (schedule::Alignment::Center, msg!("Center")),
                                                     (schedule::Alignment::Right, "Right"),
                                                 ] {
                                                     if ui.selectable_label(effective == value, t(label)).clicked()
@@ -8444,18 +8444,18 @@ impl BimApp {
                                             .or(if zone == schedule::Zone::Heading { legacy_heading_case } else { None })
                                             .unwrap_or_default();
                                         let current = match effective_case {
-                                            schedule::TextCase::AsTyped => "As typed",
-                                            schedule::TextCase::Upper => "Uppercase",
-                                            schedule::TextCase::Lower => "Lowercase",
+                                            schedule::TextCase::AsTyped => msg!("As typed"),
+                                            schedule::TextCase::Upper => msg!("Uppercase"),
+                                            schedule::TextCase::Lower => msg!("Lowercase"),
                                         };
                                         let c = ComboBox::from_id_salt(("schedule-zone-case", zone_id))
                                             .selected_text(t(current))
                                             .width(180.0)
                                             .show_ui(ui, |ui| {
                                                 for (value, label) in [
-                                                    (schedule::TextCase::AsTyped, "As typed"),
-                                                    (schedule::TextCase::Upper, "Uppercase"),
-                                                    (schedule::TextCase::Lower, "Lowercase"),
+                                                    (schedule::TextCase::AsTyped, msg!("As typed")),
+                                                    (schedule::TextCase::Upper, msg!("Uppercase")),
+                                                    (schedule::TextCase::Lower, msg!("Lowercase")),
                                                 ] {
                                                     if ui.selectable_label(effective_case == value, t(label)).clicked()
                                                         && style.case != Some(value)
@@ -8687,36 +8687,36 @@ impl BimApp {
                                     for (r, label, tip) in [
                                         (
                                             0,
-                                            "Frame",
-                                            "The border around the heading, cells and totals below the title. Its bottom, left and right lines can be switched on or off below; its top line is the Title's bottom line.",
+                                            lang::tc("schedule", "Frame"),
+                                            msg!("The border around the heading, cells and totals below the title. Its bottom, left and right lines can be switched on or off below; its top line is the Title's bottom line."),
                                         ),
                                         (
                                             1,
-                                            "Title",
-                                            "The line under the title. Its top, left and right border lines can be switched off below.",
+                                            t("Title"),
+                                            msg!("The line under the title. Its top, left and right border lines can be switched off below."),
                                         ),
-                                        (2, "Header", "The line under the column headings."),
-                                        (3, "Rows", "The lines between body rows."),
-                                        (4, "Columns", "The lines between columns."),
+                                        (2, lang::tc("schedule", "Header"), msg!("The line under the column headings.")),
+                                        (3, t("Rows"), msg!("The lines between body rows.")),
+                                        (4, t("Columns"), msg!("The lines between columns.")),
                                         (
                                             5,
-                                            "Totals",
-                                            "The line above the totals row. It appears only when a field has Calculation set to Calculate totals.",
+                                            t("Totals"),
+                                            msg!("The line above the totals row. It appears only when a field has Calculation set to Calculate totals."),
                                         ),
                                     ] {
-                                        if ui.selectable_label(d.rule == r, t(label)).on_hover_text(t(tip)).clicked() {
+                                        if ui.selectable_label(d.rule == r, label).on_hover_text(t(tip)).clicked() {
                                             d.rule = r;
                                         }
                                     }
                                 });
                                 let description = match d.rule {
-                                    0 => "The border around the heading, cells and totals below the title. Its bottom, left and right lines can be switched on or off below; its top line is the Title's bottom line.",
-                                    1 => "The line under the title. Its top, left and right border lines can be switched off below.",
-                                    2 => "The line under the column headings.",
-                                    3 => "The lines between body rows.",
-                                    4 => "The lines between columns.",
+                                    0 => msg!("The border around the heading, cells and totals below the title. Its bottom, left and right lines can be switched on or off below; its top line is the Title's bottom line."),
+                                    1 => msg!("The line under the title. Its top, left and right border lines can be switched off below."),
+                                    2 => msg!("The line under the column headings."),
+                                    3 => msg!("The lines between body rows."),
+                                    4 => msg!("The lines between columns."),
                                     _ => {
-                                        "The line above the totals row. It appears only when a field has Calculation set to Calculate totals."
+                                        msg!("The line above the totals row. It appears only when a field has Calculation set to Calculate totals.")
                                     }
                                 };
                                 ui.label(RichText::new(t(description)).weak());
@@ -8834,13 +8834,13 @@ impl BimApp {
                         ui.separator();
                         let (reset_label, reset_tip) = match d.appearance_tab {
                             0 => (
-                                "Reset Styles",
-                                "Resets the style of the zone picked (Title, Heading, Cells or Totals) only, its text type, orientation, alignment, vertical alignment, case and background, leaving the other zones and the Default Text Type as they are.",
+                                msg!("Reset Styles"),
+                                msg!("Resets the style of the zone picked (Title, Heading, Cells or Totals) only, its text type, orientation, alignment, vertical alignment, case and background, leaving the other zones and the Default Text Type as they are."),
                             ),
-                            1 => ("Reset Table", "Resets the five row heights and cell padding."),
+                            1 => (msg!("Reset Table"), msg!("Resets the five row heights and cell padding.")),
                             _ => (
-                                "Reset Lines",
-                                "Resets all line rules, the frame and title border lines and the fallback border line style and width.",
+                                msg!("Reset Lines"),
+                                msg!("Resets all line rules, the frame and title border lines and the fallback border line style and width."),
                             ),
                         };
                         if ui.button(t(reset_label)).on_hover_text(t(reset_tip)).clicked() {
