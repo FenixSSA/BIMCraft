@@ -269,8 +269,12 @@ fn main() -> ExitCode {
         .with_inner_size(window.size.unwrap_or([1440.0, 900.0]))
         .with_maximized(window.maximized)
         .with_min_inner_size(bimcraft_ui_egui::window::MIN_SIZE);
-    // The logo, for the title bar and the taskbar.
-    if let Ok(icon) = eframe::icon_data::from_png_bytes(include_bytes!("../../../assets/app-icon/bimcraft-256.png")) {
+    // eframe replaces the bundle icon in the macOS Dock, so use the same inset artwork as the .icns.
+    #[cfg(target_os = "macos")]
+    let icon_png = include_bytes!("../../../assets/app-icon/bimcraft-macos-1024.png");
+    #[cfg(not(target_os = "macos"))]
+    let icon_png = include_bytes!("../../../assets/app-icon/bimcraft-256.png");
+    if let Ok(icon) = eframe::icon_data::from_png_bytes(icon_png) {
         viewport = viewport.with_icon(icon);
     }
     let mut options = eframe::NativeOptions { viewport, centered: true, ..Default::default() };
