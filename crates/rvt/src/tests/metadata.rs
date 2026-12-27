@@ -39,6 +39,24 @@ fn basic_file_info_without_a_username_has_none_and_an_older_release_is_read_from
 }
 
 #[test]
+fn basic_file_info_reads_format_after_a_revit_server_path() {
+    let block =
+        "Worksharing: Enabled\r\nCentral Model Path: \r\nRSN://example.invalid/Проект.rvtFormat: 2027\r\nBuild: 20260101_0000(x64)\r\n";
+    for offset in [8, 9] {
+        let mut bytes = vec![0; offset];
+        bytes.extend(block.encode_utf16().flat_map(u16::to_le_bytes));
+        let info = crate::info::BasicFileInfo::parse(&bytes).unwrap();
+        assert_eq!(info.release, 2027);
+        assert_eq!(info.property("Format"), Some("2027"));
+        assert_eq!(info.build.as_deref(), Some("20260101_0000(x64)"));
+    }
+
+    let ordinary_value = block.replace("RSN://", "Last Save Path: RSN://");
+    let bytes: Vec<_> = ordinary_value.encode_utf16().flat_map(u16::to_le_bytes).collect();
+    assert!(crate::info::BasicFileInfo::parse(&bytes).is_err());
+}
+
+#[test]
 fn basic_file_info_that_is_not_what_revit_writes_is_an_error_that_says_so() {
     for bytes in [Vec::new(), vec![0u8; 100], b"just some text".to_vec(), noise(5000)] {
         let e = crate::info::BasicFileInfo::parse(&bytes).unwrap_err();

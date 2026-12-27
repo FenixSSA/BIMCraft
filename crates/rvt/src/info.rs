@@ -124,6 +124,13 @@ fn line(raw: &[u8]) -> Option<(String, String)> {
     let value = match after {
         [] => &[][..],
         [b' ', 0, rest @ ..] => rest,
+        // A Revit Server URI can occupy its own line with the Format field appended directly after the file extension.
+        _ if key == "RSN" => {
+            let embedded = String::from_utf16(&units).ok()?;
+            let (path, release) = embedded.rsplit_once(".rvtFormat: ")?;
+            return (path.starts_with("RSN://") && release.len() == 4 && year(release).is_some())
+                .then(|| ("Format".to_string(), release.to_string()));
+        }
         _ => return None,
     };
     // The stream's last line ends in a narrow CR LF where the others end in wide ones.
