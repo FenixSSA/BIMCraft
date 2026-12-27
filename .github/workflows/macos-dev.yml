@@ -1,0 +1,45 @@
+name: macOS Dev CI
+
+on:
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_BUILD_JOBS: "6"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  checks:
+    name: Format, translations and Clippy
+    runs-on: [self-hosted, macOS, ARM64, bimcraft-dev]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Find Rust
+        run: echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Format
+        run: cargo +1.95.0 fmt --check
+      - name: Translation catalogs
+        run: cargo +1.95.0 i18n check
+      - name: Clippy
+        run: cargo +1.95.0 clippy --locked --config ci/fast-build.toml --workspace --all-targets -- -D warnings
+
+  smoke:
+    name: Start page smoke and Apple Silicon build
+    runs-on: [self-hosted, macOS, ARM64, bimcraft-dev]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Find Rust
+        run: echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Start page tests
+        run: cargo +1.95.0 test --locked --config ci/fast-build.toml -p bimcraft-ui-egui --lib "start::"
+      - name: Build the desktop app
+        run: cargo +1.95.0 build --locked --config ci/fast-build.toml -p bimcraft
