@@ -525,8 +525,9 @@ them is drawn, the far edges of each plane and its head (`Orbit::select`, drawn 
 inside, from the right what it touches, by where the model is rather than what's in front, so what's behind is boxed too. What is drawn as lines (a component's model lines, a ground's contours)
 is boxed by them, as the section box leaves them.
 
-On macOS, a two-finger scroll pans the drawing or the 3D view. Shift with the same gesture orbits the 3D view about its
-target while keeping its zoom. In a 2D view, Shift keeps the gesture as a pan. A pinch still zooms, and a mouse wheel with
+On macOS, a two-finger scroll pans the drawing or the 3D view. Shift with the same gesture orbits the 3D view about the centre
+of the selection when that centre is on screen, or about the camera's target otherwise. The zoom stays fixed. In a 2D view,
+Shift keeps the gesture as a pan. A pinch still zooms, and a mouse wheel with
 line steps and the middle-button gestures keep their existing actions. The window uses the backend's precise scroll events,
 which some mice can also send. Momentum continues a pan, and an orbit stops when the fingers lift. A gesture on an
 inactive floating view does not switch away from an active drawing tool.

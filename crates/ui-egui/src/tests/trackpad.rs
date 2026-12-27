@@ -100,6 +100,35 @@ fn trackpad_pans_and_with_shift_orbits_3d_at_the_same_scale() {
 }
 
 #[test]
+fn shift_trackpad_orbit_keeps_the_selected_wall_in_place() {
+    let mut h = app(BOX);
+    press(&mut h, "Default 3D View");
+    let wall = *h.state().session.model.elements.iter().find(|(_, element)| element.category() == "wall").unwrap().0;
+    let scene = bimcraft_core::view3d::Scene::new(&h.state().session.model);
+    let (lo, hi) = scene.extent_of(&[wall]).unwrap();
+    let middle = std::array::from_fn(|i| (lo[i] + hi[i]) / 2.0);
+    let at = h.state().orbit.rect.center();
+    h.hover_at(at);
+    h.state_mut().selection = vec![wall];
+    h.run();
+
+    let before = h.state().screen3(middle);
+    let camera = h.state().orbit.camera.unwrap();
+    assert!((before - at).length() > 15.0, "the wall is away from the original orbit centre");
+    scroll(&mut h, vec2(45.0, 14.0), MouseWheelSource::Trackpad, Modifiers::SHIFT);
+    let after = h.state().orbit.camera.unwrap();
+    assert!((after.azimuth - camera.azimuth).abs() > 10.0);
+    assert_eq!(after.scale, camera.scale);
+    assert!((h.state().screen3(middle) - before).length() < 1.0, "the selected wall stays on the same pixel");
+    assert_eq!(h.state().selection, vec![wall]);
+
+    h.state_mut().selection.clear();
+    h.run();
+    scroll(&mut h, vec2(45.0, 14.0), MouseWheelSource::Trackpad, Modifiers::SHIFT);
+    assert_eq!(h.state().orbit.camera.unwrap().target, after.target, "an empty selection turns about the current target");
+}
+
+#[test]
 fn trackpad_does_not_change_the_active_view_during_a_wall_chain() {
     let mut h = app(BOX);
     let plan = h.state().sheet;

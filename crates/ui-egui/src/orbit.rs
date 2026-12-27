@@ -740,8 +740,7 @@ pub struct Orbit {
     drag: Option<(bool, Pos2, Option<P3>)>,
     /// Whether the last touch scroll in this view panned and may continue with macOS momentum.
     trackpad_panned: bool,
-    /// What an orbit turns about rather than the point under the pointer: the middle of what is selected, set by the view
-    /// for the frame a drag begins in (`Scene::orbit_pivot`), none while nothing selected is in the picture.
+    /// The visible selection's centre (`Scene::orbit_pivot`), set by the view for a new drag or a trackpad turn.
     pub(crate) about: Option<P3>,
     /// A selection box being dragged with Shift and the primary button: where it began.
     pub(crate) select: Option<Pos2>,
@@ -2008,7 +2007,8 @@ impl Orbit {
                 cam = cam.pan(input.px(at), input.px(at + pan));
             }
             if scroll.turn != egui::Vec2::ZERO {
-                cam = cam.orbit(-f64::from(scroll.turn.x) * 0.4, f64::from(scroll.turn.y) * 0.4);
+                let pivot = self.about.unwrap_or(cam.target);
+                cam = cam.orbit_about(-f64::from(scroll.turn.x) * 0.4, f64::from(scroll.turn.y) * 0.4, pivot);
             }
             if pan != egui::Vec2::ZERO || scroll.turn != egui::Vec2::ZERO {
                 ui.ctx().request_repaint();
@@ -3162,8 +3162,8 @@ impl BimApp {
                 ui.ctx().request_repaint();
             }
         }
-        // An orbit begun with something selected turns about it: asked as the drag begins, and forgotten once no drag is on.
-        if response.drag_started() {
+        // A drag captures the selection's centre when it begins. Trackpad turns use the current selection.
+        if response.drag_started() || input.scroll.turn != egui::Vec2::ZERO {
             o.about = scene.orbit_pivot(&cam, &self.selection);
         } else if !response.dragged() {
             o.about = None;
