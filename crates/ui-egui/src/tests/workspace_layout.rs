@@ -45,6 +45,64 @@ fn the_long_russian_browser_title_leaves_room_for_the_header_buttons() {
     screenshot(&mut h, "browser-title.png");
 }
 
+#[test]
+fn the_browser_splitter_resizes_long_nested_russian_rows() {
+    let mut h = app(BOX);
+    h.set_size(vec2(1280.0, 1020.0));
+    h.state_mut().lang = crate::lang::Lang::Russian;
+    h.state_mut().compact = false;
+    let folder = "Строение 2 · Архитектурные планы всех этажей";
+    let view = "Строение 2 · Этаж 3 · Правое крыло и центр";
+    let id = h.state_mut().run("duplicate_view", json!({"view": 100000, "name": view})).unwrap()["id"].as_u64().unwrap() as Id;
+    h.state_mut().run("browser_organization", json!({"mode": "folders"})).unwrap();
+    let created = h.state_mut().run("browser_folder", json!({"tree":"views", "name":folder, "in":"Floor Plans"})).unwrap();
+    h.state_mut().run("browser_move", json!({"tree":"views", "views":[id], "to":created["folder"]})).unwrap();
+    h.state_mut().browser_find = "Правое крыло".to_string();
+    h.run();
+    h.run();
+
+    let original = panel_rect(&h, "left");
+    // The hit strip spans both sides of the edge. Press on its dock side so the canvas does not get the press first.
+    let splitter = |rect: Rect| pos2(rect.right() - 2.0, rect.bottom() - 45.0);
+    h.hover_at(splitter(original));
+    h.run();
+    assert_eq!(h.output().platform_output.cursor_icon, egui::CursorIcon::ResizeHorizontal, "the splitter owns the pointer");
+    drag_screen(&mut h, splitter(original), splitter(original) - vec2(135.0, 0.0), PointerButton::Primary);
+    h.run_steps(3);
+    let narrow = panel_rect(&h, "left");
+    assert!(narrow.width() <= 175.0, "splitter moved from {original:?} to {narrow:?}");
+    let group = h.get_by_label(folder).rect();
+    let rows: Vec<_> = h.get_all_by_label(view).map(|node| node.rect()).collect();
+    let row = rows.iter().copied().filter(|rect| narrow.contains_rect(*rect)).max_by(|a, b| a.left().total_cmp(&b.left()));
+    screenshot(&mut h, "browser-rows-narrow.png");
+    let row = row.unwrap_or_else(|| panic!("none of the matching rows {rows:?} are within {narrow:?}"));
+    assert!(narrow.contains_rect(group), "folder {group:?} must fit in {narrow:?}");
+    fn text_matches(shape: &Shape, full: &str, elided: bool) -> bool {
+        match shape {
+            Shape::Text(text) => text.galley.text() == full && text.galley.elided == elided,
+            Shape::Vec(shapes) => shapes.iter().any(|shape| text_matches(shape, full, elided)),
+            _ => false,
+        }
+    }
+    let shows = |h: &Harness<BimApp>, full: &str, elided| h.output().shapes.iter().any(|shape| text_matches(&shape.shape, full, elided));
+    assert!(shows(&h, view, true) && shows(&h, folder, true), "the row and its folder are shortened");
+    h.hover_at(row.center());
+    h.run_steps(5);
+    assert!(shows(&h, view, false), "the tooltip contains the full name");
+    screenshot(&mut h, "browser-rows-tooltip.png");
+    click_at(&mut h, row.center());
+    assert_eq!(h.state().browser_sel, [crate::browser::BrowserSel::View(crate::browser::Pick::View(Sheet::Plan(id)))]);
+    let memory = h.ctx.memory(Clone::clone);
+    let mut restored = app(BOX);
+    restored.ctx.memory_mut(|old| *old = memory);
+    restored.run_steps(3);
+    assert!((panel_rect(&restored, "left").width() - narrow.width()).abs() < 4.0, "the persisted width restores");
+    drag_screen(&mut h, splitter(narrow), splitter(narrow) + vec2(245.0, 0.0), PointerButton::Primary);
+    h.run_steps(3);
+    screenshot(&mut h, "browser-rows-wide.png");
+    assert!(panel_rect(&h, "left").width() >= 380.0 && shows(&h, view, false), "the full row returns after widening");
+}
+
 fn open_tabs(h: &mut Harness<BimApp>, count: usize) -> Vec<Sheet> {
     let mut sheets = vec![Sheet::Plan(100000)];
     for i in 1..count {

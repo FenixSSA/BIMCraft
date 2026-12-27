@@ -7,7 +7,9 @@ The Project Browser (`browser.rs`) builds its tree as `Node`s and draws it throu
 Its views, sheets and schedules come from the core's organization (`bimcraft_core::browser::organize`, the
 [organization](#the-project-browsers-organization) below): `row_leaf` turns each of the core's rows into a `Node`. A row is
 drawn by `browser::tree_row`, not egui's selectable label, which pads an unhovered row one stroke less than a hovered one and
-so moved its name as the pointer came over it; the row's icon goes in front of its name, muted while what it stands for is on
+so moved its name as the pointer came over it. The row and its group headers take the panel's available width after indentation.
+Names that do not fit stay on one line with an ellipsis and show the full name on hover. Search still matches the full name.
+The row's icon goes in front of its name, muted while what it stands for is on
 no sheet and in the accent once it is (`browser::on_sheet`). A sheet has no icon but a `+` (`paint_plus`) that unfolds the
 views and schedules placed on it (`browser::placed`), then what is drawn on it in 2D (`browser::drawn_on`: its tables, then its
 notes, symbols, regions and detail lines; not its title block); a double click on a view opens it, not the sheet, and a click on

@@ -618,15 +618,22 @@ impl BimApp {
     /// One tab a kind, its icon, and the one in force named too, so they fit a narrow palette.
     fn browser_tabs(&mut self, ui: &mut Ui) {
         ui.horizontal(|ui| {
-            ui.spacing_mut().item_spacing.x = 2.0;
+            let gap = 2.0;
+            ui.spacing_mut().item_spacing.x = gap;
+            let tabs = Tab::ALL.len() as f32;
+            let room = ui.available_width() - gap * (tabs - 1.0);
+            let icon_width = (room / tabs).clamp(0.0, 26.0);
+            let name_room = (room - icon_width * tabs).max(0.0);
             for tab in Tab::ALL {
                 let on = self.browser_tab == tab;
                 let name = t(tab.name());
                 // Named apart from the ribbon's Schedules and the tree's Families, for screen readers and tests.
                 let what = tf("List {}", &[name]);
                 let font = TextStyle::Small.resolve(ui.style()).clone();
-                let text = (on && !crate::style::archicad()).then(|| ui.painter().layout_no_wrap(name.to_string(), font, pal().text));
-                let width = 26.0 + text.as_ref().map_or(0.0, |g| g.size().x + 6.0);
+                let text = (on && !crate::style::archicad() && name_room > 0.0)
+                    .then(|| ui.painter().layout_no_wrap(name.to_string(), font, pal().text))
+                    .filter(|g| g.size().x + 6.0 <= name_room);
+                let width = icon_width + text.as_ref().map_or(0.0, |g| g.size().x + 6.0);
                 let sense = if tab.ready() { Sense::click() } else { Sense::hover() };
                 let (rect, r) = ui.allocate_exact_size(vec2(width, 24.0), sense);
                 r.widget_info(|| WidgetInfo::selected(Role::Button, tab.ready(), on, &what));
@@ -647,10 +654,11 @@ impl BimApp {
                     (false, true) => pal().icon,
                     (false, false) => pal().muted.gamma_multiply(0.6),
                 };
-                let icon = Rect::from_center_size(rect.left_center() + vec2(13.0, 0.0), vec2(16.0, 16.0));
+                let icon_size = (icon_width - 2.0).clamp(0.0, 16.0);
+                let icon = Rect::from_center_size(rect.left_center() + vec2(icon_width / 2.0, 0.0), vec2(icon_size, icon_size));
                 icons::paint(p, tab.icon(), icon, ink);
                 if let Some(g) = text {
-                    p.galley(rect.left_center() + vec2(24.0, -g.size().y / 2.0), g, pal().accent_ink);
+                    p.galley(rect.left_center() + vec2(icon_width - 2.0, -g.size().y / 2.0), g, pal().accent_ink);
                 }
                 let r = if tab.ready() { r.on_hover_text(&what) } else { r.on_hover_text(t("Coming in a later version")) };
                 if r.clicked() {
@@ -723,7 +731,7 @@ impl BimApp {
             |ui: &Ui| ui.input(|i| i.pointer.primary_clicked() && i.pointer.interact_pos().is_some_and(|p| tree_rect.contains(p)));
         if shown.is_empty() {
             let note = if words.is_empty() { t("Nothing here yet.") } else { t("Nothing matches the search.") };
-            ui.label(egui::RichText::new(note).color(pal().muted));
+            ui.add(egui::Label::new(egui::RichText::new(note).color(pal().muted)).truncate());
             if clicked_empty(ui) {
                 self.browser_sel.clear();
                 self.browser_picked.clear();
@@ -893,7 +901,10 @@ impl BimApp {
             });
             r
         } else {
-            let mut header = CollapsingHeader::new(text).id_salt(("browser", &path)).default_open(node.open);
+            let mut header = CollapsingHeader::new(text.clone())
+                .id_salt(("browser", &path))
+                .wrap_mode(egui::TextWrapMode::Truncate)
+                .default_open(node.open);
             if on_path || !words.is_empty() {
                 header = header.open(Some(true));
             } else if let Some(open) = self.browser_fold {
@@ -904,7 +915,14 @@ impl BimApp {
                     self.browser_node(ui, kid, &left, &path, act, click, moves);
                 }
             });
-            shown.header_response
+            let response = shown.header_response;
+            let spacing = ui.spacing();
+            let room = (response.rect.width() - spacing.indent - spacing.button_padding.x).max(0.0);
+            if response.hovered() && text.into_galley(ui, Some(egui::TextWrapMode::Truncate), room, TextStyle::Button).elided {
+                response.on_hover_text(&node.label)
+            } else {
+                response
+            }
         };
         if reveal {
             if self.browser_scroll {
@@ -2449,15 +2467,16 @@ fn tree_row(
 ) -> egui::Response {
     let pad = ui.spacing().button_padding.x;
     let room = if icon.is_some() { ICON + 4.0 } else { 0.0 };
-    let galley = text.into_galley(ui, Some(egui::TextWrapMode::Extend), f32::INFINITY, TextStyle::Body);
+    let text_width = (width - 2.0 * pad - room).max(0.0);
+    let galley = text.into_galley(ui, Some(egui::TextWrapMode::Truncate), text_width, TextStyle::Body);
     // As tall as egui's selectable label was, `interact_size` high, so the tree keeps its density.
     let height = ui.spacing().interact_size.y.max(galley.size().y);
-    let size = vec2((pad * 2.0 + room + galley.size().x).max(width), height);
-    let (rect, r) = ui.allocate_exact_size(size, sense);
-    let label = galley.text().to_string();
-    r.widget_info(|| WidgetInfo::selected(egui::Role::Button, ui.is_enabled(), on, &label));
+    let (rect, r) = ui.allocate_exact_size(vec2(width, height), sense);
+    let label = galley.text();
+    r.widget_info(|| WidgetInfo::selected(egui::Role::Button, ui.is_enabled(), on, label));
+    let r = if galley.elided { r.on_hover_text(label) } else { r };
     if ui.is_rect_visible(rect) {
-        let p = ui.painter();
+        let p = ui.painter_at(rect);
         let hovered = r.hovered() || r.highlighted();
         let fill = if on {
             ui.visuals().selection.bg_fill
@@ -2473,7 +2492,7 @@ fn tree_row(
         }
         let mut x = rect.left() + pad;
         if let Some((icon, ink)) = icon {
-            icons::paint(p, icon, Rect::from_center_size(egui::pos2(x + ICON / 2.0, rect.center().y), vec2(ICON, ICON)), ink);
+            icons::paint(&p, icon, Rect::from_center_size(egui::pos2(x + ICON / 2.0, rect.center().y), vec2(ICON, ICON)), ink);
             x += room;
         }
         let ink = if on { ui.visuals().selection.stroke.color } else { ui.visuals().text_color() };
