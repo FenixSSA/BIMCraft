@@ -315,10 +315,10 @@ impl BimApp {
                         if wide {
                             ui.horizontal_top(|ui| {
                                 ui.vertical(|ui| {
-                                    ui.set_width(260.0);
+                                    ui.set_width(280.0);
                                     self.start_actions(ui, &mut click);
                                 });
-                                ui.add_space(36.0);
+                                ui.add_space(16.0);
                                 ui.vertical(|ui| self.start_recent(ui, &mut click));
                             });
                         } else {
@@ -605,7 +605,17 @@ fn heading(ui: &mut Ui, text: &str) {
 /// A big button: an icon in a disc, a title, what it does and its shortcut.
 fn action(ui: &mut Ui, icon: Icon, title: &str, hint: &str, keys: &str) -> Response {
     let title = t(title).to_string();
-    let (rect, r) = ui.allocate_exact_size(vec2(ui.available_width(), 72.0), Sense::click());
+    let hint = t(hint);
+    let width = ui.available_width();
+    let text_left = 70.0;
+    let text_right = 8.0;
+    let font = FontId::proportional(12.0);
+    let line_height = ui.fonts_mut(|fonts| fonts.row_height(&font));
+    let wrapped = ui.painter().layout(hint.to_string(), font, pal().muted, width - text_left - text_right);
+    let extra_lines = (wrapped.size().y - line_height).max(0.0);
+    // Two hint lines fit the usual card height. Give longer translations the space they need.
+    let height = 72.0 + (extra_lines - line_height).max(0.0);
+    let (rect, r) = ui.allocate_exact_size(vec2(width, height), Sense::click());
     r.widget_info(|| WidgetInfo::labeled(Role::Button, true, &title));
     let hot = r.hovered() || r.has_focus();
     let p = ui.painter();
@@ -617,15 +627,15 @@ fn action(ui: &mut Ui, icon: Icon, title: &str, hint: &str, keys: &str) -> Respo
     let disc = pos2(rect.left() + 36.0, rect.center().y);
     p.circle_filled(disc, 21.0, pal().accent.gamma_multiply(if hot { 1.0 } else { 0.14 }));
     icons::paint(p, icon, Rect::from_center_size(disc, vec2(22.0, 22.0)), if hot { Color32::WHITE } else { pal().accent });
-    let at = pos2(rect.left() + 70.0, rect.center().y);
-    let clip = Rect::from_min_max(pos2(at.x, rect.top()), pos2(rect.right() - 8.0, rect.bottom()));
+    let at = pos2(rect.left() + text_left, rect.center().y - extra_lines / 2.0);
+    let clip = Rect::from_min_max(pos2(at.x, rect.top()), pos2(rect.right() - text_right, rect.bottom()));
     let p = p.with_clip_rect(clip);
     p.text(at - vec2(0.0, 10.0), Align2::LEFT_CENTER, &title, FontId::proportional(15.5), pal().text);
-    p.text(at + vec2(0.0, 11.0), Align2::LEFT_CENTER, t(hint), FontId::proportional(12.0), pal().muted);
+    p.galley(at + vec2(0.0, 11.0 - line_height / 2.0), wrapped, pal().muted);
     if !keys.is_empty() {
         p.text(pos2(rect.right() - 14.0, rect.top() + 16.0), Align2::RIGHT_CENTER, keys, FontId::monospace(11.0), pal().muted);
     }
-    r.on_hover_text(t(hint))
+    r.on_hover_text(hint)
 }
 
 /// A rounded label, tinted.
@@ -721,6 +731,27 @@ fn logo(ui: &Ui, r: Rect) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn long_start_card_hints_wrap_inside_the_card() {
+        crate::lang::set(crate::lang::Lang::Russian);
+        let hint = "A small house to look around in.";
+        let mut output = Context::default().run_ui(egui::RawInput::default(), |ui| {
+            ui.set_width(280.0);
+            action(ui, Icon::Plan, "Sample Project", hint, "");
+        });
+        output.textures_delta.clear();
+        let (text, clip) = output
+            .shapes
+            .iter()
+            .find_map(|s| match &s.shape {
+                Shape::Text(text) if text.galley.text() == t(hint) => Some((text, s.clip_rect)),
+                _ => None,
+            })
+            .expect("the translated hint is painted");
+        assert!(text.galley.rows.len() > 1, "the translated hint wraps");
+        assert!(clip.contains_rect(Rect::from_min_size(text.pos, text.galley.size())), "all hint lines fit inside the card");
+    }
 
     #[test]
     fn time_since_reads_as_words() {
