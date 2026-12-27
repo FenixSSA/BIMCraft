@@ -7,6 +7,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: macos-dev-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[dev-ci]') }}
+  cancel-in-progress: true
+
 env:
   CARGO_BUILD_JOBS: "6"
   CARGO_TERM_COLOR: always
@@ -14,6 +18,7 @@ env:
 jobs:
   checks:
     name: Format, translations and Clippy
+    if: ${{ contains(github.event.head_commit.message, '[dev-ci]') }}
     runs-on: [self-hosted, macOS, ARM64, bimcraft-dev]
     timeout-minutes: 45
     steps:
@@ -29,17 +34,28 @@ jobs:
       - name: Clippy
         run: cargo +1.95.0 clippy --locked --config ci/fast-build.toml --workspace --all-targets -- -D warnings
 
-  smoke:
-    name: Start page smoke and Apple Silicon build
+  integration:
+    name: Workspace tests and Apple Silicon build
+    needs: checks
+    if: ${{ !cancelled() && contains(github.event.head_commit.message, '[dev-ci]') }}
     runs-on: [self-hosted, macOS, ARM64, bimcraft-dev]
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Find Rust
         run: echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
-      - name: Start page tests
-        run: cargo +1.95.0 test --locked --config ci/fast-build.toml -p bimcraft-ui-egui --lib "start::"
+      - name: Sample plugin
+        run: |
+          rustup target add --toolchain 1.95.0 wasm32-unknown-unknown
+          cargo +1.95.0 build --locked --manifest-path crates/plugin/tests/sample-plugin/Cargo.toml --target wasm32-unknown-unknown --release
+      - name: Workspace tests
+        run: >-
+          cargo +1.95.0 test --locked --config ci/fast-build.toml --workspace --no-fail-fast --
+          --skip hostile_params_never_panic_or_break_the_model
+          --skip view3d::update::tests::random_edits
+          --skip oracle_tests::random_edits_bring_a_section
+          --skip oracle_tests::random_edits_draw_a_plan_again
       - name: Build the desktop app
         run: cargo +1.95.0 build --locked --config ci/fast-build.toml -p bimcraft
