@@ -42,7 +42,7 @@ msgstr "Всегда"
 #: crates/core/src/routing/starters.rs:661
 #: crates/core/src/schedule.rs:1025
 msgid "Angle"
-msgstr ""
+msgstr "Угол"
 
 #: crates/core/src/family/title_block.rs:175
 #: crates/core/src/model.rs:4588
@@ -52,7 +52,7 @@ msgstr "Утвердил"
 
 #: crates/core/src/schedule.rs:1573
 msgid "Arc"
-msgstr ""
+msgstr "Дуга"
 
 #: crates/core/src/schedule.rs:1005
 #: crates/core/src/schedule.rs:1098
@@ -91,7 +91,7 @@ msgstr "Подъём задней стенки"
 
 #: crates/core/src/irrigation/starters.rs:142
 msgid "Backflow Preventer"
-msgstr ""
+msgstr "Устройство защиты от обратного потока"
 
 #: crates/core/src/model.rs:9087
 msgid "Bark"
@@ -157,18 +157,18 @@ msgstr "Прямоугольник"
 #: crates/core/src/routing/starters.rs:751
 #: crates/core/src/routing/starters.rs:798
 msgid "Branch Depth"
-msgstr ""
+msgstr "Глубина ответвления"
 
 #: crates/core/src/routing/starters.rs:676
 #: crates/core/src/routing/starters.rs:733
 #: crates/core/src/routing/starters.rs:840
 msgid "Branch Diameter"
-msgstr ""
+msgstr "Диаметр ответвления"
 
 #: crates/core/src/routing/starters.rs:751
 #: crates/core/src/routing/starters.rs:798
 msgid "Branch Width"
-msgstr ""
+msgstr "Ширина ответвления"
 
 #: crates/core/src/model.rs:9068
 msgid "Brick"
@@ -180,7 +180,7 @@ msgstr "Кирпич 225 × 75"
 
 #: crates/core/src/irrigation/starters.rs:20
 msgid "Bubbler"
-msgstr ""
+msgstr "Прикорневой ороситель"
 
 #: crates/core/src/schedule.rs:1921
 msgid "Building Story"
@@ -197,42 +197,42 @@ msgstr "Кабельный лоток"
 #: crates/core/src/routing/starters.rs:824
 #: crates/core/src/routing/starters.rs:994
 msgid "Cable Tray Coupler"
-msgstr ""
+msgstr "Соединитель кабельного лотка"
 
 #: crates/core/src/routing/starters.rs:817
 #: crates/core/src/routing/starters.rs:992
 msgid "Cable Tray Cross"
-msgstr ""
+msgstr "Крестовина кабельного лотка"
 
 #: crates/core/src/routing/starters.rs:825
 #: crates/core/src/routing/starters.rs:995
 msgid "Cable Tray End Cap"
-msgstr ""
+msgstr "Заглушка кабельного лотка"
 
 #: crates/core/src/routing/starters.rs:810
 #: crates/core/src/routing/starters.rs:990
 msgid "Cable Tray Horizontal Bend"
-msgstr ""
+msgstr "Горизонтальный отвод кабельного лотка"
 
 #: crates/core/src/routing/starters.rs:819
 #: crates/core/src/routing/starters.rs:993
 msgid "Cable Tray Reducer"
-msgstr ""
+msgstr "Переход кабельного лотка"
 
 #: crates/core/src/routing/starters.rs:816
 #: crates/core/src/routing/starters.rs:991
 msgid "Cable Tray Tee"
-msgstr ""
+msgstr "Тройник кабельного лотка"
 
 #: crates/core/src/routing/starters.rs:811
 #: crates/core/src/routing/starters.rs:990
 msgid "Cable Tray Vertical Inside Bend"
-msgstr ""
+msgstr "Внутренний вертикальный отвод кабельного лотка"
 
 #: crates/core/src/routing/starters.rs:812
 #: crates/core/src/routing/starters.rs:990
 msgid "Cable Tray Vertical Outside Bend"
-msgstr ""
+msgstr "Наружный вертикальный отвод кабельного лотка"
 
 #: crates/core/src/commands.rs:12748
 msgid "Camera"
@@ -240,7 +240,7 @@ msgstr "Камера"
 
 #: crates/core/src/schedule.rs:1027
 msgid "Carrier"
-msgstr ""
+msgstr "Категория трассы"
 
 #: crates/core/src/family.rs:5728
 msgid "Casement Window"
@@ -281,7 +281,7 @@ msgstr "Центр"
 
 #: crates/core/src/schedule.rs:1013
 msgid "Centre Line Length"
-msgstr ""
+msgstr "Длина по оси"
 
 #: crates/core/src/lines.rs:277
 msgid "Centre Lines"
@@ -351,32 +351,32 @@ msgstr "Кабельная труба"
 #: crates/core/src/routing/starters.rs:848
 #: crates/core/src/routing/starters.rs:1004
 msgid "Conduit Cap"
-msgstr ""
+msgstr "Заглушка кабельной трубы"
 
 #: crates/core/src/routing/starters.rs:847
 #: crates/core/src/routing/starters.rs:1003
 msgid "Conduit Coupling"
-msgstr ""
+msgstr "Муфта кабельной трубы"
 
 #: crates/core/src/routing/starters.rs:842
 #: crates/core/src/routing/starters.rs:1001
 msgid "Conduit Cross"
-msgstr ""
+msgstr "Крестовина кабельной трубы"
 
 #: crates/core/src/routing/starters.rs:839
 #: crates/core/src/routing/starters.rs:999
 msgid "Conduit Elbow"
-msgstr ""
+msgstr "Отвод кабельной трубы"
 
 #: crates/core/src/routing/starters.rs:844
 #: crates/core/src/routing/starters.rs:1002
 msgid "Conduit Reducer"
-msgstr ""
+msgstr "Переход кабельной трубы"
 
 #: crates/core/src/routing/starters.rs:841
 #: crates/core/src/routing/starters.rs:1000
 msgid "Conduit Tee"
-msgstr ""
+msgstr "Тройник кабельной трубы"
 
 #: crates/core/src/panel_schedule.rs:380
 #: crates/core/src/panel_schedule.rs:391
@@ -515,7 +515,7 @@ msgstr "Глубина"
 #: crates/core/src/routing/starters.rs:752
 #: crates/core/src/routing/starters.rs:820
 msgid "Depth 2"
-msgstr ""
+msgstr "Глубина 2"
 
 #: crates/core/src/family/revision_table.rs:52
 #: crates/core/src/panel_schedule.rs:267
@@ -552,7 +552,7 @@ msgstr "Диаметр"
 #: crates/core/src/routing/starters.rs:733
 #: crates/core/src/routing/starters.rs:777
 msgid "Diameter 2"
-msgstr ""
+msgstr "Диаметр 2"
 
 #: crates/core/src/lines.rs:170
 msgid "Diamond"
@@ -602,19 +602,19 @@ msgstr "Токоотвод"
 
 #: crates/core/src/commands.rs:28935
 msgid "Drafting"
-msgstr ""
+msgstr "Чертёжный вид"
 
 #: crates/core/src/irrigation/starters.rs:20
 msgid "Drip Emitter"
-msgstr ""
+msgstr "Капельница"
 
 #: crates/core/src/schedule.rs:1613
 msgid "Drip Length"
-msgstr ""
+msgstr "Длина капельной линии"
 
 #: crates/core/src/schedule.rs:1554
 msgid "Drip Rate"
-msgstr ""
+msgstr "Удельный расход капельной линии"
 
 #: crates/core/src/tag_types.rs:928
 msgid "Duct"
@@ -731,7 +731,7 @@ msgstr "Марка перекрытия"
 #: crates/core/src/irrigation/colours.rs:49
 #: crates/core/src/schedule.rs:1036
 msgid "Flow"
-msgstr ""
+msgstr "Расход"
 
 #: crates/core/src/schedule.rs:1761
 msgid "Flower Colour"
@@ -805,11 +805,11 @@ msgstr "Класс"
 #: crates/core/src/commands.rs:23911
 #: crates/core/src/table.rs:547
 msgid "Graphic"
-msgstr ""
+msgstr "Изображение"
 
 #: crates/core/src/commands.rs:24014
 msgid "Graphic Schedule"
-msgstr ""
+msgstr "Графическая спецификация"
 
 #: crates/core/src/commands/column_schedule.rs:57
 msgid "Graphical Column Schedule"
@@ -971,15 +971,15 @@ msgstr "Тип основы"
 
 #: crates/core/src/irrigation/starters.rs:20
 msgid "Impact Sprinkler"
-msgstr ""
+msgstr "Импульсный дождеватель"
 
 #: crates/core/src/routing/starters.rs:711
 msgid "Insert Elbow"
-msgstr ""
+msgstr "Штуцерный отвод трубы полива"
 
 #: crates/core/src/routing/starters.rs:714
 msgid "Insert Tee"
-msgstr ""
+msgstr "Штуцерный тройник трубы полива"
 
 #: crates/core/src/fixtures.rs:433
 msgid "Inspection Box"
@@ -999,15 +999,15 @@ msgstr "Инвазивен в регионах"
 
 #: crates/core/src/routing/starters.rs:715
 msgid "Irrigation End Cap"
-msgstr ""
+msgstr "Заглушка трубы полива"
 
 #: crates/core/src/irrigation/starters.rs:169
 msgid "Irrigation Pump"
-msgstr ""
+msgstr "Насос системы полива"
 
 #: crates/core/src/routing/starters.rs:717
 msgid "Irrigation Saddle Tap"
-msgstr ""
+msgstr "Седловая врезка в трубу полива"
 
 #: crates/core/src/framing/tags.rs:163
 msgid "JOISTS"
@@ -1129,7 +1129,7 @@ msgstr "ЭЛЕМЕНТЫ"
 
 #: crates/core/src/routing/starters.rs:747
 msgid "Main Diameter"
-msgstr ""
+msgstr "Диаметр магистрали"
 
 #: crates/core/src/panel_schedule.rs:368
 msgid "Mains"
@@ -1137,7 +1137,7 @@ msgstr "Ввод"
 
 #: crates/core/src/irrigation/starters.rs:169
 msgid "Mains Tap"
-msgstr ""
+msgstr "Врезка в магистраль"
 
 #: crates/core/src/model.rs:9143
 msgid "Marble"
@@ -1167,7 +1167,7 @@ msgstr "Масса (кг)"
 #: crates/core/src/irrigation/starters.rs:141
 #: crates/core/src/schedule.rs:1039
 msgid "Master Valve"
-msgstr ""
+msgstr "Главный клапан"
 
 #: crates/core/src/schedule.rs:1100
 #: crates/core/src/takeoff.rs:319
@@ -1285,19 +1285,19 @@ msgstr "Без основной надписи"
 
 #: crates/core/src/irrigation/colours.rs:105
 msgid "No flow"
-msgstr ""
+msgstr "Нет расхода"
 
 #: crates/core/src/irrigation/colours.rs:104
 msgid "No size"
-msgstr ""
+msgstr "Типоразмер не задан"
 
 #: crates/core/src/irrigation/colours.rs:103
 msgid "No valve"
-msgstr ""
+msgstr "Без клапана"
 
 #: crates/core/src/irrigation/colours.rs:102
 msgid "No zone"
-msgstr ""
+msgstr "Без зоны"
 
 #: crates/core/src/family/revision_table.rs:50
 msgid "No."
@@ -1305,12 +1305,12 @@ msgstr "№"
 
 #: crates/core/src/routing/starters.rs:676
 msgid "Nominal Diameter"
-msgstr ""
+msgstr "Номинальный диаметр"
 
 #: crates/core/src/routing/starters.rs:676
 #: crates/core/src/routing/starters.rs:845
 msgid "Nominal Diameter 2"
-msgstr ""
+msgstr "Номинальный диаметр 2"
 
 #: crates/core/src/tag_types.rs:89
 msgid "None"
@@ -1322,7 +1322,7 @@ msgstr "Север"
 
 #: crates/core/src/irrigation/symbol.rs:23
 msgid "Not to scale"
-msgstr ""
+msgstr "Без масштаба"
 
 #: crates/core/src/takeoff.rs:327
 msgid "Note"
@@ -1396,7 +1396,7 @@ msgstr "Щит"
 
 #: crates/core/src/schedule.rs:1023
 msgid "Part"
-msgstr ""
+msgstr "Фасонный элемент"
 
 #: crates/core/src/commands.rs:5142
 msgid "Paste"
@@ -1456,54 +1456,54 @@ msgstr "Труба"
 #: crates/core/src/routing/starters.rs:691
 #: crates/core/src/routing/starters.rs:968
 msgid "Pipe Cap"
-msgstr ""
+msgstr "Заглушка трубы"
 
 #: crates/core/src/routing/starters.rs:687
 #: crates/core/src/routing/starters.rs:929
 msgid "Pipe Combination Wye"
-msgstr ""
+msgstr "Косой тройник с отводом"
 
 #: crates/core/src/routing/starters.rs:690
 #: crates/core/src/routing/starters.rs:967
 msgid "Pipe Coupling"
-msgstr ""
+msgstr "Муфта трубы"
 
 #: crates/core/src/routing/starters.rs:688
 #: crates/core/src/routing/starters.rs:965
 msgid "Pipe Cross"
-msgstr ""
+msgstr "Крестовина трубы"
 
 #: crates/core/src/routing/starters.rs:681
 #: crates/core/src/routing/starters.rs:963
 msgid "Pipe Elbow"
-msgstr ""
+msgstr "Отвод трубы"
 
 #: crates/core/src/routing/starters.rs:689
 #: crates/core/src/routing/starters.rs:966
 msgid "Pipe Reducer"
-msgstr ""
+msgstr "Переход трубы"
 
 #: crates/core/src/routing/starters.rs:693
 #: crates/core/src/routing/starters.rs:969
 msgid "Pipe Saddle Tap"
-msgstr ""
+msgstr "Седловая врезка в трубу"
 
 #: crates/core/src/routing/starters.rs:686
 #: crates/core/src/routing/starters.rs:928
 msgid "Pipe Sanitary Tee"
-msgstr ""
+msgstr "Канализационный тройник с плавным ответвлением"
 
 #: crates/core/src/routing/starters.rs:684
 #: crates/core/src/routing/starters.rs:930
 #: crates/core/src/routing/starters.rs:964
 msgid "Pipe Tee"
-msgstr ""
+msgstr "Тройник трубы"
 
 #: crates/core/src/routing/starters.rs:685
 #: crates/core/src/routing/starters.rs:927
 #: crates/core/src/routing/starters.rs:964
 msgid "Pipe Wye"
-msgstr ""
+msgstr "Косой тройник трубы"
 
 #: crates/core/src/schedule.rs:1152
 msgid "Placed"
@@ -1527,7 +1527,7 @@ msgstr "Высота при посадке"
 
 #: crates/core/src/schedule.rs:1623
 msgid "Plants"
-msgstr ""
+msgstr "Растения"
 
 #: crates/core/src/fixtures.rs:288
 msgid "Plaster"
@@ -1556,11 +1556,11 @@ msgstr "Крыльцо"
 
 #: crates/core/src/schedule.rs:1037
 msgid "Precipitation Rate"
-msgstr ""
+msgstr "Интенсивность полива"
 
 #: crates/core/src/schedule.rs:1577
 msgid "Pressure"
-msgstr ""
+msgstr "Давление"
 
 #: crates/core/src/schedule.rs:1054
 msgid "Profile"
@@ -1583,7 +1583,7 @@ msgstr "Граница участка"
 
 #: crates/core/src/irrigation/starters.rs:144
 msgid "Quick Coupler"
-msgstr ""
+msgstr "Быстросъёмный водоразборный клапан"
 
 #: crates/core/src/framing/tags.rs:162
 msgid "RAFTERS"
@@ -1601,11 +1601,11 @@ msgstr "Стойка"
 #: crates/core/src/routing/starters.rs:661
 #: crates/core/src/schedule.rs:1572
 msgid "Radius"
-msgstr ""
+msgstr "Радиус"
 
 #: crates/core/src/routing/starters.rs:661
 msgid "Radius Ratio"
-msgstr ""
+msgstr "Коэффициент радиуса"
 
 #: crates/core/src/tag_types.rs:935
 msgid "Railing"
@@ -1634,55 +1634,55 @@ msgstr "Встраиваемый светильник"
 #: crates/core/src/routing/starters.rs:780
 #: crates/core/src/routing/starters.rs:986
 msgid "Rectangular Duct Cap"
-msgstr ""
+msgstr "Заглушка прямоугольного воздуховода"
 
 #: crates/core/src/routing/starters.rs:779
 #: crates/core/src/routing/starters.rs:985
 msgid "Rectangular Duct Coupling"
-msgstr ""
+msgstr "Муфта прямоугольного воздуховода"
 
 #: crates/core/src/routing/starters.rs:770
 #: crates/core/src/routing/starters.rs:983
 msgid "Rectangular Duct Cross"
-msgstr ""
+msgstr "Крестовина прямоугольного воздуховода"
 
 #: crates/core/src/routing/starters.rs:764
 #: crates/core/src/routing/starters.rs:939
 #: crates/core/src/routing/starters.rs:981
 msgid "Rectangular Duct Elbow"
-msgstr ""
+msgstr "Отвод прямоугольного воздуховода"
 
 #: crates/core/src/routing/starters.rs:767
 #: crates/core/src/routing/starters.rs:939
 #: crates/core/src/routing/starters.rs:981
 msgid "Rectangular Duct Square Throat Elbow"
-msgstr ""
+msgstr "Отвод прямоугольного воздуховода с прямым внутренним углом"
 
 #: crates/core/src/routing/starters.rs:782
 #: crates/core/src/routing/starters.rs:987
 msgid "Rectangular Duct Tap"
-msgstr ""
+msgstr "Врезка в прямоугольный воздуховод"
 
 #: crates/core/src/routing/starters.rs:768
 #: crates/core/src/routing/starters.rs:982
 msgid "Rectangular Duct Tee"
-msgstr ""
+msgstr "Тройник прямоугольного воздуховода"
 
 #: crates/core/src/routing/starters.rs:772
 #: crates/core/src/routing/starters.rs:984
 msgid "Rectangular Duct Transition"
-msgstr ""
+msgstr "Переход прямоугольного воздуховода"
 
 #: crates/core/src/routing/starters.rs:769
 #: crates/core/src/routing/starters.rs:982
 msgid "Rectangular Duct Wye"
-msgstr ""
+msgstr "Косой тройник прямоугольного воздуховода"
 
 #: crates/core/src/routing/starters.rs:776
 #: crates/core/src/routing/starters.rs:975
 #: crates/core/src/routing/starters.rs:984
 msgid "Rectangular to Round Transition"
-msgstr ""
+msgstr "Переход с прямоугольного сечения на круглое"
 
 #: crates/core/src/commands.rs:5037
 msgid "Remove Fascia"
@@ -1734,7 +1734,7 @@ msgstr "Справа"
 
 #: crates/core/src/routing/starters.rs:642
 msgid "Rise"
-msgstr ""
+msgstr "Подъём"
 
 #: crates/core/src/schedule.rs:1815
 msgid "Riser Height"
@@ -1818,7 +1818,7 @@ msgstr "Марка помещения"
 
 #: crates/core/src/irrigation/starters.rs:20
 msgid "Rotor Sprinkler"
-msgstr ""
+msgstr "Роторный дождеватель"
 
 #: crates/core/src/lines.rs:167
 msgid "Round"
@@ -1827,46 +1827,46 @@ msgstr "Круглый"
 #: crates/core/src/routing/starters.rs:746
 #: crates/core/src/routing/starters.rs:977
 msgid "Round Duct Cap"
-msgstr ""
+msgstr "Заглушка круглого воздуховода"
 
 #: crates/core/src/routing/starters.rs:745
 #: crates/core/src/routing/starters.rs:976
 msgid "Round Duct Coupling"
-msgstr ""
+msgstr "Муфта круглого воздуховода"
 
 #: crates/core/src/routing/starters.rs:742
 #: crates/core/src/routing/starters.rs:974
 msgid "Round Duct Cross"
-msgstr ""
+msgstr "Крестовина круглого воздуховода"
 
 #: crates/core/src/routing/starters.rs:737
 #: crates/core/src/routing/starters.rs:972
 msgid "Round Duct Elbow"
-msgstr ""
+msgstr "Отвод круглого воздуховода"
 
 #: crates/core/src/routing/starters.rs:744
 #: crates/core/src/routing/starters.rs:975
 msgid "Round Duct Reducer"
-msgstr ""
+msgstr "Переход круглого воздуховода на другой диаметр"
 
 #: crates/core/src/routing/starters.rs:748
 #: crates/core/src/routing/starters.rs:978
 msgid "Round Duct Tap"
-msgstr ""
+msgstr "Врезка в круглый воздуховод"
 
 #: crates/core/src/routing/starters.rs:740
 #: crates/core/src/routing/starters.rs:973
 msgid "Round Duct Tee"
-msgstr ""
+msgstr "Тройник круглого воздуховода"
 
 #: crates/core/src/routing/starters.rs:741
 #: crates/core/src/routing/starters.rs:973
 msgid "Round Duct Wye"
-msgstr ""
+msgstr "Косой тройник круглого воздуховода"
 
 #: crates/core/src/schedule.rs:1618
 msgid "Run Time per Week"
-msgstr ""
+msgstr "Продолжительность полива в неделю"
 
 #: crates/core/src/framing/tags.rs:164
 msgid "STUDS"
@@ -2016,7 +2016,7 @@ msgstr "Ширина в модели"
 
 #: crates/core/src/routing/starters.rs:743
 msgid "Side Angle"
-msgstr ""
+msgstr "Угол наклона боковой стенки"
 
 #: crates/core/src/model.rs:9135
 #: crates/core/src/model.rs:9201
@@ -2105,11 +2105,11 @@ msgstr "Вид растения"
 
 #: crates/core/src/irrigation/starters.rs:20
 msgid "Spray Sprinkler"
-msgstr ""
+msgstr "Веерный дождеватель"
 
 #: crates/core/src/schedule.rs:1035
 msgid "Sprinklers"
-msgstr ""
+msgstr "Дождеватели"
 
 #: crates/core/src/lines.rs:168
 msgid "Square"
@@ -2121,7 +2121,7 @@ msgstr "Лестница"
 
 #: crates/core/src/routing/starters.rs:660
 msgid "Standard"
-msgstr ""
+msgstr "Стандарт"
 
 #: crates/core/src/steel.rs:544
 msgid "Steel List"
@@ -2157,7 +2157,7 @@ msgstr "Распашная"
 
 #: crates/core/src/routing/starters.rs:720
 msgid "Swing Joint Riser"
-msgstr ""
+msgstr "Шарнирный подвод к дождевателю"
 
 #: crates/core/src/fixtures.rs:384
 msgid "Switch"
@@ -2326,12 +2326,12 @@ msgstr "В·А"
 #: crates/core/src/irrigation/colours.rs:47
 #: crates/core/src/schedule.rs:1611
 msgid "Valve"
-msgstr ""
+msgstr "Клапан"
 
 #: crates/core/src/irrigation/starters.rs:143
 #: crates/core/src/schedule.rs:1038
 msgid "Valve Box"
-msgstr ""
+msgstr "Клапанный бокс"
 
 #: crates/core/src/fills.rs:426
 msgid "Vertical"
@@ -2463,7 +2463,7 @@ msgstr "Ширина"
 #: crates/core/src/routing/starters.rs:752
 #: crates/core/src/routing/starters.rs:820
 msgid "Width 2"
-msgstr ""
+msgstr "Ширина 2"
 
 #: crates/core/src/commands.rs:24013
 #: crates/core/src/table.rs:1172
@@ -2520,11 +2520,11 @@ msgstr "Да"
 #: crates/core/src/irrigation/colours.rs:46
 #: crates/core/src/schedule.rs:1034
 msgid "Zone"
-msgstr ""
+msgstr "Зона"
 
 #: crates/core/src/irrigation/starters.rs:140
 msgid "Zone Valve"
-msgstr ""
+msgstr "Клапан зоны полива"
 
 #: crates/core/src/sheet/detail.rs:361
 msgid "spatial"

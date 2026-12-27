@@ -128,7 +128,7 @@ msgstr "Адрес 0.0.0.0 включает прослушивание на вс
 
 #: crates/ui-egui/src/table_edit.rs:481
 msgid "0: 32 mm"
-msgstr ""
+msgstr "0: 32 мм"
 
 #: crates/ui-egui/src/settings.rs:1298
 #: crates/ui-rune/src/ui/control.rs:60
@@ -137,7 +137,7 @@ msgstr "0 — любой свободный порт"
 
 #: crates/ui-egui/src/table_edit.rs:553
 msgid "0: as wide as its cells need"
-msgstr ""
+msgstr "0: по содержимому ячеек"
 
 #: crates/ui-egui/src/table_edit.rs:434
 msgid "0: as wide as the cells need"
@@ -187,11 +187,11 @@ msgstr "1 строка"
 
 #: crates/ui-egui/src/codes/catalog.rs:90
 msgid "1 size"
-msgstr ""
+msgstr "1 типоразмер"
 
 #: crates/ui-egui/src/codes/catalog.rs:88
 msgid "1 size, {}"
-msgstr ""
+msgstr "1 типоразмер, {}"
 
 #: crates/ui-egui/src/family_browser.rs:326
 msgid "1 type"
@@ -311,7 +311,7 @@ msgstr "3D-виды"
 
 #: crates/ui-egui/src/properties.rs:7868
 msgid "3D Wall End Drag"
-msgstr ""
+msgstr "Перетаскивание конца стены в 3D"
 
 #: crates/ui-egui/src/mesh.rs:16
 msgid "3D models (OBJ, glTF)"
@@ -1635,7 +1635,7 @@ msgstr "Добавить начальные жёлоба"
 
 #: crates/ui-egui/src/codes/catalog.rs:120
 msgid "Add System"
-msgstr ""
+msgstr "Добавить систему"
 
 #: crates/ui-rune/src/ui/start.rs:49
 #: crates/ui-rune/src/ui/start.rs:50
@@ -1648,7 +1648,7 @@ msgstr "Добавить неразмещённые помещения"
 
 #: crates/ui-egui/src/codes/tree.rs:478
 msgid "Add Value"
-msgstr ""
+msgstr "Добавить значение"
 
 #: crates/ui-egui/src/draw.rs:1378
 #: crates/ui-egui/src/sketch.rs:2777
@@ -1725,11 +1725,11 @@ msgstr "Добавить балясины"
 
 #: crates/ui-egui/src/table_edit.rs:574
 msgid "Add column:"
-msgstr ""
+msgstr "Добавить столбец:"
 
 #: crates/ui-egui/src/table_edit.rs:575
 msgid "Add column…"
-msgstr ""
+msgstr "Добавить столбец…"
 
 #: crates/ui-egui/src/graphics.rs:1378
 msgid "Add filter:"
@@ -2172,7 +2172,7 @@ msgstr "По выбранным видам"
 
 #: crates/ui-egui/src/orbit.rs:3853
 msgid "Aligned to wall"
-msgstr ""
+msgstr "Вдоль стены"
 
 #: crates/ui-egui/src/pattern_pick.rs:450
 msgid "Aligned, but not locked: one of the two has no line a lock can hold."
@@ -2245,7 +2245,7 @@ msgstr "Все категории"
 
 #: crates/ui-egui/src/table_edit.rs:572
 msgid "All columns are shown."
-msgstr ""
+msgstr "Показаны все столбцы."
 
 #: crates/ui-egui/src/editor/document.rs:1996
 msgid "All elements and the test placement"
@@ -2275,7 +2275,7 @@ msgstr "Все спецификации проекта"
 
 #: crates/ui-egui/src/table_edit.rs:490
 msgid "All types"
-msgstr ""
+msgstr "Все типоразмеры"
 
 #: crates/ui-egui/src/site/toposolid.rs:443
 msgid "All, or names with commas"
@@ -2321,7 +2321,7 @@ msgstr "Допустимая дополнительная высота"
 
 #: crates/ui-egui/src/properties.rs:4959
 msgid "Allows connections at both ends of this wall. Connected walls can move together when dragged."
-msgstr ""
+msgstr "Разрешает соединения с обоих концов этой стены. При перетаскивании соединённые стены могут перемещаться вместе."
 
 #: crates/ui-egui/src/array.rs:46
 #: crates/ui-egui/src/array.rs:944
@@ -2749,7 +2749,7 @@ msgstr "Условное обозначение"
 
 #: crates/ui-egui/src/lib.rs:8563
 msgid "Annotation Symbol: an annotation family's type, the one in the Type Selector, where you click; Space turns it"
-msgstr ""
+msgstr "Условное обозначение: щёлкните для размещения типоразмера семейства аннотаций, выбранного в поле «Выбор типа». Пробел поворачивает обозначение."
 
 #: crates/ui-egui/src/canvas.rs:5322
 msgid "Annotation crop: notes, tags and dimensions out to here show. Drag to change."
@@ -2898,7 +2898,7 @@ msgstr "Применить набор"
 
 #: crates/ui-egui/src/routing.rs:510
 msgid "Apply Slope"
-msgstr ""
+msgstr "Применить уклон"
 
 #: crates/ui-egui/src/site/limits.rs:230
 msgid "Apply and Check"
@@ -2981,7 +2981,7 @@ msgstr "Арабские цифры"
 
 #: crates/core/src/schedule.rs:1573
 msgid "Arc"
-msgstr ""
+msgstr "Дуга"
 
 #: crates/ui-egui/src/lib.rs:8428
 #: crates/ui-egui/src/properties.rs:554
@@ -2999,11 +2999,11 @@ msgstr "Длина дуги:"
 
 #: crates/ui-egui/src/site/irrigation.rs:559
 msgid "Arc:"
-msgstr ""
+msgstr "Дуга:"
 
 #: crates/ui-egui/src/site/irrigation.rs:582
 msgid "Arc: `{}` is not an angle in degrees"
-msgstr ""
+msgstr "Дуга: значение `{}` не распознано как угол в градусах"
 
 #: crates/ui-egui/src/lib.rs:9550
 #: crates/ui-egui/src/lib.rs:9611
@@ -3161,7 +3161,7 @@ msgstr "В спецификации площадей суммируются пл
 #: crates/ui-egui/src/reinforce.rs:175
 #: crates/ui-rune/src/messages.rs:35
 msgid "Arm (diameters)"
-msgstr ""
+msgstr "Длина плеча (в диаметрах)"
 
 #: crates/core/src/family.rs:5426
 msgid "Arm Width"
@@ -3257,7 +3257,7 @@ msgstr "Шаг стрелок:"
 
 #: crates/ui-egui/src/site/irrigation.rs:283
 msgid "As Its Pipe"
-msgstr ""
+msgstr "По размеру трубы"
 
 #: crates/ui-egui/src/curtain.rs:1200
 msgid "As Pattern"
@@ -3463,7 +3463,7 @@ msgstr "На отметке 0 и ниже фон однотонный. Гран�
 
 #: crates/ui-egui/src/properties.rs:740
 msgid "At its offsets"
-msgstr ""
+msgstr "По заданным смещениям"
 
 #: crates/ui-egui/src/assistant.rs:243
 #: crates/ui-rune/src/ui/assistant/page.rs:121
@@ -3635,7 +3635,7 @@ msgstr "Доступные поля:"
 
 #: crates/ui-egui/src/site/irrigation_check.rs:154
 msgid "Available, L/min"
-msgstr ""
+msgstr "Доступный расход, л/мин"
 
 #: crates/ui-egui/src/site/limits.rs:412
 msgid "Average Ground"
@@ -3841,7 +3841,7 @@ msgstr "Вид сзади"
 
 #: crates/core/src/irrigation/starters.rs:142
 msgid "Backflow Preventer"
-msgstr ""
+msgstr "Устройство защиты от обратного потока"
 
 #: crates/core/src/commands.rs:6546
 #: crates/ui-egui/src/background.rs:202
@@ -3956,11 +3956,11 @@ msgstr "Стержни"
 
 #: crates/ui-egui/src/reinforce.rs:161
 msgid "Bars across"
-msgstr ""
+msgstr "Поперечные стержни"
 
 #: crates/ui-egui/src/reinforce.rs:168
 msgid "Bars along"
-msgstr ""
+msgstr "Продольные стержни"
 
 #: crates/ui-egui/src/lib.rs:10540
 msgid "Base"
@@ -4434,23 +4434,23 @@ msgstr "Прямоугольник"
 #: crates/ui-egui/src/site/irrigation.rs:304
 #: crates/ui-egui/src/site/irrigation.rs:431
 msgid "Box Depth:"
-msgstr ""
+msgstr "Глубина бокса:"
 
 #: crates/ui-egui/src/site/irrigation.rs:345
 #: crates/ui-egui/src/site/irrigation.rs:446
 msgid "Box Depth: `{}` is not a length"
-msgstr ""
+msgstr "Глубина бокса: значение `{}` не распознано как длина"
 
 #: crates/core/src/routing/starters.rs:751
 #: crates/core/src/routing/starters.rs:798
 msgid "Branch Depth"
-msgstr ""
+msgstr "Глубина ответвления"
 
 #: crates/core/src/routing/starters.rs:676
 #: crates/core/src/routing/starters.rs:733
 #: crates/core/src/routing/starters.rs:840
 msgid "Branch Diameter"
-msgstr ""
+msgstr "Диаметр ответвления"
 
 #: crates/ui-egui/src/panelsched.rs:228
 msgid "Branch Panel"
@@ -4459,7 +4459,7 @@ msgstr "Распределительный щит"
 #: crates/core/src/routing/starters.rs:751
 #: crates/core/src/routing/starters.rs:798
 msgid "Branch Width"
-msgstr ""
+msgstr "Ширина ответвления"
 
 #: crates/ui-egui/src/editor/edit_label.rs:486
 #: crates/ui-egui/src/editor/edit_label.rs:523
@@ -4563,7 +4563,7 @@ msgstr "Марка оси"
 
 #: crates/core/src/irrigation/starters.rs:20
 msgid "Bubbler"
-msgstr ""
+msgstr "Прикорневой ороситель"
 
 #: crates/ui-egui/src/lib.rs:8263
 msgid "Build"
@@ -4691,7 +4691,7 @@ msgstr "Построение индекса"
 
 #: crates/ui-egui/src/site/irrigation.rs:454
 msgid "Built {} by {}. Its symbol in plan is not to scale"
-msgstr ""
+msgstr "Размеры бокса: {} × {}. Условное обозначение на плане показано без масштаба"
 
 #: crates/ui-egui/src/shortcuts.rs:3334
 msgid "Built-in"
@@ -4759,7 +4759,7 @@ msgstr "По умолчанию"
 
 #: crates/ui-egui/src/site/irrigation.rs:203
 msgid "By Flow"
-msgstr ""
+msgstr "По расходу"
 
 #: crates/ui-egui/src/classification.rs:326
 msgid "By Hand"
@@ -4775,7 +4775,7 @@ msgstr "Постройте каждый подступенок по двум т�
 
 #: crates/ui-egui/src/site/irrigation.rs:202
 msgid "By Size"
-msgstr ""
+msgstr "По размеру"
 
 #: crates/ui-egui/src/site/hardscape.rs:53
 #: crates/ui-egui/src/site/toposolid.rs:91
@@ -4788,7 +4788,7 @@ msgstr "По несущему слою"
 
 #: crates/ui-egui/src/site/irrigation.rs:199
 msgid "By System"
-msgstr ""
+msgstr "По системе"
 
 #: crates/ui-egui/src/lib.rs:10411
 #: crates/ui-egui/src/properties.rs:5064
@@ -4799,7 +4799,7 @@ msgstr "По типу"
 
 #: crates/ui-egui/src/site/irrigation.rs:201
 msgid "By Valve"
-msgstr ""
+msgstr "По клапану"
 
 #: crates/ui-egui/src/graphics.rs:1152
 msgid "By View"
@@ -4812,7 +4812,7 @@ msgstr "По стене"
 
 #: crates/ui-egui/src/site/irrigation.rs:200
 msgid "By Zone"
-msgstr ""
+msgstr "По зоне"
 
 #: crates/ui-egui/src/properties.rs:8577
 msgid "By category"
@@ -4923,7 +4923,7 @@ msgstr "Кабельный лоток"
 
 #: crates/ui-egui/src/mep.rs:240
 msgid "Cable Tray & Conduit Settings: the sizes trays and conduits come in and the systems they serve, in the electrical code of Manage > Building Codes"
-msgstr ""
+msgstr "Параметры кабельных лотков и труб: настройте размеры и системы в электротехническом разделе «Управление > Строительные нормы»"
 
 #: crates/ui-egui/src/mep.rs:229
 msgid "Cable Tray (CT): click its start and its end; a chain of clicks makes a tray for each step"
@@ -4931,7 +4931,7 @@ msgstr "Кабельный лоток (CT). Укажите начало и ко�
 
 #: crates/core/src/codes.rs:629
 msgid "Cable Tray Bends"
-msgstr ""
+msgstr "Отводы кабельных лотков"
 
 #: crates/ui-egui/src/editor/connectors.rs:41
 msgid "Cable Tray Connector"
@@ -4944,54 +4944,54 @@ msgstr "Соединитель кабельного лотка: задаёт т�
 #: crates/core/src/routing/starters.rs:824
 #: crates/core/src/routing/starters.rs:994
 msgid "Cable Tray Coupler"
-msgstr ""
+msgstr "Соединитель кабельного лотка"
 
 #: crates/core/src/routing/starters.rs:817
 #: crates/core/src/routing/starters.rs:992
 msgid "Cable Tray Cross"
-msgstr ""
+msgstr "Крестовина кабельного лотка"
 
 #: crates/core/src/routing/starters.rs:825
 #: crates/core/src/routing/starters.rs:995
 msgid "Cable Tray End Cap"
-msgstr ""
+msgstr "Заглушка кабельного лотка"
 
 #: crates/ui-egui/src/editor.rs:1813
 msgid "Cable Tray Fittings"
-msgstr ""
+msgstr "Фасонные элементы кабельных лотков"
 
 #: crates/core/src/routing/starters.rs:810
 #: crates/core/src/routing/starters.rs:990
 msgid "Cable Tray Horizontal Bend"
-msgstr ""
+msgstr "Горизонтальный отвод кабельного лотка"
 
 #: crates/core/src/routing/starters.rs:819
 #: crates/core/src/routing/starters.rs:993
 msgid "Cable Tray Reducer"
-msgstr ""
+msgstr "Переход кабельного лотка"
 
 #: crates/core/src/codes.rs:819
 msgid "Cable Tray Sizes"
-msgstr ""
+msgstr "Типоразмеры кабельных лотков"
 
 #: crates/core/src/codes.rs:820
 msgid "Cable Tray Systems"
-msgstr ""
+msgstr "Системы кабельных лотков"
 
 #: crates/core/src/routing/starters.rs:816
 #: crates/core/src/routing/starters.rs:991
 msgid "Cable Tray Tee"
-msgstr ""
+msgstr "Тройник кабельного лотка"
 
 #: crates/core/src/routing/starters.rs:811
 #: crates/core/src/routing/starters.rs:990
 msgid "Cable Tray Vertical Inside Bend"
-msgstr ""
+msgstr "Внутренний вертикальный отвод кабельного лотка"
 
 #: crates/core/src/routing/starters.rs:812
 #: crates/core/src/routing/starters.rs:990
 msgid "Cable Tray Vertical Outside Bend"
-msgstr ""
+msgstr "Наружный вертикальный отвод кабельного лотка"
 
 #: crates/core/src/commands.rs:2890
 #: crates/core/src/shortcuts.rs:109
@@ -5055,7 +5055,7 @@ msgstr "Фрагмент «{}» создан. Откройте его в дис�
 
 #: crates/ui-egui/src/lib.rs:8610
 msgid "Callout made: its mark opens `{}`; open it by double-clicking the mark"
-msgstr ""
+msgstr "Фрагмент создан. Дважды щёлкните его марку, чтобы открыть `{}`"
 
 #: crates/ui-egui/src/lib.rs:8797
 msgid "Callout: click two opposite corners of a fragment on a plan, a section or an elevation; a larger view of it is made at the Options Bar's scale, and its callout and boundary stay on this view"
@@ -5330,7 +5330,7 @@ msgstr "Отменить изменение уклона"
 
 #: crates/ui-egui/src/generate_layout.rs:235
 msgid "Cancel: close Generate Layout, building nothing"
-msgstr ""
+msgstr "Отмена: закрыть окно построения трассы без создания элементов"
 
 #: crates/ui-egui/src/editor/groups.rs:1059
 #: crates/ui-egui/src/groups.rs:358
@@ -5359,19 +5359,19 @@ msgstr "Цвет холста"
 #: crates/core/src/commands.rs:6847
 #: crates/ui-egui/src/routing.rs:462
 msgid "Cap Open Ends"
-msgstr ""
+msgstr "Заглушить открытые концы"
 
 #: crates/ui-egui/src/routing.rs:461
 msgid "Cap Open Ends: a cap on each open end of the selected runs"
-msgstr ""
+msgstr "Заглушить открытые концы: поставить заглушку на каждый открытый конец выбранных участков"
 
 #: crates/core/src/commands.rs:4794
 msgid "Capabilities"
-msgstr ""
+msgstr "Возможности"
 
 #: crates/ui-egui/src/routing.rs:100
 msgid "Caps"
-msgstr ""
+msgstr "Заглушки"
 
 #: crates/ui-egui/src/mep.rs:293
 msgid "Capture & Descent"
@@ -5404,7 +5404,7 @@ msgstr "Выемка с откосами меняет сам рельеф. BIMCr
 
 #: crates/core/src/schedule.rs:1027
 msgid "Carrier"
-msgstr ""
+msgstr "Категория трассы"
 
 #: crates/ui-egui/src/stairtype.rs:356
 msgid "Carry the stringers on round the free edges of each landing, so a landing is framed like its flights."
@@ -5656,7 +5656,7 @@ msgstr "Центр (слева/справа)"
 #: crates/core/src/graphics.rs:280
 #: crates/core/src/graphics.rs:282
 msgid "Center Line"
-msgstr ""
+msgstr "Осевая линия"
 
 #: crates/ui-egui/src/properties.rs:541
 #: crates/ui-rune/src/props/table.rs:196
@@ -5733,7 +5733,7 @@ msgstr "Осевая линия"
 
 #: crates/core/src/schedule.rs:1013
 msgid "Centre Line Length"
-msgstr ""
+msgstr "Длина по оси"
 
 #: crates/core/src/lines.rs:277
 msgid "Centre Lines"
@@ -5821,15 +5821,15 @@ msgstr "Изменить растение"
 
 #: crates/ui-egui/src/routing.rs:473
 msgid "Change Slope"
-msgstr ""
+msgstr "Изменить уклон"
 
 #: crates/ui-egui/src/routing.rs:472
 msgid "Change Slope: the selected pipes re-graded to fall at the slope typed in the Options Bar, toward the lowest"
-msgstr ""
+msgstr "Изменить уклон: задать выбранным трубам уклон в сторону нижней точки. Значение берётся с панели параметров."
 
 #: crates/ui-egui/src/routing.rs:521
 msgid "Change Slope: type the slope in per cent in the Options Bar first"
-msgstr ""
+msgstr "Изменить уклон: сначала введите уклон в процентах на панели параметров"
 
 #: crates/ui-egui/src/codes.rs:1676
 msgid "Change the stair to this one. You can undo it."
@@ -5952,7 +5952,7 @@ msgstr "Проверить классификацию"
 
 #: crates/core/src/commands.rs:2787
 msgid "Check Irrigation"
-msgstr ""
+msgstr "Проверить систему полива"
 
 #: crates/core/src/commands.rs:7242
 msgid "Check Measured Carrier Fill"
@@ -6065,7 +6065,7 @@ msgstr "Проверка: класс воздействия среды"
 #: crates/ui-egui/src/reinforce.rs:571
 #: crates/ui-rune/src/discipline/reinforce.rs:614
 msgid "Check: dg"
-msgstr ""
+msgstr "Проверка: dg"
 
 #: crates/ui-egui/src/reinforce.rs:567
 #: crates/ui-rune/src/discipline/reinforce.rs:610
@@ -6299,11 +6299,11 @@ msgstr "Claude Code и Codex могут создавать скрипты PyAddi
 
 #: crates/ui-egui/src/site/irrigation_check.rs:22
 msgid "Clay"
-msgstr ""
+msgstr "Глина"
 
 #: crates/ui-egui/src/site/irrigation_check.rs:21
 msgid "Clay loam"
-msgstr ""
+msgstr "Суглинок"
 
 #: crates/ui-egui/src/coordinates.rs:985
 #: crates/ui-egui/src/parameters.rs:929
@@ -6434,11 +6434,11 @@ msgstr "Укажите уровень для вставки элементов. 
 
 #: crates/ui-egui/src/sketch.rs:2691
 msgid "Click a line of the roof's footprint: it raises a slope again."
-msgstr ""
+msgstr "Щёлкните линию контура крыши, чтобы снова строить от неё скат."
 
 #: crates/ui-egui/src/sketch.rs:2692
 msgid "Click a line of the roof's footprint: it raises no slope."
-msgstr ""
+msgstr "Щёлкните линию контура крыши, чтобы она перестала задавать скат."
 
 #: crates/ui-egui/src/editor/modify.rs:1972
 msgid "Click a line of the sketch where it is split."
@@ -6664,11 +6664,11 @@ msgstr "Щёлкните край мощения, перекрытия или т
 
 #: crates/ui-egui/src/lib.rs:11409
 msgid "Click an edge of a roof's footprint: it raises a slope again."
-msgstr ""
+msgstr "Щёлкните ребро контура крыши, чтобы снова строить от него скат."
 
 #: crates/ui-egui/src/lib.rs:11411
 msgid "Click an edge of a roof's footprint: it raises no slope, a gable's end or a shed's high edge."
-msgstr ""
+msgstr "Щёлкните ребро контура крыши, чтобы оно перестало задавать скат и стало фронтонной кромкой или верхней кромкой односкатной крыши."
 
 #: crates/ui-egui/src/lib.rs:11278
 msgid "Click an edge to draw it in the line style in the Options Bar; <By Category> puts it back."
@@ -6746,7 +6746,7 @@ msgstr "Укажите границу массива. Будет размеще�
 
 #: crates/ui-egui/src/lib.rs:11102
 msgid "Click in a drafting view to place the front elevation of the door or window chosen in the Options Bar."
-msgstr ""
+msgstr "Щёлкните на чертёжном виде, чтобы разместить вид спереди двери или окна, выбранных на панели параметров."
 
 #: crates/ui-egui/src/site/landscape.rs:376
 msgid "Click in the plan to place a legend of the colours"
@@ -7090,7 +7090,7 @@ msgstr "Укажите следующую точку пути. Enter — зав�
 
 #: crates/ui-egui/src/lib.rs:11123
 msgid "Click the pipe, duct, cable tray or conduit to join the component into."
-msgstr ""
+msgstr "Щёлкните трубу, воздуховод, кабельный лоток или кабельную трубу, чтобы встроить компонент в выбранный элемент."
 
 #: crates/ui-egui/src/lib.rs:11327
 msgid "Click the place the note is about."
@@ -7769,7 +7769,7 @@ msgstr "Низкий"
 
 #: crates/ui-egui/src/site/irrigation_check.rs:18
 msgid "Coarse sand"
-msgstr ""
+msgstr "Крупнозернистый песок"
 
 #: crates/ui-rune/src/discipline/codecheck.rs:437
 msgid "Code"
@@ -7865,7 +7865,7 @@ msgstr "Цветовой режим"
 
 #: crates/ui-egui/src/site/irrigation.rs:211
 msgid "Color the irrigation first"
-msgstr ""
+msgstr "Сначала включите цветовое отображение системы полива"
 
 #: crates/ui-egui/src/tabcolors.rs:114
 msgid "Colorized Tabs Properties"
@@ -7879,7 +7879,7 @@ msgstr "Цвета"
 #: crates/ui-egui/src/lib.rs:3583
 #: crates/ui-egui/src/site/irrigation.rs:212
 msgid "Colors Legend"
-msgstr ""
+msgstr "Легенда цветов"
 
 #: crates/ui-egui/src/materials.rs:1252
 msgid "Colors are RGB approximations of standard colors."
@@ -7966,7 +7966,7 @@ msgstr "Столбцы"
 
 #: crates/ui-egui/src/table_edit.rs:522
 msgid "Columns after the elevation:"
-msgstr ""
+msgstr "Столбцы после изображения вида спереди:"
 
 #: crates/ui-egui/src/columnsched.rs:121
 msgid "Columns off the Grids"
@@ -8153,12 +8153,12 @@ msgstr "Электротехническая труба (CN). Укажите н�
 
 #: crates/core/src/codes.rs:637
 msgid "Conduit Bends"
-msgstr ""
+msgstr "Изгибы кабельных труб"
 
 #: crates/core/src/routing/starters.rs:848
 #: crates/core/src/routing/starters.rs:1004
 msgid "Conduit Cap"
-msgstr ""
+msgstr "Заглушка кабельной трубы"
 
 #: crates/ui-egui/src/editor/connectors.rs:44
 msgid "Conduit Connector"
@@ -8171,17 +8171,17 @@ msgstr "Соединитель кабельной трубы: задаёт то�
 #: crates/core/src/routing/starters.rs:847
 #: crates/core/src/routing/starters.rs:1003
 msgid "Conduit Coupling"
-msgstr ""
+msgstr "Муфта кабельной трубы"
 
 #: crates/core/src/routing/starters.rs:842
 #: crates/core/src/routing/starters.rs:1001
 msgid "Conduit Cross"
-msgstr ""
+msgstr "Крестовина кабельной трубы"
 
 #: crates/core/src/routing/starters.rs:839
 #: crates/core/src/routing/starters.rs:999
 msgid "Conduit Elbow"
-msgstr ""
+msgstr "Отвод кабельной трубы"
 
 #: crates/core/src/codes.rs:613
 #: crates/core/src/commands.rs:6750
@@ -8190,25 +8190,25 @@ msgstr "Заполнение электротехнических труб"
 
 #: crates/ui-egui/src/editor.rs:1814
 msgid "Conduit Fittings"
-msgstr ""
+msgstr "Фасонные элементы кабельных труб"
 
 #: crates/core/src/routing/starters.rs:844
 #: crates/core/src/routing/starters.rs:1002
 msgid "Conduit Reducer"
-msgstr ""
+msgstr "Переход кабельной трубы"
 
 #: crates/core/src/codes.rs:821
 msgid "Conduit Sizes"
-msgstr ""
+msgstr "Типоразмеры кабельных труб"
 
 #: crates/core/src/codes.rs:822
 msgid "Conduit Systems"
-msgstr ""
+msgstr "Системы кабельных труб"
 
 #: crates/core/src/routing/starters.rs:841
 #: crates/core/src/routing/starters.rs:1000
 msgid "Conduit Tee"
-msgstr ""
+msgstr "Тройник кабельной трубы"
 
 #: crates/ui-egui/src/classification.rs:817
 msgid "Confidence"
@@ -8218,15 +8218,15 @@ msgstr "Уверенность"
 #: crates/ui-egui/src/lib.rs:3597
 #: crates/ui-egui/src/routing.rs:452
 msgid "Connect Into"
-msgstr ""
+msgstr "Присоединить к трассе"
 
 #: crates/ui-egui/src/routing.rs:532
 msgid "Connect Into: click a pipe, duct, cable tray or conduit"
-msgstr ""
+msgstr "Присоединить к трассе: щёлкните по трубе, воздуховоду, кабельному лотку или кабельной трубе"
 
 #: crates/ui-egui/src/routing.rs:451
 msgid "Connect Into: click a pipe, duct, cable tray or conduit to join the selected component's connector into it"
-msgstr ""
+msgstr "Присоединить к трассе: щёлкните по трубе, воздуховоду, кабельному лотку или кабельной трубе, чтобы присоединить соединитель выбранного компонента"
 
 #: crates/ui-egui/src/lib.rs:9709
 msgid "Connect Levels"
@@ -8714,7 +8714,7 @@ msgstr "Копировать ID, GUID и IFC GlobalId"
 
 #: crates/ui-egui/src/codes/catalog.rs:132
 msgid "Copy the selected entry, under the name typed or a new one"
-msgstr ""
+msgstr "Скопировать выбранную запись под введённым или новым именем"
 
 #: crates/ui-egui/src/codes/tree.rs:516
 msgid "Copy the table to paste it into a spreadsheet"
@@ -8818,7 +8818,7 @@ msgstr "Y угла"
 #: crates/ui-egui/src/reinforce.rs:175
 #: crates/ui-rune/src/messages.rs:95
 msgid "Corners"
-msgstr ""
+msgstr "Углы"
 
 #: crates/core/src/materials.rs:29
 msgid "Cost"
@@ -9332,7 +9332,7 @@ msgstr "Сечение"
 
 #: crates/ui-egui/src/routing.rs:97
 msgid "Crosses"
-msgstr ""
+msgstr "Крестовины"
 
 #: crates/core/src/fills.rs:424
 #: crates/ui-egui/src/materials.rs:49
@@ -9807,7 +9807,7 @@ msgstr "Базовые элементы"
 
 #: crates/ui-egui/src/site/irrigation_check.rs:142
 msgid "Days a week:"
-msgstr ""
+msgstr "Дней в неделю:"
 
 #: crates/core/src/codes.rs:712
 msgid "Days of water stored, refill time, compartments and pumps."
@@ -9924,7 +9924,7 @@ msgstr "Задаёт уклон"
 
 #: crates/ui-egui/src/sketch/roof.rs:131
 msgid "Defines Slope: click an edge of a roof's footprint to have it raise a slope again"
-msgstr ""
+msgstr "Задаёт уклон: щёлкните по ребру контура крыши, чтобы снова построить от него скат"
 
 #: crates/core/src/units.rs:516
 msgid "Degrees"
@@ -10227,7 +10227,7 @@ msgstr "Удалить эту строку"
 
 #: crates/ui-egui/src/codes/tree.rs:472
 msgid "Delete this value"
-msgstr ""
+msgstr "Удалить это значение"
 
 #: crates/ui-egui/src/electrical.rs:308
 msgid "Delete voltage {}"
@@ -10257,7 +10257,7 @@ msgstr "База «{}» удалена."
 
 #: crates/ui-egui/src/codes/catalog.rs:195
 msgid "Deleted in this project"
-msgstr ""
+msgstr "Удалено в этом проекте"
 
 #: crates/ui-egui/src/browser.rs:1416
 msgid "Deleted {} items"
@@ -10386,11 +10386,11 @@ msgstr "Глубина (мм)"
 #: crates/core/src/routing/starters.rs:752
 #: crates/core/src/routing/starters.rs:820
 msgid "Depth 2"
-msgstr ""
+msgstr "Глубина 2"
 
 #: crates/ui-egui/src/properties.rs:740
 msgid "Depth Below Ground"
-msgstr ""
+msgstr "Глубина прокладки"
 
 #: crates/ui-egui/src/framing_ui.rs:404
 #: crates/ui-egui/src/site/irrigation.rs:316
@@ -10400,7 +10400,7 @@ msgstr "Глубина:"
 
 #: crates/ui-egui/src/site/irrigation.rs:358
 msgid "Depth: `{}` is not a length"
-msgstr ""
+msgstr "Глубина: `{}` не является значением длины"
 
 #: crates/ui-egui/src/editor/revision_table.rs:249
 #: crates/ui-egui/src/editor/types_dialog.rs:902
@@ -10629,7 +10629,7 @@ msgstr "Диаметр"
 #: crates/core/src/routing/starters.rs:733
 #: crates/core/src/routing/starters.rs:777
 msgid "Diameter 2"
-msgstr ""
+msgstr "Диаметр 2"
 
 #: crates/ui-egui/src/editor/document.rs:561
 msgid "Diameter Dimension: pick a circle or an arc of a form's sketch, then click where it goes"
@@ -11002,7 +11002,7 @@ msgstr "Документ"
 
 #: crates/ui-egui/src/site/irrigation.rs:457
 msgid "Doesn't fit: {}"
-msgstr ""
+msgstr "Не подходит: {}"
 
 #: crates/ui-egui/src/editor/connectors.rs:305
 #: crates/ui-rune/src/messages.rs:114
@@ -11196,28 +11196,28 @@ msgstr "Условная"
 #: crates/ui-egui/src/properties.rs:4794
 #: crates/ui-egui/src/properties.rs:4800
 msgid "Drafting View"
-msgstr ""
+msgstr "Чертёжный вид"
 
 #: crates/ui-egui/src/lib.rs:8585
 msgid "Drafting View `{}` made: draw in it, and place it on a sheet"
-msgstr ""
+msgstr "Чертёжный вид `{}` создан. Выполните на нём чертёж и разместите вид на листе"
 
 #: crates/ui-egui/src/properties.rs:4814
 msgid "Drafting View:"
-msgstr ""
+msgstr "Чертёжный вид:"
 
 #: crates/ui-egui/src/lib.rs:8813
 msgid "Drafting View: a drawing of the project's own, in its own 2D coordinates, showing no model; draw in it, place it on a sheet, and replace it with a callout once the model has the detail"
-msgstr ""
+msgstr "Чертёжный вид — двумерный чертёж проекта со своими координатами, на котором модель не отображается. Выполните чертёж и разместите его на листе. Когда узел появится в модели, чертёж можно заменить выносным видом"
 
 #: crates/ui-egui/src/lib.rs:6627
 msgid "Drafting View: {}"
-msgstr ""
+msgstr "Чертёжный вид: {}"
 
 #: crates/core/src/browser.rs:843
 #: crates/ui-egui/src/properties.rs:3783
 msgid "Drafting Views"
-msgstr ""
+msgstr "Чертёжные виды"
 
 #: crates/ui-egui/src/editor/document.rs:2768
 msgid "Drag Elements on Selection"
@@ -11306,7 +11306,7 @@ msgstr "Проверка поверхностного стока…"
 
 #: crates/core/src/codes.rs:727
 msgid "Drainage Fittings by Direction"
-msgstr ""
+msgstr "Фасонные элементы канализации по направлению потока"
 
 #: crates/ui-egui/src/site/stormwater.rs:310
 msgid "Drains To"
@@ -11472,27 +11472,27 @@ msgstr "Шрифт отрисовки: {}"
 
 #: crates/core/src/irrigation/starters.rs:20
 msgid "Drip Emitter"
-msgstr ""
+msgstr "Капельница"
 
 #: crates/core/src/schedule.rs:1613
 msgid "Drip Length"
-msgstr ""
+msgstr "Длина капельной линии"
 
 #: crates/core/src/graphics.rs:285
 msgid "Drip Line"
-msgstr ""
+msgstr "Капельная линия"
 
 #: crates/core/src/codes.rs:735
 msgid "Drip Lines"
-msgstr ""
+msgstr "Капельные линии"
 
 #: crates/core/src/schedule.rs:1554
 msgid "Drip Rate"
-msgstr ""
+msgstr "Удельный расход капельной линии"
 
 #: crates/ui-egui/src/properties.rs:745
 msgid "Drip Rate (L/h per m)"
-msgstr ""
+msgstr "Удельный расход капельной линии (л/ч на м)"
 
 #: crates/ui-egui/src/site/toposolid.rs:476
 msgid "Drop outliers"
@@ -11510,11 +11510,11 @@ msgstr "Воздуховод"
 
 #: crates/ui-egui/src/mep.rs:340
 msgid "Duct (DU): click its start and its end; a chain of clicks makes a duct for each step, its fittings shown before the click"
-msgstr ""
+msgstr "Воздуховод (DU). Укажите начало и конец. Каждый следующий щелчок создаёт новый участок. Фасонные элементы отображаются до щелчка"
 
 #: crates/ui-egui/src/editor.rs:1812
 msgid "Duct Accessories"
-msgstr ""
+msgstr "Арматура воздуховодов"
 
 #: crates/ui-egui/src/editor/connectors.rs:36
 msgid "Duct Connector"
@@ -11527,23 +11527,23 @@ msgstr "Соединитель воздуховода: задаёт точку �
 #: crates/core/src/codes.rs:661
 #: crates/ui-egui/src/editor.rs:1811
 msgid "Duct Fittings"
-msgstr ""
+msgstr "Фасонные элементы воздуховодов"
 
 #: crates/core/src/codes.rs:817
 msgid "Duct Segments and Sizes"
-msgstr ""
+msgstr "Сегменты и типоразмеры воздуховодов"
 
 #: crates/ui-egui/src/mep.rs:346
 msgid "Duct Settings: the duct segments (round and rectangular sizes) and the duct systems, in the mechanical code of Manage > Building Codes"
-msgstr ""
+msgstr "Настройки воздуховодов: сегменты с типоразмерами круглых и прямоугольных сечений и системы воздуховодов. «Управление» → «Строительные нормы» → «Механика»"
 
 #: crates/core/src/codes.rs:818
 msgid "Duct Systems"
-msgstr ""
+msgstr "Системы воздуховодов"
 
 #: crates/ui-egui/src/mep.rs:335
 msgid "Ducts"
-msgstr ""
+msgstr "Воздуховоды"
 
 #: crates/core/src/codes.rs:677
 msgid "Ducts and Piping"
@@ -11661,7 +11661,7 @@ msgstr "Заголовок, выравнивание, единицы и усло
 
 #: crates/core/src/codes.rs:817
 msgid "Each duct material, round with its sizes or rectangular with its widths and depths."
-msgstr ""
+msgstr "Материалы воздуховодов и доступные для них диаметры круглых сечений либо ширина и высота прямоугольных сечений."
 
 #: crates/ui-egui/src/classification.rs:245
 msgid "Each element"
@@ -11681,7 +11681,7 @@ msgstr "Расчётные расходы, весовые коэффициент
 
 #: crates/ui-egui/src/routing.rs:664
 msgid "Each group's rows are tried from the top; the first that fits is used."
-msgstr ""
+msgstr "Строки каждой группы проверяются сверху вниз. Используется первая подходящая."
 
 #: crates/ui-egui/src/editor/view_graphics.rs:396
 msgid "Each is a length, and Top may be left empty for the level above."
@@ -11693,11 +11693,11 @@ msgstr "Каждый элемент представлен группой одн
 
 #: crates/core/src/codes.rs:819
 msgid "Each kind of cable tray, with the widths and depths it is made in."
-msgstr ""
+msgstr "Виды кабельных лотков и доступные сочетания ширины и высоты."
 
 #: crates/core/src/codes.rs:821
 msgid "Each kind of conduit, with its sizes and their inside and outside diameters."
-msgstr ""
+msgstr "Виды кабельных труб и их типоразмеры с внутренними и наружными диаметрами."
 
 #: crates/ui-rune/src/discipline/patternlines.rs:125
 msgid "Each line of a pattern: its angle, its origin and the spacing of its parallel lines. Dashes and shifts stay as the pattern has them."
@@ -11733,7 +11733,7 @@ msgstr "Толщина пера на бумаге в миллиметрах дл
 
 #: crates/core/src/codes.rs:815
 msgid "Each pipe material and class, with its nominal sizes and their inside and outside diameters, and how rough or flexible it is."
-msgstr ""
+msgstr "Материалы и классы труб с номинальными, внутренними и наружными диаметрами, а также данными о шероховатости и гибкости."
 
 #: crates/core/src/ready_made.rs:148
 msgid "Each room's area inside its walls, added up. The building's square footage is more"
@@ -11984,7 +11984,7 @@ msgstr "Изменить тип каркаса"
 #: crates/ui-egui/src/properties.rs:3656
 #: crates/ui-egui/src/properties.rs:6632
 msgid "Edit Graphic Schedule…"
-msgstr ""
+msgstr "Редактировать графическую спецификацию…"
 
 #: crates/core/src/commands.rs:5588
 #: crates/ui-egui/src/context.rs:159
@@ -12256,7 +12256,7 @@ msgstr "В диалоге «Рабочая плоскость» выберите
 
 #: crates/ui-egui/src/codes.rs:1253
 msgid "Edit its sizes"
-msgstr ""
+msgstr "Изменить типоразмеры"
 
 #: crates/ui-egui/src/roof_edges.rs:184
 msgid "Edit roof pitches"
@@ -12354,7 +12354,7 @@ msgstr "Отвод 90°"
 
 #: crates/ui-egui/src/routing.rs:95
 msgid "Elbows"
-msgstr ""
+msgstr "Отводы"
 
 #: crates/core/src/codes.rs:86
 #: crates/core/src/family.rs:619
@@ -13254,7 +13254,7 @@ msgstr "Ошибка"
 
 #: crates/ui-egui/src/site/irrigation_check.rs:177
 msgid "Fails"
-msgstr ""
+msgstr "Проверка не пройдена"
 
 #: crates/core/src/commands.rs:1002
 msgid "Falls"
@@ -14001,7 +14001,7 @@ msgstr "Завершить лестницу подступенком у верх
 
 #: crates/ui-egui/src/generate_layout.rs:231
 msgid "Finish: build the solution shown as runs, with their fittings"
-msgstr ""
+msgstr "Завершить: построить участки трассы и фасонные элементы по показанному варианту"
 
 #: crates/ui-egui/src/railingtype.rs:958
 msgid "Finish: stop editing the hosts"
@@ -14080,11 +14080,11 @@ msgstr "Вписать в страницу"
 
 #: crates/core/src/commands.rs:6836
 msgid "Fitting"
-msgstr ""
+msgstr "Фасонный элемент"
 
 #: crates/core/src/commands.rs:6818
 msgid "Fittings"
-msgstr ""
+msgstr "Фасонные элементы"
 
 #: crates/core/src/model.rs:7475
 msgid "Fixed"
@@ -14491,7 +14491,7 @@ msgstr "Шаг стрелок стока…"
 
 #: crates/ui-egui/src/site/irrigation_check.rs:154
 msgid "Flow, L/min"
-msgstr ""
+msgstr "Расход, л/мин"
 
 #: crates/core/src/schedule.rs:1761
 msgid "Flower Colour"
@@ -14588,7 +14588,7 @@ msgstr "По семейству"
 
 #: crates/ui-egui/src/site/irrigation.rs:604
 msgid "Follow Ground"
-msgstr ""
+msgstr "Следовать рельефу"
 
 #: crates/ui-egui/src/properties.rs:649
 #: crates/ui-rune/src/props/table.rs:259
@@ -15174,19 +15174,19 @@ msgstr "Общие"
 #: crates/ui-egui/src/generate_layout.rs:146
 #: crates/ui-egui/src/generate_layout.rs:165
 msgid "Generate Layout"
-msgstr ""
+msgstr "Сгенерировать трассировку"
 
 #: crates/ui-egui/src/generate_layout.rs:150
 msgid "Generate Layout: the selected components have no pipe, duct, cable tray or conduit connector"
-msgstr ""
+msgstr "Сгенерировать трассировку: у выбранных компонентов нет соединителей для труб, воздуховодов, кабельных лотков или кабельных труб"
 
 #: crates/ui-egui/src/generate_layout.rs:145
 msgid "Generate Layout: ways to join the selected components' connectors with runs, to look through and build one"
-msgstr ""
+msgstr "Сгенерировать трассировку: просмотрите варианты соединения выбранных компонентов участками трассы и постройте подходящий"
 
 #: crates/ui-egui/src/generate_layout.rs:95
 msgid "Generate Layout: {} is not a number"
-msgstr ""
+msgstr "Сгенерировать трассировку: {} не является числом"
 
 #: crates/ui-egui/src/editor.rs:1837
 #: crates/ui-rune/src/messages.rs:163
@@ -15238,7 +15238,7 @@ msgstr "Сначала задайте область. Список систем 
 
 #: crates/ui-egui/src/codes/catalog.rs:145
 msgid "Give the selected entry the name typed"
-msgstr ""
+msgstr "Присвоить выбранной записи введённое имя"
 
 #: crates/ui-egui/src/classification.rs:630
 msgid "Give the selection this code"
@@ -15267,7 +15267,7 @@ msgstr "Стекло"
 
 #: crates/core/src/commands.rs:753
 msgid "Glazing"
-msgstr ""
+msgstr "Остекление"
 
 #: crates/ui-egui/src/adaptive_editor.rs:265
 msgid "Global (xyz)"
@@ -15372,7 +15372,7 @@ msgstr "Градиент"
 #: crates/core/src/commands.rs:23911
 #: crates/core/src/table.rs:547
 msgid "Graphic"
-msgstr ""
+msgstr "Изображение"
 
 #: crates/core/src/commands.rs:6524
 #: crates/core/src/shortcuts.rs:76
@@ -15388,17 +15388,17 @@ msgstr "Параметры отображения графики..."
 
 #: crates/core/src/commands.rs:3222
 msgid "Graphic Legend"
-msgstr ""
+msgstr "Графическая легенда"
 
 #: crates/ui-egui/src/canvas.rs:5854
 #: crates/ui-egui/src/lib.rs:10954
 #: crates/ui-egui/src/paper.rs:386
 msgid "Graphic Legend is placed in a drafting view: open one from the Project Browser."
-msgstr ""
+msgstr "Графическая легенда размещается на чертёжном виде. Откройте его из диспетчера проекта."
 
 #: crates/ui-egui/src/lib.rs:8497
 msgid "Graphic Legend: click in a drafting view to place the front elevation of the door or window in the Options Bar"
-msgstr ""
+msgstr "Графическая легенда: щёлкните на чертёжном виде, чтобы разместить вид спереди двери или окна, выбранных на панели параметров"
 
 #: crates/ui-egui/src/phasing.rs:27
 msgid "Graphic Overrides"
@@ -15411,27 +15411,27 @@ msgstr "Переопределения графики"
 #: crates/ui-egui/src/table_edit.rs:416
 #: crates/ui-rune/src/views.rs:662
 msgid "Graphic Schedule"
-msgstr ""
+msgstr "Графическая спецификация"
 
 #: crates/ui-egui/src/graphicsched.rs:54
 msgid "Graphic Schedule created in the Project Browser: drag it onto a sheet."
-msgstr ""
+msgstr "Графическая спецификация появилась в диспетчере проекта. Перетащите её на лист."
 
 #: crates/ui-egui/src/lib.rs:6624
 msgid "Graphic Schedule: {}"
-msgstr ""
+msgstr "Графическая спецификация: {}"
 
 #: crates/core/src/browser.rs:847
 msgid "Graphic Schedules"
-msgstr ""
+msgstr "Графические спецификации"
 
 #: crates/ui-egui/src/table_edit.rs:479
 msgid "Graphic column width:"
-msgstr ""
+msgstr "Ширина столбца с изображением:"
 
 #: crates/ui-egui/src/table_edit.rs:484
 msgid "Graphic heading:"
-msgstr ""
+msgstr "Заголовок столбца с изображением:"
 
 #: crates/ui-egui/src/linestyles.rs:301
 msgid "Graphic segments in mm on paper, repeating along the centerline."
@@ -15755,7 +15755,7 @@ msgstr "ПЕРЕМ."
 
 #: crates/ui-egui/src/lib.rs:2635
 msgid "HVAC"
-msgstr ""
+msgstr "ОВиК"
 
 #: crates/core/src/schedule.rs:1745
 #: crates/ui-egui/src/plants.rs:739
@@ -15949,7 +15949,7 @@ msgstr "Выравнивание заголовка по вертикали"
 
 #: crates/ui-egui/src/table_edit.rs:547
 msgid "Heading:"
-msgstr ""
+msgstr "Заголовок:"
 
 #: crates/ui-egui/src/editor/revision_table.rs:279
 msgid "Headings"
@@ -16407,11 +16407,11 @@ msgstr "Глубина проступи. Оставьте поле пустым 
 
 #: crates/ui-egui/src/site/irrigation.rs:319
 msgid "How deep its pipe lies. On a pipe, the pipe's own depth is taken"
-msgstr ""
+msgstr "Глубина прокладки трубы. При размещении на трубе используется её глубина"
 
 #: crates/ui-egui/src/site/irrigation.rs:80
 msgid "How deep the box is, from its lid to its foot. Blank, 150 mm under its pipes"
-msgstr ""
+msgstr "Глубина короба от крышки до дна. Если поле пустое, дно располагается на 150 мм ниже труб"
 
 #: crates/ui-egui/src/stairtype.rs:352
 msgid "How deep the stringer down the middle is."
@@ -16443,7 +16443,7 @@ msgstr "Выступ проступи за открытую боковину. В
 
 #: crates/ui-egui/src/site/irrigation.rs:558
 msgid "How far it throws. Blank is as far as its type can"
-msgstr ""
+msgstr "Дальность полива. Если поле пустое, используется максимальная дальность для этого типа"
 
 #: crates/ui-egui/src/site/hardscape.rs:118
 msgid "How far its top is over the ground: 0 lies flush with it"
@@ -16471,7 +16471,7 @@ msgstr "Выступ облицовки проступи за облицовку
 
 #: crates/core/src/codes.rs:752
 msgid "How fast water may run in irrigation pipes."
-msgstr ""
+msgstr "Допустимая скорость воды в трубах полива."
 
 #: crates/core/src/codes.rs:614
 msgid "How full a conduit may be, the conduits makers sell, and the outside size of each cable."
@@ -16495,7 +16495,7 @@ msgstr "Сортировка и группировка строк, подвед�
 
 #: crates/core/src/codes.rs:768
 msgid "How large on paper a plan draws the symbols of sprinklers and valves."
-msgstr ""
+msgstr "Размер условных обозначений дождевателей и клапанов на бумаге."
 
 #: crates/ui-egui/src/site/landscape.rs:596
 #: crates/ui-egui/src/site/landscape.rs:636
@@ -16538,7 +16538,7 @@ msgstr "Число забежных ступеней на повороте ме�
 
 #: crates/ui-egui/src/site/irrigation.rs:87
 msgid "How many zone valves stand in the box, each with an outlet of its own to draw its zone's pipe from"
-msgstr ""
+msgstr "Число клапанов зон полива в коробе. У каждого есть свой выход, от которого проводится труба зоны"
 
 #: crates/core/src/codes.rs:478
 msgid "How much of a plot may be covered, its floor area ratio, the least setbacks and the highest building; none for no limit."
@@ -16574,7 +16574,7 @@ msgstr "Крутизна марша. Для прямого пандуса зад
 
 #: crates/core/src/codes.rs:776
 msgid "How steeply a horizontal drain falls at the least, by what it carries and its size."
-msgstr ""
+msgstr "Минимальный уклон горизонтального канализационного трубопровода в зависимости от его назначения и диаметра."
 
 #: crates/ui-egui/src/browser_org.rs:114
 msgid "How the Project Browser organizes views, sheets and schedules."
@@ -16779,7 +16779,7 @@ msgstr "Изображения (PNG, JPEG, WebP)"
 
 #: crates/core/src/irrigation/starters.rs:20
 msgid "Impact Sprinkler"
-msgstr ""
+msgstr "Импульсный дождеватель"
 
 #: crates/ui-egui/src/editor/document.rs:1076
 #: crates/ui-egui/src/key_tables.rs:836
@@ -16894,7 +16894,7 @@ msgstr "Импорт PDF…"
 
 #: crates/core/src/commands.rs:4135
 msgid "Import Parameter Values"
-msgstr ""
+msgstr "Импортировать значения параметров"
 
 #: crates/core/src/commands.rs:4118
 #: crates/ui-egui/src/parameters.rs:858
@@ -17204,11 +17204,11 @@ msgstr "Температура и влажность в помещениях д�
 
 #: crates/ui-egui/src/routing.rs:264
 msgid "Inherit Elevation"
-msgstr ""
+msgstr "Наследовать отметку"
 
 #: crates/ui-egui/src/routing.rs:265
 msgid "Inherit Size"
-msgstr ""
+msgstr "Наследовать типоразмер"
 
 #: crates/ui-egui/src/properties.rs:4024
 msgid "Inherited from Floor Type until applied"
@@ -17246,7 +17246,7 @@ msgstr "Вставить перед"
 
 #: crates/core/src/routing/starters.rs:711
 msgid "Insert Elbow"
-msgstr ""
+msgstr "Штуцерный отвод трубы полива"
 
 #: crates/core/src/commands.rs:4665
 #: crates/ui-egui/src/family_browser.rs:372
@@ -17294,7 +17294,7 @@ msgstr "Вставить разрез"
 
 #: crates/core/src/routing/starters.rs:714
 msgid "Insert Tee"
-msgstr ""
+msgstr "Штуцерный тройник трубы полива"
 
 #: crates/core/src/commands.rs:256
 msgid "Insert from File"
@@ -17302,7 +17302,7 @@ msgstr "Вставить из файла"
 
 #: crates/ui-egui/src/generate_layout.rs:222
 msgid "Inset"
-msgstr ""
+msgstr "Отступ"
 
 #: crates/ui-egui/src/areas.rs:33
 msgid "Inside finish"
@@ -17420,12 +17420,12 @@ msgstr "Изоляция"
 #: crates/core/src/schedule.rs:1016
 #: crates/ui-egui/src/properties.rs:6820
 msgid "Insulation Material"
-msgstr ""
+msgstr "Материал изоляции"
 
 #: crates/core/src/schedule.rs:1015
 #: crates/ui-egui/src/properties.rs:2812
 msgid "Insulation Thickness"
-msgstr ""
+msgstr "Толщина изоляции"
 
 #: crates/ui-egui/src/properties.rs:542
 #: crates/ui-rune/src/props/table.rs:197
@@ -17550,81 +17550,81 @@ msgstr "Инвертировать"
 
 #: crates/ui-egui/src/lib.rs:2643
 msgid "Irrigation"
-msgstr ""
+msgstr "Полив"
 
 #: crates/ui-egui/src/site/irrigation_check.rs:62
 #: crates/ui-egui/src/site/irrigation_check.rs:126
 msgid "Irrigation Check"
-msgstr ""
+msgstr "Проверка системы полива"
 
 #: crates/ui-egui/src/site/irrigation_check.rs:60
 msgid "Irrigation Check: each zone's sprinklers and flow against its source, how long it waters a week, and what is wrong with it"
-msgstr ""
+msgstr "Проверка системы полива: дождеватели и расход каждой зоны с учётом источника воды, недельная продолжительность полива и выявленные проблемы"
 
 #: crates/ui-egui/src/site/irrigation.rs:194
 msgid "Irrigation Colors"
-msgstr ""
+msgstr "Цвета системы полива"
 
 #: crates/ui-egui/src/site/irrigation.rs:190
 msgid "Irrigation Colors: draws this view's pipes, sprinklers and valves in a color for each zone, valve, size or step of flow, and places the legend that says which is which"
-msgstr ""
+msgstr "Цвета системы полива: окрашивает трубы, дождеватели и клапаны на этом виде по зоне, клапану, типоразмеру или диапазону расхода и добавляет легенду"
 
 #: crates/core/src/routing/starters.rs:715
 msgid "Irrigation End Cap"
-msgstr ""
+msgstr "Заглушка трубы полива"
 
 #: crates/core/src/codes.rs:751
 msgid "Irrigation Limits"
-msgstr ""
+msgstr "Ограничения системы полива"
 
 #: crates/core/src/commands.rs:2734
 msgid "Irrigation Pipe"
-msgstr ""
+msgstr "Труба полива"
 
 #: crates/ui-egui/src/site/irrigation.rs:108
 msgid "Irrigation Pipe (IP): click its start and its end; a chain of clicks makes a pipe for each step. With Follow Ground on, it lies under the toposolid it is drawn over, as deep as the Options Bar says"
-msgstr ""
+msgstr "Труба полива (IP). Укажите начало и конец. Каждый следующий щелчок создаёт новый участок. При включённом параметре «Следовать рельефу» труба проходит под топотелом, над которым её рисуют, на глубине с панели параметров"
 
 #: crates/core/src/irrigation/starters.rs:169
 msgid "Irrigation Pump"
-msgstr ""
+msgstr "Насос системы полива"
 
 #: crates/core/src/commands.rs:2799
 msgid "Irrigation Run Times"
-msgstr ""
+msgstr "Продолжительность полива"
 
 #: crates/core/src/routing/starters.rs:717
 msgid "Irrigation Saddle Tap"
-msgstr ""
+msgstr "Седловая врезка в трубу полива"
 
 #: crates/ui-egui/src/site/irrigation.rs:114
 msgid "Irrigation Settings: the drip lines, the sprinkler heads and their symbols, and the pipe segments and systems, in the plumbing code of Manage > Building Codes"
-msgstr ""
+msgstr "Настройки полива: капельные линии, дождеватели и их условные обозначения, сегменты и системы трубопроводов. «Управление» → «Строительные нормы», раздел сантехнических норм"
 
 #: crates/ui-egui/src/editor.rs:1809
 msgid "Irrigation Sprinklers"
-msgstr ""
+msgstr "Дождеватели системы полива"
 
 #: crates/core/src/codes.rs:767
 msgid "Irrigation Symbols"
-msgstr ""
+msgstr "Условные обозначения системы полива"
 
 #: crates/core/src/commands.rs:2767
 #: crates/ui-egui/src/site/irrigation.rs:173
 msgid "Irrigation Valve"
-msgstr ""
+msgstr "Клапан полива"
 
 #: crates/ui-egui/src/site/irrigation.rs:171
 msgid "Irrigation Valve (VI): click an irrigation pipe to put a valve in it, or the ground for a valve box or a quick coupler. A zone valve's zone is what its water reaches; name it on the Options Bar"
-msgstr ""
+msgstr "Клапан полива (VI). Щёлкните по трубе для установки клапана или по поверхности земли для размещения клапанного короба или быстросъёмного соединителя. Зона клапана охватывает все участки, куда он подаёт воду. Задайте имя зоны на панели параметров"
 
 #: crates/ui-egui/src/editor.rs:1810
 msgid "Irrigation Valves"
-msgstr ""
+msgstr "Клапаны полива"
 
 #: crates/core/src/codes.rs:759
 msgid "Irrigation Water Needs"
-msgstr ""
+msgstr "Потребность в воде для полива"
 
 #: crates/ui-egui/src/schedgrid/checks.rs:132
 msgid "Is in a range"
@@ -18064,7 +18064,7 @@ msgstr "Июль"
 
 #: crates/ui-egui/src/routing.rs:96
 msgid "Junctions"
-msgstr ""
+msgstr "Ответвления"
 
 #: crates/ui-egui/src/site/planting.rs:57
 msgid "June"
@@ -18398,7 +18398,7 @@ msgstr "Подписи горизонталей. Проведите линию �
 
 #: crates/ui-egui/src/properties.rs:873
 msgid "Label Offset"
-msgstr ""
+msgstr "Смещение подписи"
 
 #: crates/ui-egui/src/editor/edit_label.rs:478
 msgid "Label Parameters"
@@ -18605,7 +18605,7 @@ msgstr "Компоновка, цвета и набор настроек"
 
 #: crates/ui-egui/src/site/irrigation.rs:92
 msgid "Layout:"
-msgstr ""
+msgstr "Вариант трассировки:"
 
 #: crates/ui-egui/src/lib.rs:10435
 #: crates/ui-egui/src/lib.rs:10528
@@ -18671,7 +18671,7 @@ msgstr "Сохранение листвы:"
 
 #: crates/core/src/codes.rs:775
 msgid "Least Pipe Slopes"
-msgstr ""
+msgstr "Минимальные уклоны труб"
 
 #: crates/ui-egui/src/site/landscape.rs:597
 #: crates/ui-egui/src/site/landscape.rs:638
@@ -18842,7 +18842,7 @@ msgstr "Длина"
 
 #: crates/ui-egui/src/properties.rs:7870
 msgid "Length step"
-msgstr ""
+msgstr "Шаг длины"
 
 #: crates/ui-rune/src/reading.rs:148
 msgid "Length {} | Angle {} | Tab switches the field, Enter places the point"
@@ -19035,7 +19035,7 @@ msgstr "Светлая"
 
 #: crates/ui-egui/src/site/irrigation_check.rs:19
 msgid "Light sand"
-msgstr ""
+msgstr "Лёгкий песчаный грунт"
 
 #: crates/ui-egui/src/plants.rs:1135
 msgid "Light:"
@@ -19887,7 +19887,7 @@ msgstr "Ведомость и сводка расхода стали созда�
 
 #: crates/core/src/routing/starters.rs:747
 msgid "Main Diameter"
-msgstr ""
+msgstr "Диаметр магистрали"
 
 #: crates/ui-egui/src/phasing.rs:356
 #: crates/ui-egui/src/phasing.rs:631
@@ -19928,7 +19928,7 @@ msgstr "Ввод"
 
 #: crates/core/src/irrigation/starters.rs:169
 msgid "Mains Tap"
-msgstr ""
+msgstr "Врезка в магистраль"
 
 #: crates/core/src/codes.rs:646
 msgid "Maintained illuminance by room or task, and emergency lighting."
@@ -20260,7 +20260,7 @@ msgstr "Формообразование"
 #: crates/core/src/irrigation/starters.rs:141
 #: crates/core/src/schedule.rs:1039
 msgid "Master Valve"
-msgstr ""
+msgstr "Главный клапан"
 
 #: crates/core/src/commands.rs:4805
 #: crates/core/src/shortcuts.rs:126
@@ -20427,7 +20427,7 @@ msgstr "Ширина взрослого растения"
 
 #: crates/ui-egui/src/routing.rs:571
 msgid "Max"
-msgstr ""
+msgstr "Макс."
 
 #: crates/ui-egui/src/properties.rs:6226
 #: crates/ui-egui/src/properties.rs:6234
@@ -20693,7 +20693,7 @@ msgstr "Миллиметры"
 
 #: crates/ui-egui/src/routing.rs:570
 msgid "Min"
-msgstr ""
+msgstr "Мин."
 
 #: crates/ui-egui/src/editor/groups.rs:615
 msgid "Min Spacing"
@@ -21406,7 +21406,7 @@ msgstr "Переместить влево"
 
 #: crates/ui-egui/src/properties.rs:513
 msgid "Move Narrow Text Outside"
-msgstr ""
+msgstr "Выносить текст за границы узких размеров"
 
 #: crates/core/src/commands.rs:5413
 msgid "Move Pattern"
@@ -22121,7 +22121,7 @@ msgstr "Новых строк: {}"
 
 #: crates/ui-egui/src/codes/catalog.rs:117
 msgid "New segment's name"
-msgstr ""
+msgstr "Имя нового сегмента"
 
 #: crates/ui-egui/src/schedgrid/checks.rs:97
 msgid "New since the snapshot"
@@ -22129,7 +22129,7 @@ msgstr "Добавлено после снимка"
 
 #: crates/ui-egui/src/codes/catalog.rs:115
 msgid "New system's name"
-msgstr ""
+msgstr "Имя новой системы"
 
 #: crates/ui-egui/src/texttypes.rs:324
 #: crates/ui-egui/src/texttypes.rs:325
@@ -22201,11 +22201,11 @@ msgstr "Без отсечения"
 #: crates/ui-egui/src/roof_edges.rs:377
 #: crates/ui-egui/src/sketch/roof.rs:124
 msgid "No Slope"
-msgstr ""
+msgstr "Без уклона"
 
 #: crates/ui-egui/src/sketch/roof.rs:125
 msgid "No Slope: click an edge of a roof's footprint to raise no slope from it, a gable's end or a shed's high edge"
-msgstr ""
+msgstr "Без уклона: щёлкните по ребру контура крыши, чтобы от него не строился скат. Это может быть торец двускатной крыши или верхнее ребро односкатной"
 
 #: crates/core/src/model.rs:4635
 msgid "No Title Block"
@@ -22218,7 +22218,7 @@ msgstr "Без типоразмера"
 
 #: crates/ui-egui/src/draw.rs:971
 msgid "No annotation family is loaded: make one with File > New > Family > Generic Annotation, or load one."
-msgstr ""
+msgstr "Семейство аннотаций не загружено. Создайте его через «Файл» → «Создать» → «Семейство» → «Типовая аннотация» или загрузите готовое."
 
 #: crates/ui-egui/src/orbit.rs:1122
 msgid "No area: its points aren't in one plane"
@@ -22268,15 +22268,15 @@ msgstr "Словарь ещё не загружен."
 #: crates/ui-egui/src/lib.rs:10604
 #: crates/ui-egui/src/table_edit.rs:517
 msgid "No door or window types in the project."
-msgstr ""
+msgstr "В проекте нет типов дверей или окон."
 
 #: crates/ui-egui/src/properties.rs:4818
 msgid "No drafting views yet."
-msgstr ""
+msgstr "Чертёжных видов пока нет."
 
 #: crates/ui-egui/src/lib.rs:10458
 msgid "No drafting views yet: make one with View > Create > Drafting View."
-msgstr ""
+msgstr "Чертёжных видов пока нет. Создайте вид через «Вид» → «Создать» → «Чертёжный вид»."
 
 #: crates/ui-egui/src/graphics.rs:1455
 msgid "No element is hidden or overridden here: select some and Add Selected."
@@ -22284,7 +22284,7 @@ msgstr "Нет скрытых элементов или переопределе
 
 #: crates/ui-egui/src/routing.rs:200
 msgid "No family keeps the fitting contract for {}: load one first"
-msgstr ""
+msgstr "Нет подходящего семейства фасонных элементов для группы «{}». Сначала загрузите семейство"
 
 #: crates/ui-egui/src/family_browser.rs:266
 msgid "No family matches."
@@ -22312,7 +22312,7 @@ msgstr "Фильтров пока нет. Создайте новый."
 
 #: crates/core/src/irrigation/colours.rs:105
 msgid "No flow"
-msgstr ""
+msgstr "Нет расхода"
 
 #: crates/ui-egui/src/publisher.rs:686
 msgid "No folders yet: Add Folder makes one to put print sets in."
@@ -22402,7 +22402,7 @@ msgstr "По этому названию изображение не найде�
 
 #: crates/ui-egui/src/codes/catalog.rs:183
 msgid "No pipe segment has this name: pick one"
-msgstr ""
+msgstr "Сегмента труб с таким именем нет. Выберите сегмент"
 
 #: crates/ui-egui/src/coordinates.rs:1024
 #: crates/ui-rune/src/discipline/mapsystem.rs:187
@@ -22499,11 +22499,11 @@ msgstr "Местоположение участка не задано. Выде�
 
 #: crates/core/src/irrigation/colours.rs:104
 msgid "No size"
-msgstr ""
+msgstr "Типоразмер не задан"
 
 #: crates/ui-egui/src/generate_layout.rs:201
 msgid "No solution"
-msgstr ""
+msgstr "Подходящий вариант не найден"
 
 #: crates/ui-egui/src/codes.rs:1449
 msgid "No source given."
@@ -22515,7 +22515,7 @@ msgstr "В файле нет поверхности. По {} точкам буд
 
 #: crates/ui-egui/src/generate_layout.rs:190
 msgid "No system"
-msgstr ""
+msgstr "Без системы"
 
 #: crates/ui-egui/src/tagcheck.rs:102
 msgid "No tag here: {} (tagged in {})"
@@ -22551,7 +22551,7 @@ msgstr "Под этим перекрытием нет топотела."
 
 #: crates/core/src/irrigation/colours.rs:103
 msgid "No valve"
-msgstr ""
+msgstr "Без клапана"
 
 #: crates/ui-egui/src/editor/clipboard.rs:293
 msgid "No view can draw the dimensions copied."
@@ -22571,11 +22571,11 @@ msgstr "За жёлобом здесь нет стены, поэтому вод�
 
 #: crates/core/src/irrigation/colours.rs:102
 msgid "No zone"
-msgstr ""
+msgstr "Без зоны"
 
 #: crates/ui-egui/src/site/irrigation_check.rs:149
 msgid "No zones yet: put a zone valve in an irrigation pipe with the Irrigation Valve tool."
-msgstr ""
+msgstr "Зон пока нет. Установите клапан зоны на трубе полива инструментом «Клапан полива»."
 
 #: crates/ui-egui/src/templates.rs:482
 msgid "No {} templates yet: New from This View makes one from a view of the kind."
@@ -22610,12 +22610,12 @@ msgstr "Номинальное"
 
 #: crates/core/src/routing/starters.rs:676
 msgid "Nominal Diameter"
-msgstr ""
+msgstr "Номинальный диаметр"
 
 #: crates/core/src/routing/starters.rs:676
 #: crates/core/src/routing/starters.rs:845
 msgid "Nominal Diameter 2"
-msgstr ""
+msgstr "Номинальный диаметр 2"
 
 #: crates/ui-egui/src/adaptive_editor.rs:541
 msgid "Non-Normalized Curve Parameter"
@@ -22848,7 +22848,7 @@ msgstr "Пока не проверено"
 #: crates/ui-egui/src/reinforce.rs:581
 #: crates/ui-rune/src/discipline/reinforce.rs:703
 msgid "Not checked: {}."
-msgstr ""
+msgstr "Не проверено: {}."
 
 #: crates/ui-egui/src/properties.rs:5391
 #: crates/ui-rune/src/props/panel.rs:252
@@ -22917,7 +22917,7 @@ msgstr "Не указано"
 
 #: crates/core/src/irrigation/symbol.rs:23
 msgid "Not to scale"
-msgstr ""
+msgstr "Без масштаба"
 
 #: crates/ui-egui/src/properties.rs:6783
 msgid "Not used: a stair with a Monolithic Slab Thickness is one slab, with no treads, risers or stringers of their own"
@@ -23845,7 +23845,7 @@ msgstr "Открыть точку обзора"
 #: crates/ui-egui/src/site/irrigation.rs:195
 #: crates/ui-egui/src/site/irrigation.rs:500
 msgid "Open a plan first"
-msgstr ""
+msgstr "Сначала откройте план"
 
 #: crates/ui-egui/src/site/hardscape.rs:52
 #: crates/ui-egui/src/site/planting.rs:136
@@ -24633,7 +24633,7 @@ msgstr "Из этого файла импортированы параметры
 
 #: crates/ui-egui/src/properties.rs:5355
 msgid "Parameters you can insert in braces {}:"
-msgstr ""
+msgstr "Параметры, которые можно вставлять в фигурных скобках {}:"
 
 #: crates/ui-egui/src/editor/code_window.rs:171
 msgid "Parameters:"
@@ -24886,7 +24886,7 @@ msgstr "Неприменённые смещения карнизов для рё
 
 #: crates/ui-egui/src/roof_edges.rs:348
 msgid "Pending slopes on or off: edges {}"
-msgstr ""
+msgstr "Изменения уклона ещё не применены для рёбер: {}"
 
 #: crates/core/src/units.rs:517
 msgid "Percent"
@@ -25535,7 +25535,7 @@ msgstr "Выберите компонент с вырезающими полым
 
 #: crates/ui-egui/src/lib.rs:8599
 msgid "Pick the drafting view the callout refers to"
-msgstr ""
+msgstr "Выберите чертёжный вид, на который ссылается выноска"
 
 #: crates/ui-egui/src/lib.rs:11237
 msgid "Pick the element that no longer cuts the ground. Esc picks another element."
@@ -25728,12 +25728,12 @@ msgstr "Арматура трубопровода (PA). Укажите мест�
 #: crates/core/src/routing/starters.rs:691
 #: crates/core/src/routing/starters.rs:968
 msgid "Pipe Cap"
-msgstr ""
+msgstr "Заглушка трубы"
 
 #: crates/core/src/routing/starters.rs:687
 #: crates/core/src/routing/starters.rs:929
 msgid "Pipe Combination Wye"
-msgstr ""
+msgstr "Косой тройник с отводом"
 
 #: crates/ui-egui/src/editor/connectors.rs:33
 #: crates/ui-rune/src/messages.rs:285
@@ -25747,17 +25747,17 @@ msgstr "Точка подключения трубы к семейству, на
 #: crates/core/src/routing/starters.rs:690
 #: crates/core/src/routing/starters.rs:967
 msgid "Pipe Coupling"
-msgstr ""
+msgstr "Муфта трубы"
 
 #: crates/core/src/routing/starters.rs:688
 #: crates/core/src/routing/starters.rs:965
 msgid "Pipe Cross"
-msgstr ""
+msgstr "Крестовина трубы"
 
 #: crates/core/src/routing/starters.rs:681
 #: crates/core/src/routing/starters.rs:963
 msgid "Pipe Elbow"
-msgstr ""
+msgstr "Отвод трубы"
 
 #: crates/core/src/shortcuts.rs:132
 #: crates/ui-egui/src/mep.rs:43
@@ -25775,49 +25775,49 @@ msgstr "Сеть трубопроводов"
 #: crates/core/src/routing/starters.rs:689
 #: crates/core/src/routing/starters.rs:966
 msgid "Pipe Reducer"
-msgstr ""
+msgstr "Переход трубы"
 
 #: crates/core/src/routing/starters.rs:693
 #: crates/core/src/routing/starters.rs:969
 msgid "Pipe Saddle Tap"
-msgstr ""
+msgstr "Седловая врезка в трубу"
 
 #: crates/core/src/routing/starters.rs:686
 #: crates/core/src/routing/starters.rs:928
 msgid "Pipe Sanitary Tee"
-msgstr ""
+msgstr "Канализационный тройник с плавным ответвлением"
 
 #: crates/ui-egui/src/routing.rs:94
 msgid "Pipe Segments"
-msgstr ""
+msgstr "Сегменты труб"
 
 #: crates/core/src/codes.rs:815
 msgid "Pipe Segments and Sizes"
-msgstr ""
+msgstr "Сегменты и типоразмеры труб"
 
 #: crates/ui-egui/src/mep.rs:325
 msgid "Pipe Settings: the pipe segments (materials and their sizes) and the pipe systems, in the plumbing code of Manage > Building Codes"
-msgstr ""
+msgstr "Настройки труб: сегменты с материалами и типоразмерами, а также трубопроводные системы. «Управление» → «Строительные нормы», раздел сантехнических норм"
 
 #: crates/core/src/codes.rs:816
 msgid "Pipe Systems"
-msgstr ""
+msgstr "Трубопроводные системы"
 
 #: crates/core/src/routing/starters.rs:684
 #: crates/core/src/routing/starters.rs:930
 #: crates/core/src/routing/starters.rs:964
 msgid "Pipe Tee"
-msgstr ""
+msgstr "Тройник трубы"
 
 #: crates/core/src/routing/starters.rs:685
 #: crates/core/src/routing/starters.rs:927
 #: crates/core/src/routing/starters.rs:964
 msgid "Pipe Wye"
-msgstr ""
+msgstr "Косой тройник трубы"
 
 #: crates/ui-egui/src/site/irrigation.rs:103
 msgid "Pipes"
-msgstr ""
+msgstr "Трубы"
 
 #: crates/ui-egui/src/roof_edges.rs:230
 msgid "Pitch edits cancelled because the selection changed."
@@ -25971,7 +25971,7 @@ msgstr "Разместить элемент каркаса"
 
 #: crates/ui-egui/src/lib.rs:3562
 msgid "Place Graphic Legend"
-msgstr ""
+msgstr "Разместить графическую легенду"
 
 #: crates/ui-egui/src/lib.rs:3556
 msgid "Place Grid"
@@ -26004,7 +26004,7 @@ msgstr "Разместить изоляцию"
 
 #: crates/ui-egui/src/structure.rs:37
 msgid "Place Irrigation Pipe"
-msgstr ""
+msgstr "Проложить трубу полива"
 
 #: crates/ui-egui/src/structure.rs:41
 msgid "Place Isolated Footing"
@@ -26386,7 +26386,7 @@ msgstr "Область озеленения. Начертите границу, 
 
 #: crates/core/src/schedule.rs:1623
 msgid "Plants"
-msgstr ""
+msgstr "Растения"
 
 #: crates/ui-egui/src/site/planting.rs:224
 msgid "Plants: how this 3D view draws its plants, planting areas and hedges. None leaves them out; Simple is their plain shapes; Low Poly is shapes of flat facets with no outlines, but in Hidden Line. Nothing in the project changes"
@@ -26775,7 +26775,7 @@ msgstr "Коэффициент мощности"
 
 #: crates/core/src/schedule.rs:1037
 msgid "Precipitation Rate"
-msgstr ""
+msgstr "Интенсивность полива"
 
 #: crates/ui-egui/src/lib.rs:10492
 msgid "Prefer:"
@@ -26783,7 +26783,7 @@ msgstr "Предпочтительно:"
 
 #: crates/ui-egui/src/routing.rs:646
 msgid "Preferred Junction Type:"
-msgstr ""
+msgstr "Предпочтительный вид ответвления:"
 
 #: crates/ui-egui/src/editor/edit_label.rs:106
 #: crates/ui-egui/src/editor/edit_label.rs:486
@@ -26880,7 +26880,7 @@ msgstr "Укажите положение линии привязки"
 
 #: crates/core/src/schedule.rs:1577
 msgid "Pressure"
-msgstr ""
+msgstr "Давление"
 
 #: crates/ui-egui/src/editor/document.rs:1294
 #: crates/ui-egui/src/editor/document.rs:1359
@@ -26918,7 +26918,7 @@ msgstr "Предпросмотр: {}"
 
 #: crates/ui-egui/src/generate_layout.rs:206
 msgid "Previous"
-msgstr ""
+msgstr "Назад"
 
 #: crates/ui-egui/src/editor/document.rs:2426
 #: crates/ui-rune/src/ui/family/window.rs:148
@@ -27431,7 +27431,7 @@ msgstr "Использованный запрос"
 
 #: crates/core/src/irrigation/starters.rs:144
 msgid "Quick Coupler"
-msgstr ""
+msgstr "Быстросъёмный водоразборный клапан"
 
 #: crates/ui-egui/src/schedgrid/exchange.rs:194
 msgid "Quotes"
@@ -27494,7 +27494,7 @@ msgstr "Радиус"
 
 #: crates/core/src/routing/starters.rs:661
 msgid "Radius Ratio"
-msgstr ""
+msgstr "Коэффициент радиуса"
 
 #: crates/ui-egui/src/dimtypes.rs:201
 msgid "Radius Symbol"
@@ -27507,7 +27507,7 @@ msgstr "Радиус:"
 
 #: crates/ui-egui/src/site/irrigation.rs:581
 msgid "Radius: `{}` is not a length"
-msgstr ""
+msgstr "Радиус: `{}` не является значением длины"
 
 #: crates/ui-egui/src/framing_members.rs:100
 #: crates/ui-egui/src/properties.rs:837
@@ -27592,7 +27592,7 @@ msgstr "Интенсивность дождя: {} мм/ч."
 
 #: crates/ui-egui/src/site/irrigation_check.rs:200
 msgid "Rain, uneven watering and the pressure valves lose are not counted."
-msgstr ""
+msgstr "Осадки, неравномерность полива и потери давления на клапанах не учитываются."
 
 #: crates/ui-egui/src/codes.rs:1527
 msgid "Rainfall intensity"
@@ -27831,11 +27831,11 @@ msgstr "Готовые"
 
 #: crates/ui-egui/src/routing.rs:466
 msgid "Reapply Type"
-msgstr ""
+msgstr "Применить тип повторно"
 
 #: crates/ui-egui/src/routing.rs:465
 msgid "Reapply Type: the fittings of the selected runs chosen again by their types' routing preferences"
-msgstr ""
+msgstr "Применить тип повторно. Фасонные элементы выбранных участков заново подбираются по настройкам трассировки их типов"
 
 #: crates/ui-egui/src/site/limits.rs:69
 #: crates/ui-egui/src/site/limits.rs:272
@@ -27966,49 +27966,49 @@ msgstr "Прямоугольный"
 #: crates/core/src/routing/starters.rs:780
 #: crates/core/src/routing/starters.rs:986
 msgid "Rectangular Duct Cap"
-msgstr ""
+msgstr "Заглушка прямоугольного воздуховода"
 
 #: crates/core/src/routing/starters.rs:779
 #: crates/core/src/routing/starters.rs:985
 msgid "Rectangular Duct Coupling"
-msgstr ""
+msgstr "Муфта прямоугольного воздуховода"
 
 #: crates/core/src/routing/starters.rs:770
 #: crates/core/src/routing/starters.rs:983
 msgid "Rectangular Duct Cross"
-msgstr ""
+msgstr "Крестовина прямоугольного воздуховода"
 
 #: crates/core/src/routing/starters.rs:764
 #: crates/core/src/routing/starters.rs:939
 #: crates/core/src/routing/starters.rs:981
 msgid "Rectangular Duct Elbow"
-msgstr ""
+msgstr "Отвод прямоугольного воздуховода"
 
 #: crates/core/src/routing/starters.rs:767
 #: crates/core/src/routing/starters.rs:939
 #: crates/core/src/routing/starters.rs:981
 msgid "Rectangular Duct Square Throat Elbow"
-msgstr ""
+msgstr "Отвод прямоугольного воздуховода с прямым внутренним углом"
 
 #: crates/core/src/routing/starters.rs:782
 #: crates/core/src/routing/starters.rs:987
 msgid "Rectangular Duct Tap"
-msgstr ""
+msgstr "Врезка в прямоугольный воздуховод"
 
 #: crates/core/src/routing/starters.rs:768
 #: crates/core/src/routing/starters.rs:982
 msgid "Rectangular Duct Tee"
-msgstr ""
+msgstr "Тройник прямоугольного воздуховода"
 
 #: crates/core/src/routing/starters.rs:772
 #: crates/core/src/routing/starters.rs:984
 msgid "Rectangular Duct Transition"
-msgstr ""
+msgstr "Переход прямоугольного воздуховода"
 
 #: crates/core/src/routing/starters.rs:769
 #: crates/core/src/routing/starters.rs:982
 msgid "Rectangular Duct Wye"
-msgstr ""
+msgstr "Косой тройник прямоугольного воздуховода"
 
 #: crates/ui-egui/src/browser.rs:2295
 msgid "Rectangular Mullion"
@@ -28018,7 +28018,7 @@ msgstr "Прямоугольный импост"
 #: crates/core/src/routing/starters.rs:975
 #: crates/core/src/routing/starters.rs:984
 msgid "Rectangular to Round Transition"
-msgstr ""
+msgstr "Переход с прямоугольного сечения на круглое"
 
 #: crates/ui-egui/src/fillpatterns.rs:574
 #: crates/ui-egui/src/fillpatterns.rs:618
@@ -28152,7 +28152,7 @@ msgstr "Эталонная башня"
 
 #: crates/ui-egui/src/lib.rs:10445
 msgid "Reference a drafting view"
-msgstr ""
+msgstr "Сослаться на чертёжный вид"
 
 #: crates/ui-egui/src/standards.rs:165
 msgid "References"
@@ -28240,7 +28240,7 @@ msgstr "Армирование выполнено. Стержней: {}, мас�
 #: crates/ui-egui/src/reinforce.rs:652
 #: crates/ui-rune/src/discipline/reinforce.rs:477
 msgid "Reinforced: {} bars, {} kg of steel; not checked: {}."
-msgstr ""
+msgstr "Установлено стержней: {}, масса арматуры: {} кг. Не проверено: {}."
 
 #: crates/ui-egui/src/structure.rs:110
 #: crates/ui-rune/src/messages.rs:303
@@ -28716,7 +28716,7 @@ msgstr "Заменить изображение поверхности"
 
 #: crates/core/src/commands.rs:3750
 msgid "Replace View"
-msgstr ""
+msgstr "Заменить вид"
 
 #: crates/ui-egui/src/properties.rs:511
 #: crates/ui-rune/src/props/table.rs:167
@@ -29019,7 +29019,7 @@ msgstr "Задержите указатель над точкой или реб�
 
 #: crates/ui-egui/src/codes/catalog.rs:199
 msgid "Restore"
-msgstr ""
+msgstr "Восстановить"
 
 #: crates/core/src/commands.rs:5581
 #: crates/ui-egui/src/context.rs:161
@@ -29332,7 +29332,7 @@ msgstr "Подъём"
 #: crates/core/src/graphics.rs:281
 #: crates/core/src/graphics.rs:283
 msgid "Rise / Drop"
-msgstr ""
+msgstr "Подъём / опуск"
 
 #: crates/ui-egui/src/array.rs:297
 msgid "Rise:"
@@ -29408,7 +29408,7 @@ msgstr "Роль:"
 
 #: crates/ui-egui/src/properties.rs:765
 msgid "Roll"
-msgstr ""
+msgstr "Поворот вокруг оси"
 
 #: crates/ui-egui/src/plugins.rs:994
 msgid "Roll back"
@@ -29431,7 +29431,7 @@ msgstr "Крыша (форма по тегам OpenStreetMap, по умолча�
 
 #: crates/ui-egui/src/sketch/roof.rs:148
 msgid "Roof Edges"
-msgstr ""
+msgstr "Рёбра крыши"
 
 #: crates/ui-egui/src/properties.rs:3492
 msgid "Roof Profile"
@@ -29820,7 +29820,7 @@ msgstr "Поворот на листе"
 
 #: crates/core/src/irrigation/starters.rs:20
 msgid "Rotor Sprinkler"
-msgstr ""
+msgstr "Роторный дождеватель"
 
 #: crates/core/src/lines.rs:167
 #: crates/ui-egui/src/editor/connectors.rs:337
@@ -29831,42 +29831,42 @@ msgstr "Круглый"
 #: crates/core/src/routing/starters.rs:746
 #: crates/core/src/routing/starters.rs:977
 msgid "Round Duct Cap"
-msgstr ""
+msgstr "Заглушка круглого воздуховода"
 
 #: crates/core/src/routing/starters.rs:745
 #: crates/core/src/routing/starters.rs:976
 msgid "Round Duct Coupling"
-msgstr ""
+msgstr "Муфта круглого воздуховода"
 
 #: crates/core/src/routing/starters.rs:742
 #: crates/core/src/routing/starters.rs:974
 msgid "Round Duct Cross"
-msgstr ""
+msgstr "Крестовина круглого воздуховода"
 
 #: crates/core/src/routing/starters.rs:737
 #: crates/core/src/routing/starters.rs:972
 msgid "Round Duct Elbow"
-msgstr ""
+msgstr "Отвод круглого воздуховода"
 
 #: crates/core/src/routing/starters.rs:744
 #: crates/core/src/routing/starters.rs:975
 msgid "Round Duct Reducer"
-msgstr ""
+msgstr "Переход круглого воздуховода на другой диаметр"
 
 #: crates/core/src/routing/starters.rs:748
 #: crates/core/src/routing/starters.rs:978
 msgid "Round Duct Tap"
-msgstr ""
+msgstr "Врезка в круглый воздуховод"
 
 #: crates/core/src/routing/starters.rs:740
 #: crates/core/src/routing/starters.rs:973
 msgid "Round Duct Tee"
-msgstr ""
+msgstr "Тройник круглого воздуховода"
 
 #: crates/core/src/routing/starters.rs:741
 #: crates/core/src/routing/starters.rs:973
 msgid "Round Duct Wye"
-msgstr ""
+msgstr "Косой тройник круглого воздуховода"
 
 #: crates/ui-egui/src/railingtype.rs:434
 msgid "Round at corners"
@@ -29902,32 +29902,32 @@ msgstr "Округление"
 
 #: crates/ui-egui/src/properties.rs:7873
 msgid "Rounds the wall length during a free drag. Set to zero to keep the free length."
-msgstr ""
+msgstr "Округляет длину стены при свободном перетаскивании. Установите 0, чтобы сохранить фактическую длину."
 
 #: crates/core/src/commands.rs:6872
 msgid "Route"
-msgstr ""
+msgstr "Проложить трассу"
 
 #: crates/ui-egui/src/routing.rs:448
 msgid "Routing"
-msgstr ""
+msgstr "Трассировка"
 
 #: crates/ui-egui/src/properties.rs:6807
 #: crates/ui-egui/src/routing.rs:479
 msgid "Routing Preferences"
-msgstr ""
+msgstr "Настройки трассировки"
 
 #: crates/ui-egui/src/routing.rs:478
 msgid "Routing Preferences: the segments and the fittings of the selected run's type, in order of priority"
-msgstr ""
+msgstr "Настройки трассировки. Сегменты и фасонные элементы типа выбранного участка в порядке приоритета"
 
 #: crates/ui-egui/src/routing.rs:550
 msgid "Routing Preferences: {}"
-msgstr ""
+msgstr "Настройки трассировки: {}"
 
 #: crates/core/src/commands.rs:6921
 msgid "Routing Settings"
-msgstr ""
+msgstr "Параметры трассировки"
 
 #: crates/ui-egui/src/curtain.rs:376
 #: crates/ui-egui/src/schedgrid/exchange.rs:252
@@ -30086,11 +30086,11 @@ msgstr "Выполнить скрипт. Введите по одной кома
 
 #: crates/core/src/schedule.rs:1618
 msgid "Run Time per Week"
-msgstr ""
+msgstr "Продолжительность полива в неделю"
 
 #: crates/ui-egui/src/site/irrigation_check.rs:154
 msgid "Run a week"
-msgstr ""
+msgstr "Полив в неделю"
 
 #: crates/ui-egui/src/sketch.rs:1948
 msgid "Run: the lines drawn next go across the ramp: the first is its start, the second its end, and each two more the ends of a landing"
@@ -30595,7 +30595,7 @@ msgstr "Спецификации и ведомости"
 
 #: crates/core/src/commands.rs:4782
 msgid "Schema"
-msgstr ""
+msgstr "Схема"
 
 #: crates/ui-egui/src/browser_org.rs:187
 msgid "Scheme"
@@ -30921,11 +30921,11 @@ msgstr "Сегмент {} — вверх"
 
 #: crates/ui-egui/src/routing.rs:555
 msgid "Segments"
-msgstr ""
+msgstr "Сегменты"
 
 #: crates/ui-egui/src/properties.rs:6806
 msgid "Segments and Fittings"
-msgstr ""
+msgstr "Сегменты и фасонные элементы"
 
 #: crates/ui-egui/src/codes.rs:1559
 msgid "Seismic zone"
@@ -31024,7 +31024,7 @@ msgstr "Выбрать помещение"
 #: crates/ui-egui/src/reinforce.rs:446
 #: crates/ui-rune/src/discipline/reinforce.rs:267
 msgid "Select a beam, a column, a footing, a strip footing or a floor to reinforce first."
-msgstr ""
+msgstr "Сначала выберите балку, колонну, отдельно стоящий или ленточный фундамент либо перекрытие для армирования."
 
 #: crates/ui-rune/src/discipline/curtain.rs:125
 msgid "Select a curtain wall to edit its pattern first."
@@ -31082,12 +31082,12 @@ msgstr "Выберите элемент, свойства которого ну�
 
 #: crates/ui-egui/src/codes/catalog.rs:146
 msgid "Select an entry and type its new name"
-msgstr ""
+msgstr "Выберите запись и введите новое имя"
 
 #: crates/ui-egui/src/codes/catalog.rs:133
 #: crates/ui-egui/src/codes/catalog.rs:154
 msgid "Select an entry first"
-msgstr ""
+msgstr "Сначала выберите запись"
 
 #: crates/ui-egui/src/browser.rs:1613
 msgid "Select an item in the Project Browser to rename."
@@ -31114,7 +31114,7 @@ msgstr "Выбрать по ID: вставьте один или несколь�
 #: crates/ui-egui/src/reinforce.rs:454
 #: crates/ui-rune/src/discipline/reinforce.rs:271
 msgid "Select elements of one kind: all beams, all columns, all footings, all strip footings or all floors."
-msgstr ""
+msgstr "Выберите элементы одного вида: только балки, колонны, отдельно стоящие фундаменты, ленточные фундаменты или перекрытия."
 
 #: crates/ui-egui/src/lib.rs:10925
 msgid "Select fill pattern lines then press Enter"
@@ -31237,7 +31237,7 @@ msgstr "Сначала выберите стены, перекрытия или 
 
 #: crates/ui-egui/src/site/irrigation_check.rs:160
 msgid "Select this zone and go to it in the view"
-msgstr ""
+msgstr "Выбрать эту зону и перейти к ней на виде"
 
 #: crates/ui-egui/src/site/landscape.rs:221
 msgid "Select walls over a toposolid first"
@@ -31258,7 +31258,7 @@ msgstr "Сначала выберите объекты для копирован
 
 #: crates/ui-egui/src/site/irrigation_check.rs:190
 msgid "Select what warning {} is about and go to it"
-msgstr ""
+msgstr "Выбрать элемент из предупреждения {} и перейти к нему"
 
 #: crates/ui-egui/src/editor/modify.rs:688
 #: crates/ui-rune/src/family/tools/modify.rs:328
@@ -31747,11 +31747,11 @@ msgstr "Показать завершённые"
 
 #: crates/ui-egui/src/site/irrigation.rs:499
 msgid "Show Coverage"
-msgstr ""
+msgstr "Показать покрытие поливом"
 
 #: crates/ui-egui/src/site/irrigation.rs:494
 msgid "Show Coverage: hatches what each sprinkler waters in this view, so the ground left dry shows"
-msgstr ""
+msgstr "Показать покрытие поливом. На этом виде штрихуется зона действия каждого дождевателя. Участки без полива видны по отсутствию штриховки"
 
 #: crates/ui-egui/src/phasing.rs:96
 msgid "Show Demolition"
@@ -31759,11 +31759,11 @@ msgstr "Показать снос"
 
 #: crates/ui-egui/src/routing.rs:424
 msgid "Show Disconnects"
-msgstr ""
+msgstr "Показать неподключённые концы"
 
 #: crates/ui-egui/src/routing.rs:423
 msgid "Show Disconnects: mark every open end of the pipes, ducts, cable trays and conduits in the plan"
-msgstr ""
+msgstr "Показать неподключённые концы. Отмечает на плане все неподключённые концы труб, воздуховодов, кабельных лотков и кабельных труб"
 
 #: crates/ui-egui/src/display.rs:199
 msgid "Show Edges"
@@ -32031,7 +32031,7 @@ msgstr "Показывает или скрывает маркер на этом 
 
 #: crates/ui-egui/src/properties.rs:4793
 msgid "Shows:"
-msgstr ""
+msgstr "Показывает:"
 
 #: crates/ui-egui/src/key_tables.rs:807
 msgid "Show…"
@@ -32044,7 +32044,7 @@ msgstr "Сторона"
 
 #: crates/core/src/routing/starters.rs:743
 msgid "Side Angle"
-msgstr ""
+msgstr "Угол наклона боковой стенки"
 
 #: crates/ui-egui/src/site/limits.rs:69
 #: crates/ui-egui/src/site/limits.rs:271
@@ -32117,7 +32117,7 @@ msgstr "Подоконник: {}"
 
 #: crates/ui-egui/src/site/irrigation_check.rs:20
 msgid "Silt loam"
-msgstr ""
+msgstr "Пылеватый суглинок"
 
 #: crates/core/src/graphics.rs:958
 msgid "Simple"
@@ -32165,7 +32165,7 @@ msgstr "Одна отметка"
 #: crates/core/src/graphics.rs:294
 #: crates/core/src/graphics.rs:295
 msgid "Single-Line Symbols"
-msgstr ""
+msgstr "Условные обозначения на однолинейной схеме"
 
 #: crates/core/src/graphics.rs:232
 #: crates/ui-egui/src/site/landscape.rs:385
@@ -32229,7 +32229,7 @@ msgstr "Рассчитать гидранты"
 
 #: crates/core/src/commands.rs:2811
 msgid "Size Irrigation Pipes"
-msgstr ""
+msgstr "Подобрать диаметры труб полива"
 
 #: crates/core/src/commands.rs:7137
 msgid "Size Water Reservation"
@@ -32265,7 +32265,7 @@ msgstr "Типоразмер {} — сечение"
 #: crates/ui-egui/src/routing.rs:246
 #: crates/ui-egui/src/site/irrigation.rs:287
 msgid "Size:"
-msgstr ""
+msgstr "Размер:"
 
 #: crates/ui-egui/src/plugins.rs:381
 msgid "Size: {} KB · released {}"
@@ -32429,7 +32429,7 @@ msgstr "Стрелка уклона: укажите её начало и кон�
 
 #: crates/core/src/graphics.rs:272
 msgid "Slope Arrows"
-msgstr ""
+msgstr "Стрелки уклона"
 
 #: crates/ui-egui/src/site/landscape.rs:428
 msgid "Slope breaks (%)"
@@ -32696,7 +32696,7 @@ msgstr "Тело/полость"
 
 #: crates/ui-egui/src/generate_layout.rs:200
 msgid "Solution {} of {}"
-msgstr ""
+msgstr "Вариант {} из {}"
 
 #: crates/core/src/commands.rs:6079
 msgid "Solve Stair"
@@ -33041,7 +33041,7 @@ msgstr "Высотные отметки этого стандарта"
 
 #: crates/core/src/irrigation/starters.rs:20
 msgid "Spray Sprinkler"
-msgstr ""
+msgstr "Веерный дождеватель"
 
 #: crates/ui-egui/src/array.rs:109
 msgid "Spread"
@@ -33070,29 +33070,29 @@ msgstr "Электронные таблицы"
 #: crates/core/src/commands.rs:2751
 #: crates/ui-egui/src/site/irrigation.rs:476
 msgid "Sprinkler"
-msgstr ""
+msgstr "Дождеватель"
 
 #: crates/ui-egui/src/site/irrigation.rs:473
 msgid "Sprinkler (SK): a head placed where you click, standing on the toposolid or the floor there. Radius, Arc and Start Angle on the Options Bar say what it waters"
-msgstr ""
+msgstr "Дождеватель (SK). Размещается в указанной точке на топотеле или перекрытии. Радиус, сектор и начальный угол полива задаются на панели параметров"
 
 #: crates/core/src/commands.rs:2820
 msgid "Sprinkler Coverage"
-msgstr ""
+msgstr "Покрытие дождевателей"
 
 #: crates/core/src/codes.rs:743
 msgid "Sprinkler Heads"
-msgstr ""
+msgstr "Типы дождевателей"
 
 #: crates/ui-egui/src/site/irrigation.rs:538
 msgid "Sprinkler:"
-msgstr ""
+msgstr "Дождеватель:"
 
 #: crates/core/src/schedule.rs:1035
 #: crates/ui-egui/src/site/irrigation.rs:134
 #: crates/ui-egui/src/site/irrigation_check.rs:154
 msgid "Sprinklers"
-msgstr ""
+msgstr "Дождеватели"
 
 #: crates/core/src/lines.rs:168
 #: crates/ui-egui/src/properties.rs:2800
@@ -33198,11 +33198,11 @@ msgstr "Стандартный цвет…"
 
 #: crates/ui-egui/src/routing.rs:642
 msgid "Standard Fittings"
-msgstr ""
+msgstr "Стандартные фасонные элементы"
 
 #: crates/ui-egui/src/routing.rs:641
 msgid "Standard Fittings: every standard fitting of the carrier loaded and set for the type, at once"
-msgstr ""
+msgstr "Стандартные фасонные элементы. Загружает все стандартные фасонные элементы для этой категории трассы и назначает их типу"
 
 #: crates/ui-egui/src/standards.rs:789
 msgid "Standard Preset:"
@@ -33244,11 +33244,11 @@ msgstr "Начальный угол"
 
 #: crates/ui-egui/src/site/irrigation.rs:563
 msgid "Start Angle:"
-msgstr ""
+msgstr "Начальный угол:"
 
 #: crates/ui-egui/src/site/irrigation.rs:583
 msgid "Start Angle: `{}` is not an angle in degrees"
-msgstr ""
+msgstr "Начальный угол: `{}` не является углом в градусах"
 
 #: crates/ui-egui/src/cowork.rs:736
 #: crates/ui-rune/src/ui/cowork.rs:147
@@ -33981,7 +33981,7 @@ msgstr "Угол открывания"
 
 #: crates/core/src/routing/starters.rs:720
 msgid "Swing Joint Riser"
-msgstr ""
+msgstr "Шарнирный подвод к дождевателю"
 
 #: crates/core/src/fixtures.rs:384
 msgid "Switch"
@@ -34176,7 +34176,7 @@ msgstr "Системное семейство: {}"
 
 #: crates/ui-egui/src/properties.rs:6815
 msgid "System Type"
-msgstr ""
+msgstr "Тип системы"
 
 #: crates/ui-egui/src/electrical.rs:379
 #: crates/ui-rune/src/discipline/electrical.rs:574
@@ -34332,7 +34332,7 @@ msgstr "Разместить марку в первом свободном ме�
 
 #: crates/ui-egui/src/routing.rs:266
 msgid "Tag on Placement"
-msgstr ""
+msgstr "Маркировать при размещении"
 
 #: crates/ui-egui/src/revisions.rs:136
 msgid "Tag only"
@@ -34482,11 +34482,11 @@ msgstr "Укажите конец линии и конец дуги. Дуга п
 
 #: crates/ui-egui/src/routing.rs:651
 msgid "Tap"
-msgstr ""
+msgstr "Врезка"
 
 #: crates/ui-egui/src/routing.rs:101
 msgid "Taps"
-msgstr ""
+msgstr "Врезки"
 
 #: crates/ui-egui/src/camera.rs:203
 #: crates/ui-egui/src/spots.rs:297
@@ -35162,7 +35162,7 @@ msgstr "Отмеченные параметры добавлены в «{}»."
 
 #: crates/core/src/codes.rs:744
 msgid "The classes of sprinkler new projects' sprinkler types are made from: throw, arc, pressure, and the water they give."
-msgstr ""
+msgstr "Классы дождевателей, на основе которых создаются типы в новых проектах. Здесь задаются дальность, сектор, давление и расход воды."
 
 #: crates/core/src/codes.rs:654
 msgid "The clear space in front of panels and switchboards."
@@ -35333,11 +35333,11 @@ msgstr "Как на чертеже"
 
 #: crates/core/src/codes.rs:736
 msgid "The drip lines new projects' drip line types are made from: a pipe size, its emitters' flow and spacing."
-msgstr ""
+msgstr "Характеристики капельных линий, на основе которых создаются типы в новых проектах. Здесь задаются типоразмер трубы, расход и шаг капельниц."
 
 #: crates/core/src/codes.rs:818
 msgid "The duct systems a duct may belong to: what air each carries, its abbreviation and its colour."
-msgstr ""
+msgstr "Системы, к которым может относиться воздуховод. Для каждой системы указаны назначение, сокращение и цвет."
 
 #: crates/ui-egui/src/site/landscape.rs:384
 msgid "The edges water gathers along, a heavier line"
@@ -35469,7 +35469,7 @@ msgstr "Для проёма выбирается первая перемычка
 
 #: crates/core/src/codes.rs:703
 msgid "The flow method, the maximum speed, the minimum pressure at a fixture, and the pipe segment cold water is sized in: its sizes, roughness and fittings are under Pipe Segments and Sizes."
-msgstr ""
+msgstr "Метод расчёта расхода, предельная скорость, минимальное давление у прибора и сегмент труб для расчёта ХВС. Его типоразмеры, шероховатость и фасонные элементы доступны в разделе «Сегменты и типоразмеры труб»."
 
 #: crates/ui-egui/src/editor.rs:1186
 msgid "The foot of the perpendicular from the last point"
@@ -35493,7 +35493,7 @@ msgstr "Каркасная система не создана."
 
 #: crates/ui-egui/src/properties.rs:7879
 msgid "The gap to a nearby wall face. Set to zero to turn off clearance guides."
-msgstr ""
+msgstr "Зазор до ближайшей грани стены. Установите 0, чтобы скрыть направляющие зазора."
 
 #: crates/ui-egui/src/site/surface.rs:189
 msgid "The grade from the first point, percent, rising when positive; blank keeps the far end's height"
@@ -35590,7 +35590,7 @@ msgstr "Ключ остаётся на этом компьютере, запро
 
 #: crates/ui-egui/src/generate_layout.rs:171
 msgid "The kind of solution to look through"
-msgstr ""
+msgstr "Вид просматриваемых вариантов"
 
 #: crates/core/src/codes.rs:590
 msgid "The kinds of wire, by material and insulation, and the current each size carries."
@@ -35611,7 +35611,7 @@ msgstr "Створка слишком широкая. Используйте д�
 
 #: crates/core/src/codes.rs:638
 msgid "The least radius a conduit bends on, by its size."
-msgstr ""
+msgstr "Минимальный радиус изгиба кабельной трубы для каждого её типоразмера."
 
 #: crates/ui-egui/src/site/toposolid.rs:406
 msgid "The level it is hosted on. By shared coordinates it lands at the site's heights whichever level hosts it"
@@ -35804,7 +35804,7 @@ msgstr "Следующий параметр начнётся с новой ст�
 
 #: crates/ui-egui/src/generate_layout.rs:209
 msgid "The next solution"
-msgstr ""
+msgstr "Следующий вариант"
 
 #: crates/ui-egui/src/properties.rs:8249
 msgid "The notes in these views:"
@@ -35861,7 +35861,7 @@ msgstr "Исходный элемент должен находиться в н�
 
 #: crates/ui-egui/src/site/irrigation.rs:562
 msgid "The part of the circle it waters, in degrees. Blank is all of it"
-msgstr ""
+msgstr "Сектор полива в градусах. Пустое поле означает полный круг"
 
 #: crates/ui-egui/src/editor/sketch.rs:2249
 #: crates/ui-rune/src/family/sketch/finish.rs:128
@@ -35898,7 +35898,7 @@ msgstr "Перья для линий в проекции и на сечении 
 
 #: crates/ui-egui/src/generate_layout.rs:215
 msgid "The perimeter's inset and the mains' height"
-msgstr ""
+msgstr "Отступ от периметра и высота магистралей"
 
 #: crates/ui-egui/src/plants.rs:629
 msgid "The picture could not be fetched."
@@ -35910,11 +35910,11 @@ msgstr "Поиск в Википедии и затем в DuckDuckGo ведёт�
 
 #: crates/core/src/codes.rs:816
 msgid "The pipe systems a pipe may belong to: what each carries, its abbreviation and its colour."
-msgstr ""
+msgstr "Системы, к которым может относиться труба. Для каждой системы указаны рабочая среда, сокращение и цвет."
 
 #: crates/ui-egui/src/site/irrigation.rs:455
 msgid "The plan draws every valve large enough to read, whatever the box's size, which its type gives"
-msgstr ""
+msgstr "На плане каждый клапан показан в читаемом размере независимо от габаритов короба, заданных его типом"
 
 #: crates/core/src/ready_made.rs:166
 msgid "The plants by botanical name, with how many there are of each"
@@ -35971,7 +35971,7 @@ msgstr "Достигнут предел числа сочетаний в наб�
 
 #: crates/ui-egui/src/generate_layout.rs:206
 msgid "The previous solution"
-msgstr ""
+msgstr "Предыдущий вариант"
 
 #: crates/ui-egui/src/export/mod.rs:385
 #: crates/ui-egui/src/publisher.rs:775
@@ -36086,7 +36086,7 @@ msgstr "В проекте ещё нет правила построения ка
 
 #: crates/ui-egui/src/site/irrigation.rs:261
 msgid "The project has no irrigation valve family: load one first."
-msgstr ""
+msgstr "В проекте нет семейства клапанов полива. Сначала загрузите его."
 
 #: crates/ui-egui/src/keynote_tool.rs:230
 msgid "The project has no keynotes yet."
@@ -36122,7 +36122,7 @@ msgstr "В проекте нет общих параметров. Импорти
 
 #: crates/ui-egui/src/site/irrigation.rs:530
 msgid "The project has no sprinkler family: load one first."
-msgstr ""
+msgstr "В проекте нет семейства дождевателей. Сначала загрузите его."
 
 #: crates/ui-egui/src/site/landscape.rs:685
 msgid "The project has no text or number parameter to number into: make one in Manage > Project Parameters first."
@@ -36232,11 +36232,11 @@ msgstr "Ограничения застройки участка и выход �
 
 #: crates/core/src/codes.rs:662
 msgid "The radii a rectangular duct's elbows are tried at before a square throat with vanes, and how steeply a transition may change a duct's size."
-msgstr ""
+msgstr "Радиусы отводов прямоугольных воздуховодов, которые проверяются перед выбором отвода с прямым внутренним углом и направляющими лопатками, и предельный угол перехода."
 
 #: crates/core/src/codes.rs:630
 msgid "The radii cable tray bends come in."
-msgstr ""
+msgstr "Доступные радиусы отводов кабельных лотков."
 
 #: crates/ui-egui/src/railingtype.rs:436
 msgid "The radius of the curve. 0 makes a sharp corner."
@@ -36389,7 +36389,7 @@ msgstr "У выбранного элемента нет типа для копи
 
 #: crates/ui-egui/src/routing.rs:26
 msgid "The selected pipes re-graded to fall at this slope, toward the lowest"
-msgstr ""
+msgstr "Выбранным трубам будет задан этот уклон в сторону самой низкой точки"
 
 #: crates/ui-egui/src/lib.rs:5597
 msgid "The selected roof isn't over that one anywhere. Move it, or edit its footprint, so they overlap in plan."
@@ -36397,11 +36397,11 @@ msgstr "На плане выбранная крыша нигде не перек
 
 #: crates/core/src/codes.rs:820
 msgid "The services a cable tray may carry: power, lighting, data, control."
-msgstr ""
+msgstr "Назначение кабельного лотка: силовые цепи, освещение, передача данных или управление."
 
 #: crates/core/src/codes.rs:822
 msgid "The services a conduit may carry: power, lighting, data, control."
-msgstr ""
+msgstr "Назначение кабельной трубы: силовые цепи, освещение, передача данных или управление."
 
 #: crates/ui-egui/src/cowork/door.rs:148
 #: crates/ui-rune/src/app/cowork/door.rs:132
@@ -36752,7 +36752,7 @@ msgstr "Размеры зон вокруг ванны или душа, степ�
 
 #: crates/ui-egui/src/site/irrigation_check.rs:207
 msgid "The zones as a schedule of the project, to place on a sheet"
-msgstr ""
+msgstr "Спецификация зон полива для размещения на листе"
 
 #: crates/ui-egui/src/keynotes.rs:174
 msgid "Their file no longer holds them."
@@ -36814,7 +36814,7 @@ msgstr "Запустите окно командой bimcraft --control 0, за�
 
 #: crates/ui-egui/src/properties.rs:4833
 msgid "There are no drafting views: make one with View > Create > Drafting View first."
-msgstr ""
+msgstr "Чертёжных видов пока нет. Сначала создайте один через «Вид → Создать → Чертёжный вид»."
 
 #: crates/ui-egui/src/family_browser.rs:381
 msgid "There are no families in {}."
@@ -37327,7 +37327,7 @@ msgstr "Лестница соответствует всем строитель�
 
 #: crates/ui-egui/src/drafting.rs:125
 msgid "This tool needs a plan, a section or the 3D view: open one to use it."
-msgstr ""
+msgstr "Откройте план, разрез или 3D-вид, чтобы использовать этот инструмент."
 
 #: crates/ui-egui/src/lib.rs:11072
 msgid "This tool works in 3D views: open one from the Project Browser."
@@ -37430,7 +37430,7 @@ msgstr "Трёхфазная розетка"
 
 #: crates/core/src/graphics.rs:287
 msgid "Throw"
-msgstr ""
+msgstr "Дальность полива"
 
 #: crates/ui-egui/src/codes.rs:1559
 msgid "Thunderstorms (AQ)"
@@ -37656,7 +37656,7 @@ msgstr "До (°)"
 
 #: crates/ui-egui/src/site/irrigation.rs:282
 msgid "To Hold Its Valves"
-msgstr ""
+msgstr "По габаритам клапанов"
 
 #: crates/ui-egui/src/parameters.rs:1292
 msgid "To add: {}"
@@ -37965,7 +37965,7 @@ msgstr "Токсичность для домашних животных:"
 
 #: crates/ui-egui/src/export/mod.rs:658
 msgid "Trace projected edges of sections and elevations placed on sheets"
-msgstr ""
+msgstr "Векторизовать проекционные рёбра разрезов и фасадов, размещённых на листах"
 
 #: crates/ui-egui/src/parameters.rs:868
 msgid "Transfer"
@@ -37989,7 +37989,7 @@ msgstr "Перенести в «{}»"
 
 #: crates/ui-egui/src/routing.rs:98
 msgid "Transitions"
-msgstr ""
+msgstr "Переходы"
 
 #: crates/core/src/site/scanned.rs:49
 msgid "Transmission Tower"
@@ -38377,7 +38377,7 @@ msgstr "Сначала введите имя набора."
 
 #: crates/ui-egui/src/codes/catalog.rs:121
 msgid "Type a name no entry has"
-msgstr ""
+msgstr "Введите уникальное имя"
 
 #: crates/ui-egui/src/standards.rs:1025
 msgid "Type a new name next to Rename first."
@@ -38538,7 +38538,7 @@ msgstr "Тип {}"
 #: crates/ui-egui/src/routing.rs:247
 #: crates/ui-egui/src/routing.rs:249
 msgid "Type's"
-msgstr ""
+msgstr "По типу"
 
 #: crates/ui-egui/src/areas.rs:709
 #: crates/ui-egui/src/lib.rs:10598
@@ -38780,7 +38780,7 @@ msgstr "Стержни без основы"
 
 #: crates/ui-egui/src/routing.rs:99
 msgid "Unions"
-msgstr ""
+msgstr "Муфты"
 
 #: crates/core/src/window_units.rs:32
 msgid "Unit Count"
@@ -39334,20 +39334,20 @@ msgstr "Значения; через; точку с запятой"
 #: crates/core/src/irrigation/colours.rs:47
 #: crates/core/src/schedule.rs:1611
 msgid "Valve"
-msgstr ""
+msgstr "Клапан"
 
 #: crates/core/src/irrigation/starters.rs:143
 #: crates/core/src/schedule.rs:1038
 msgid "Valve Box"
-msgstr ""
+msgstr "Клапанный бокс"
 
 #: crates/ui-egui/src/site/irrigation.rs:274
 msgid "Valve:"
-msgstr ""
+msgstr "Клапан:"
 
 #: crates/ui-egui/src/site/irrigation.rs:84
 msgid "Valves:"
-msgstr ""
+msgstr "Клапаны:"
 
 #: crates/ui-egui/src/editor/revision_table.rs:261
 #: crates/ui-egui/src/properties.rs:7257
@@ -39379,7 +39379,7 @@ msgstr "Вектор"
 
 #: crates/ui-egui/src/export/mod.rs:657
 msgid "Vector projected edges"
-msgstr ""
+msgstr "Векторные проекционные рёбра"
 
 #: crates/core/src/codes.rs:669
 msgid "Ventilation"
@@ -40031,11 +40031,11 @@ msgstr "Оси стен"
 
 #: crates/ui-egui/src/properties.rs:7876
 msgid "Wall clearance"
-msgstr ""
+msgstr "Зазор до стены"
 
 #: crates/ui-egui/src/orbit.rs:3852
 msgid "Wall clearance {}"
-msgstr ""
+msgstr "Зазор до стены: {}"
 
 #: crates/core/src/dims.rs:505
 msgid "Wall faces"
@@ -40165,11 +40165,11 @@ msgstr "Общая потребность в воде"
 
 #: crates/ui-egui/src/site/irrigation.rs:151
 msgid "Water Source"
-msgstr ""
+msgstr "Источник воды"
 
 #: crates/ui-egui/src/site/irrigation.rs:149
 msgid "Water Source: a pump or a mains tap that feeds the irrigation, placed with the Component tool. Its Available Flow and Available Pressure, in Properties, are what the zones are checked against"
-msgstr ""
+msgstr "Источник воды. Насос или врезка в водопровод для подачи воды на полив. Размещается инструментом «Компонент». Зоны проверяются по значениям «Доступный расход» и «Доступное давление» в свойствах"
 
 #: crates/ui-egui/src/site/stormwater.rs:394
 msgid "Water at a wall"
@@ -40297,7 +40297,7 @@ msgstr "Условия проверки ячеек"
 
 #: crates/core/src/codes.rs:760
 msgid "What lawns and plants need of water in a week, as a share of the climate's evapotranspiration, and how fast soils take it in."
-msgstr ""
+msgstr "Доля климатической эвапотранспирации, определяющая недельную потребность газонов и растений в воде, и скорость впитывания воды разными грунтами."
 
 #: crates/ui-egui/src/phasing.rs:76
 msgid "What stands before the work and what it takes down, drawn as the phases' overrides say"
@@ -40369,7 +40369,7 @@ msgstr "Новое строительство на фоне исходного �
 
 #: crates/ui-egui/src/site/irrigation.rs:313
 msgid "What the zone it feeds is called. Blank names it by the valve"
-msgstr ""
+msgstr "Название зоны, которую питает клапан. Если поле пустое, используется имя клапана"
 
 #: crates/core/src/type_mark.rs:77
 msgid "What there is to say of this one"
@@ -40476,7 +40476,7 @@ msgstr "Нарушения и нормы по разделам проекта. �
 
 #: crates/ui-egui/src/site/irrigation.rs:566
 msgid "Where its arc starts, in degrees counter-clockwise from east; the arc goes on counter-clockwise"
-msgstr ""
+msgstr "Начальный угол сектора в градусах против часовой стрелки от направления на восток. Сектор также строится против часовой стрелки"
 
 #: crates/ui-egui/src/clouds.rs:128
 msgid "Where its file's coordinates put it, as the survey placed it"
@@ -40545,7 +40545,7 @@ msgstr "Элементы, включённые в спецификацию"
 
 #: crates/core/src/codes.rs:728
 msgid "Which fittings a drain may change direction with, from horizontal to vertical, back, and level, and how sharp its bends may be."
-msgstr ""
+msgstr "Фасонные элементы для изменения направления канализации при переходе с горизонтального участка на вертикальный, обратно или на том же уровне, а также допустимые углы поворота."
 
 #: crates/ui-rune/src/discipline/frame_rule.rs:31
 msgid "Which framing rule the selected walls, floors and roofs are framed to."
@@ -40644,7 +40644,7 @@ msgstr "Ширина (поперёк)"
 #: crates/core/src/routing/starters.rs:752
 #: crates/core/src/routing/starters.rs:820
 msgid "Width 2"
-msgstr ""
+msgstr "Ширина 2"
 
 #: crates/ui-egui/src/dimtypes.rs:181
 #: crates/ui-egui/src/gridtypes.rs:149
@@ -40845,7 +40845,7 @@ msgstr "Провода"
 
 #: crates/ui-egui/src/site/irrigation_check.rs:140
 msgid "With a soil, a day's watering is broken into cycles as long as it takes the water in"
-msgstr ""
+msgstr "Если выбран грунт, суточный полив разбивается на циклы с учётом времени впитывания воды"
 
 #: crates/ui-egui/src/tagcheck.rs:289
 msgid "Without a tag in any of these plans: {}"
@@ -41027,7 +41027,7 @@ msgstr "Экспортировано поверхностей: {}. Файл: {}.
 
 #: crates/ui-egui/src/routing.rs:650
 msgid "Wye"
-msgstr ""
+msgstr "Y-образный тройник"
 
 #: crates/ui-egui/src/canvas.rs:2971
 #: crates/ui-egui/src/editor/nested.rs:537
@@ -41239,15 +41239,15 @@ msgstr "Зигзаг"
 #: crates/core/src/schedule.rs:1034
 #: crates/ui-egui/src/site/irrigation_check.rs:154
 msgid "Zone"
-msgstr ""
+msgstr "Зона"
 
 #: crates/ui-egui/src/site/irrigation_check.rs:206
 msgid "Zone Schedule"
-msgstr ""
+msgstr "Спецификация зон"
 
 #: crates/core/src/irrigation/starters.rs:140
 msgid "Zone Valve"
-msgstr ""
+msgstr "Клапан зоны полива"
 
 #: crates/core/src/places.rs:278
 msgid "Zone on the national datum"
@@ -41255,11 +41255,11 @@ msgstr "Зона на национальном датуме"
 
 #: crates/ui-egui/src/site/irrigation.rs:310
 msgid "Zone:"
-msgstr ""
+msgstr "Зона:"
 
 #: crates/ui-egui/src/site/irrigation.rs:138
 msgid "Zones"
-msgstr ""
+msgstr "Зоны"
 
 #: crates/core/src/codes.rs:477
 msgid "Zoning"
@@ -41877,7 +41877,7 @@ msgstr "набор вариантов конструкции"
 
 #: crates/ui-egui/src/reinforce.rs:571
 msgid "dg (mm)"
-msgstr ""
+msgstr "dg (мм)"
 
 #: crates/ui-egui/src/electrical.rs:188
 #: crates/ui-rune/src/messages.rs:412
@@ -42080,7 +42080,7 @@ msgstr "изнутри"
 
 #: crates/ui-egui/src/site/irrigation.rs:619
 msgid "irrigation pipe: `{}` is not a depth"
-msgstr ""
+msgstr "Труба полива: `{}` не является значением глубины"
 
 #: crates/ui-egui/src/properties.rs:8206
 msgid "is greater than"
@@ -42193,7 +42193,7 @@ msgstr "новая"
 #: crates/ui-egui/src/codes/catalog.rs:270
 #: crates/ui-egui/src/codes.rs:1309
 msgid "new in this project"
-msgstr ""
+msgstr "новое в этом проекте"
 
 #: crates/ui-rune/src/ui/dialog.rs:70
 msgid "no"
@@ -42319,7 +42319,7 @@ msgstr "изображение"
 
 #: crates/ui-egui/src/routing.rs:74
 msgid "pipe: `{}` is not a slope in per cent"
-msgstr ""
+msgstr "Труба: `{}` не является значением уклона в процентах"
 
 #: crates/core/src/curves.rs:133
 msgid "polyline"
@@ -43610,7 +43610,7 @@ msgstr "Элементов: {}. Бетон: {} м³, опалубка: {} {}, с
 
 #: crates/ui-egui/src/site/irrigation_check.rs:171
 msgid "{} min"
-msgstr ""
+msgstr "{} мин"
 
 #: crates/ui-egui/src/start.rs:149
 msgid "{} min ago"
@@ -43618,7 +43618,7 @@ msgstr "{} мин назад"
 
 #: crates/ui-egui/src/site/irrigation_check.rs:169
 msgid "{} min, {} x {} min a day"
-msgstr ""
+msgstr "{} мин, {} × {} мин в день"
 
 #: crates/ui-egui/src/assistant.rs:582
 msgid "{} models from OpenRouter"
@@ -43712,7 +43712,7 @@ msgstr "Тайлы: {} из {}"
 
 #: crates/ui-egui/src/table_edit.rs:499
 msgid "{} of {} types selected"
-msgstr ""
+msgstr "Выбрано типов: {} из {}"
 
 #: crates/ui-egui/src/canvas.rs:9489
 msgid "{} of {} up, at {}"
@@ -43915,11 +43915,11 @@ msgstr "Выбрано: {}."
 
 #: crates/ui-egui/src/codes/catalog.rs:92
 msgid "{} sizes"
-msgstr ""
+msgstr "Типоразмеров: {}"
 
 #: crates/ui-egui/src/codes/catalog.rs:94
 msgid "{} sizes, {}–{}"
-msgstr ""
+msgstr "Типоразмеров: {}, {}–{}"
 
 #: crates/ui-egui/src/editor/code_window.rs:141
 msgid "{} solids, {} triangles"
@@ -44093,7 +44093,7 @@ msgstr "Выполнение «{}» остановлено."
 
 #: crates/ui-egui/src/codes/catalog.rs:97
 msgid "{} widths × {} depths"
-msgstr ""
+msgstr "{} вариантов ширины × {} вариантов высоты"
 
 #: crates/ui-egui/src/editor/modify.rs:677
 msgid "{} works in a plan or an elevation, not in {3D}."
@@ -44450,7 +44450,7 @@ msgstr "{}: в проекте нет семейств для размещени�
 
 #: crates/ui-egui/src/route_draw.rs:518
 msgid "{}: the view sees its work plane edge-on: turn the view, or set another work plane (Set)"
-msgstr ""
+msgstr "{}: рабочая плоскость видна с ребра. Поверните вид или выберите другую плоскость командой «Задать»"
 
 #: crates/ui-egui/src/orbit/tools3d.rs:389
 msgid "{}: the work plane faces you; points go up and down as well as along"
@@ -44646,7 +44646,7 @@ msgstr "Кабельный лоток"
 #: crates/ui-egui/src/lang.rs:378
 msgctxt "category"
 msgid "Cable Tray Fitting"
-msgstr ""
+msgstr "Фасонный элемент кабельного лотка"
 
 #: crates/ui-egui/src/lang.rs:361
 #: crates/ui-rune/src/props/names.rs:22
@@ -44693,7 +44693,7 @@ msgstr "Кабельная труба"
 #: crates/ui-egui/src/lang.rs:379
 msgctxt "category"
 msgid "Conduit Fitting"
-msgstr ""
+msgstr "Фасонный элемент кабельной трубы"
 
 #: crates/ui-egui/src/lang.rs:425
 #: crates/ui-rune/src/props/names.rs:70
@@ -44761,7 +44761,7 @@ msgstr "Водосточная труба"
 #: crates/ui-egui/src/lang.rs:359
 msgctxt "category"
 msgid "Drafting View"
-msgstr ""
+msgstr "Чертёжный вид"
 
 #: crates/ui-egui/src/lang.rs:373
 #: crates/ui-rune/src/props/names.rs:30
@@ -44778,12 +44778,12 @@ msgstr "Воздуховод"
 #: crates/ui-egui/src/lang.rs:377
 msgctxt "category"
 msgid "Duct Accessory"
-msgstr ""
+msgstr "Арматура воздуховода"
 
 #: crates/ui-egui/src/lang.rs:376
 msgctxt "category"
 msgid "Duct Fitting"
-msgstr ""
+msgstr "Фасонный элемент воздуховода"
 
 #: crates/ui-egui/src/lang.rs:448
 #: crates/ui-rune/src/props/names.rs:85
@@ -44884,7 +44884,7 @@ msgstr "Типовой компонент"
 #: crates/ui-egui/src/lang.rs:451
 msgctxt "category"
 msgid "Graphic Legend"
-msgstr ""
+msgstr "Графическая легенда"
 
 #: crates/ui-egui/src/lang.rs:355
 #: crates/ui-rune/src/props/names.rs:17
@@ -44911,22 +44911,22 @@ msgstr "Смотровой колодец"
 #: crates/ui-egui/src/lang.rs:435
 msgctxt "category"
 msgid "Irrigation Pipe"
-msgstr ""
+msgstr "Труба полива"
 
 #: crates/ui-egui/src/lang.rs:436
 msgctxt "category"
 msgid "Irrigation Sprinkler"
-msgstr ""
+msgstr "Дождеватель"
 
 #: crates/ui-egui/src/lang.rs:437
 msgctxt "category"
 msgid "Irrigation Valve"
-msgstr ""
+msgstr "Клапан полива"
 
 #: crates/ui-egui/src/lang.rs:439
 msgctxt "category"
 msgid "Irrigation Zone"
-msgstr ""
+msgstr "Зона полива"
 
 #: crates/ui-egui/src/lang.rs:348
 msgctxt "category"
@@ -45331,7 +45331,7 @@ msgstr "Импорт САПР"
 #: crates/ui-egui/src/lang.rs:378
 msgctxt "category-plural"
 msgid "Cable Tray Fittings"
-msgstr ""
+msgstr "Фасонные элементы кабельных лотков"
 
 #: crates/ui-egui/src/lang.rs:442
 #: crates/ui-rune/src/props/names.rs:81
@@ -45384,7 +45384,7 @@ msgstr "Компоненты"
 #: crates/ui-egui/src/lang.rs:379
 msgctxt "category-plural"
 msgid "Conduit Fittings"
-msgstr ""
+msgstr "Фасонные элементы кабельных труб"
 
 #: crates/ui-egui/src/lang.rs:441
 #: crates/ui-rune/src/props/names.rs:80
@@ -45452,7 +45452,7 @@ msgstr "Водосточные трубы"
 #: crates/ui-egui/src/lang.rs:359
 msgctxt "category-plural"
 msgid "Drafting Views"
-msgstr ""
+msgstr "Чертёжные виды"
 
 #: crates/ui-egui/src/lang.rs:373
 #: crates/ui-rune/src/props/names.rs:30
@@ -45463,12 +45463,12 @@ msgstr "Сливы"
 #: crates/ui-egui/src/lang.rs:377
 msgctxt "category-plural"
 msgid "Duct Accessories"
-msgstr ""
+msgstr "Арматура воздуховодов"
 
 #: crates/ui-egui/src/lang.rs:376
 msgctxt "category-plural"
 msgid "Duct Fittings"
-msgstr ""
+msgstr "Фасонные элементы воздуховодов"
 
 #: crates/ui-egui/src/lang.rs:440
 #: crates/ui-rune/src/props/names.rs:79
@@ -45579,7 +45579,7 @@ msgstr "Типовые компоненты"
 #: crates/ui-egui/src/lang.rs:451
 msgctxt "category-plural"
 msgid "Graphic Legends"
-msgstr ""
+msgstr "Графические легенды"
 
 #: crates/ui-egui/src/lang.rs:355
 #: crates/ui-rune/src/props/names.rs:17
@@ -45606,22 +45606,22 @@ msgstr "Смотровые колодцы"
 #: crates/ui-egui/src/lang.rs:435
 msgctxt "category-plural"
 msgid "Irrigation Pipes"
-msgstr ""
+msgstr "Трубы полива"
 
 #: crates/ui-egui/src/lang.rs:436
 msgctxt "category-plural"
 msgid "Irrigation Sprinklers"
-msgstr ""
+msgstr "Дождеватели"
 
 #: crates/ui-egui/src/lang.rs:437
 msgctxt "category-plural"
 msgid "Irrigation Valves"
-msgstr ""
+msgstr "Клапаны полива"
 
 #: crates/ui-egui/src/lang.rs:439
 msgctxt "category-plural"
 msgid "Irrigation Zones"
-msgstr ""
+msgstr "Зоны полива"
 
 #: crates/ui-egui/src/lang.rs:348
 msgctxt "category-plural"
@@ -45988,22 +45988,22 @@ msgstr "Провода"
 #: crates/ui-egui/src/connectors.rs:117
 msgctxt "connector"
 msgid "Inlet"
-msgstr ""
+msgstr "Вход"
 
 #: crates/ui-egui/src/connectors.rs:118
 msgctxt "connector"
 msgid "Outlet"
-msgstr ""
+msgstr "Выход"
 
 #: crates/ui-egui/src/connectors.rs:126
 msgctxt "connector"
 msgid "connected"
-msgstr ""
+msgstr "подключён"
 
 #: crates/ui-egui/src/connectors.rs:126
 msgctxt "connector"
 msgid "open"
-msgstr ""
+msgstr "не подключён"
 
 #: crates/core/src/site/limits.rs:57
 msgctxt "edge"
@@ -46083,12 +46083,12 @@ msgstr "Верх"
 #: crates/ui-egui/src/site/irrigation.rs:93
 msgctxt "valve box"
 msgid "Branching"
-msgstr ""
+msgstr "С ответвлениями"
 
 #: crates/ui-egui/src/site/irrigation.rs:93
 msgctxt "valve box"
 msgid "In a Row"
-msgstr ""
+msgstr "В ряд"
 
 #: crates/ui-egui/src/notes.rs:614
 #~ msgid "Border Line Weight"
