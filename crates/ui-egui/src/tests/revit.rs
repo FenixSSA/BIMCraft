@@ -8,6 +8,7 @@ use std::sync::Mutex;
 use std::time::Duration;
 
 use bimcraft_core::import::Imported;
+use bimcraft_core::progress::Progress;
 
 use super::*;
 use crate::revit::{Importer, open_extensions};
@@ -34,11 +35,15 @@ struct Rig {
 
 /// The app on a project of four walls, with a reader that answers `answer()` whatever it is given.
 fn rig(answer: impl Fn() -> Result<Imported, String> + Send + Sync + 'static) -> Rig {
+    rig_reading(move |_| answer())
+}
+
+fn rig_reading(answer: impl Fn(Arc<Progress>) -> Result<Imported, String> + Send + Sync + 'static) -> Rig {
     let asked: Arc<Mutex<Vec<PathBuf>>> = Arc::default();
     let log = Arc::clone(&asked);
-    let reader: Importer = Arc::new(move |path: &Path, _progress| {
+    let reader: Importer = Arc::new(move |path: &Path, progress| {
         log.lock().unwrap().push(path.to_path_buf());
-        answer()
+        answer(progress)
     });
     let mut h = app(BOX);
     h.state_mut().revit = Some(reader);
@@ -235,14 +240,18 @@ fn while_a_revit_file_is_read_the_window_says_so_stays_alive_and_holds_still() {
 
 #[test]
 fn cancelling_revit_keeps_the_original_project_even_when_the_reader_returns_success() {
-    let (mut r, release) = gated();
+    let (started, watching) = std::sync::mpsc::channel();
+    let (release, gate) = std::sync::mpsc::channel::<()>();
+    let gate = Mutex::new(gate);
+    let mut r = rig_reading(move |progress| {
+        started.send(progress).map_err(|e| e.to_string())?;
+        gate.lock().map_err(|e| e.to_string())?.recv_timeout(Duration::from_secs(20)).map_err(|e| e.to_string())?;
+        Ok(survey(&[]))
+    });
     let model = Arc::clone(&r.h.state().session.model);
     let count = r.h.state().project_count();
     r.open("/projects/house.rvt");
-    r.h.step();
-    r.h.get_by_label("Cancel").click_accesskit();
-    r.h.step();
-    assert!(r.h.query_by_label("Cancelling…").is_some());
+    watching.recv_timeout(Duration::from_secs(5)).unwrap().cancel();
     release.send(()).unwrap();
     r.done();
     assert_eq!(r.h.state().project_count(), count);
