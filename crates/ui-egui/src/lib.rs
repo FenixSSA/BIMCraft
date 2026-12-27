@@ -199,7 +199,7 @@ mod workplane;
 mod zoom;
 
 use std::cell::RefCell;
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Weak};
 
@@ -2454,14 +2454,37 @@ struct TabVis {
 struct TabEvents {
     clicked: Option<projects::OpenTab>,
     closed: Option<projects::OpenTab>,
+    bulk_closed: Option<(projects::OpenTab, Vec<projects::OpenTab>)>,
     float: Option<projects::OpenTab>,
     drag: Option<projects::OpenTab>,
     group_toggle: Option<bool>,
     hidden: Option<projects::OpenTab>,
 }
 
+/// The part of the tab row to close around the tab whose menu was opened.
+#[derive(Clone, Copy)]
+enum CloseTabs {
+    Others,
+    Left,
+    Right,
+}
+
+impl CloseTabs {
+    fn targets(self, row: &[projects::OpenTab], chosen: projects::OpenTab) -> Vec<projects::OpenTab> {
+        let Some(pivot) = row.iter().position(|tab| *tab == chosen) else { return Vec::new() };
+        let close = |i| match self {
+            Self::Others => i != pivot,
+            Self::Left => i < pivot,
+            Self::Right => i > pivot,
+        };
+        let mut kept: HashSet<_> = row.iter().enumerate().filter(|(i, _)| !close(*i)).map(|(_, tab)| tab.owner).collect();
+        // A document whose whole group lies in this range keeps its rightmost tab. Floating views are outside the row.
+        row.iter().copied().enumerate().rev().filter_map(|(i, tab)| (close(i) && !kept.insert(tab.owner)).then_some(tab)).collect()
+    }
+}
+
 /// Draws one view tab: its tinted pill, family icon, close button and right-click menu (with the Group Tabs checkbox).
-fn draw_view_tab(ui: &mut Ui, v: &TabVis, grouped_now: bool, events: &mut TabEvents) -> Rect {
+fn draw_view_tab(ui: &mut Ui, v: &TabVis, row: &[projects::OpenTab], grouped_now: bool, events: &mut TabEvents) -> Rect {
     let family = v.family.is_some();
     let sense = if family { Sense::click() } else { Sense::click_and_drag() };
     let lead = if family { 18.0 } else { 0.0 };
@@ -2479,10 +2502,12 @@ fn draw_view_tab(ui: &mut Ui, v: &TabVis, grouped_now: bool, events: &mut TabEve
         r
     };
     self_close(ui, v, &r, events);
-    if r.clicked() {
+    if v.has_close && r.middle_clicked() {
+        events.closed = Some(v.tab);
+    } else if r.clicked() {
         events.clicked = Some(v.tab);
     }
-    if r.drag_started() {
+    if r.drag_started_by(egui::PointerButton::Primary) {
         events.drag = Some(v.tab);
     }
     r.context_menu(|ui| {
@@ -2494,8 +2519,20 @@ fn draw_view_tab(ui: &mut Ui, v: &TabVis, grouped_now: bool, events: &mut TabEve
         if ui.add_enabled(v.has_close && v.family.is_none(), egui::Button::new(t("Float"))).clicked() {
             events.float = Some(v.tab);
         }
-        if ui.add_enabled(v.has_close, egui::Button::new(t("Close"))).clicked() {
+        if ui.add_enabled(v.has_close, egui::Button::new(t("Close Tab"))).clicked() {
             events.closed = Some(v.tab);
+            ui.close();
+        }
+        for (action, label) in [
+            (CloseTabs::Others, msg!("Close Other Tabs")),
+            (CloseTabs::Left, msg!("Close Tabs to the Left")),
+            (CloseTabs::Right, msg!("Close Tabs to the Right")),
+        ] {
+            let targets = action.targets(row, v.tab);
+            if ui.add_enabled(!targets.is_empty(), egui::Button::new(t(label))).clicked() {
+                events.bulk_closed = Some((v.tab, targets));
+                ui.close();
+            }
         }
     });
     r.rect
@@ -2517,7 +2554,7 @@ fn self_close(ui: &mut Ui, v: &TabVis, r: &Response, events: &mut TabEvents) {
     for (a, b) in [(vec2(-d, -d), vec2(d, d)), (vec2(-d, d), vec2(d, -d))] {
         ui.painter().line_segment([x.center() + a, x.center() + b], Stroke::new(1.2, ink));
     }
-    if c.clicked() {
+    if c.clicked() || c.middle_clicked() {
         events.closed = Some(v.tab);
     }
 }
@@ -3988,6 +4025,9 @@ impl BimApp {
                 // it, so they are over it for the hand too.
                 let pane = ui.available_rect_before_wrap();
                 self.views_rect = pane;
+                // The fixed-height row is painted after the view. Reserve its height now for the navigation controls.
+                let tab_height = FLOATING_CARD + if style::archicad() { 2.0 } else { 0.0 };
+                self.tabs_foot = pane.top() + f32::from(style::gap()) + tab_height;
                 ui.scope_builder(UiBuilder::new().max_rect(pane), |ui| self.view_pane(ui, front));
                 // A child that takes no room of the pane's: over the view, not after it. Each group of tabs is its own card.
                 let mut over = ui.new_child(UiBuilder::new().id_salt("view-tabs").max_rect(pane));
@@ -10077,9 +10117,12 @@ impl BimApp {
         self.options_rect = if shown.inner { shown.response.rect } else { Rect::NOTHING };
     }
 
-    /// Where a view's navigation bar starts: at its top right, or under the Options Bar when that reaches over it.
+    /// Where a view's navigation bar starts: at its top right, clear of the floating tabs and the Options Bar.
     pub(crate) fn nav_corner(&self, view: Rect) -> Pos2 {
-        let at = view.right_top() + vec2(-46.0, 14.0);
+        let mut at = view.right_top() + vec2(-46.0, 14.0);
+        if self.arrange == dock::Arrange::Tabs && view == self.views_rect {
+            at.y = at.y.max(self.tabs_foot + 6.0);
+        }
         // In the 3D view the house (or the triad in its place) stands left of the bar: the two go under the Options Bar where
         // it reaches over the house, too.
         let house = (self.sheet == Sheet::View3D).then(|| crate::view_house::rect(view, at)).flatten();
@@ -11776,7 +11819,7 @@ impl BimApp {
                             if i > 0 {
                                 ui.add_space(2.0);
                             }
-                            let r = draw_view_tab(ui, v, grouped, &mut events);
+                            let r = draw_view_tab(ui, v, &tabs, grouped, &mut events);
                             rects.push((v.tab.sheet, r));
                         }
                         if show_fake {
@@ -11808,7 +11851,7 @@ impl BimApp {
                                     if k > 0 {
                                         ui.add_space(2.0);
                                     }
-                                    let r = draw_view_tab(ui, &vis[idx], grouped, &mut events);
+                                    let r = draw_view_tab(ui, &vis[idx], &tabs, grouped, &mut events);
                                     rects.push((vis[idx].tab.sheet, r));
                                 }
                             });
@@ -11822,7 +11865,7 @@ impl BimApp {
                             if k > 0 {
                                 ui.add_space(2.0);
                             }
-                            let r = draw_view_tab(ui, &vis[idx], grouped, &mut events);
+                            let r = draw_view_tab(ui, &vis[idx], &tabs, grouped, &mut events);
                             rects.push((vis[idx].tab.sheet, r));
                             bar = union(bar, r);
                         }
@@ -11849,7 +11892,7 @@ impl BimApp {
                     if i > 0 {
                         ui.add_space(2.0);
                     }
-                    let r = draw_view_tab(ui, v, grouped, &mut events);
+                    let r = draw_view_tab(ui, v, &tabs, grouped, &mut events);
                     rects.push((v.tab.sheet, r));
                     bar = union(bar, r);
                 }
@@ -11893,6 +11936,15 @@ impl BimApp {
                     self.request_close_project(id, &ctx);
                 }
             } else {
+                self.close_tab(tab.owner, tab.sheet);
+            }
+        }
+        if let Some((chosen, targets)) = events.bulk_closed {
+            let owner = self.active_doc().map_or(projects::TabOwner::Project(self.project_seq), projects::TabOwner::Family);
+            if targets.contains(&projects::OpenTab { owner, sheet: self.sheet }) {
+                self.activate_tab(chosen.owner, chosen.sheet);
+            }
+            for tab in targets {
                 self.close_tab(tab.owner, tab.sheet);
             }
         }

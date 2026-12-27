@@ -942,13 +942,11 @@ impl BimApp {
         }
         self.drop_headers.push((shown, rect, floating));
         let lone = stack.tabs.len() == 1;
-        if lone {
-            let title = self.palette_title(shown);
-            back.widget_info(|| WidgetInfo::labeled(Role::Label, true, &title));
-            let at = rect.left_center() + vec2(12.0, 0.0);
-            ui.painter().text(at, Align2::LEFT_CENTER, title, crate::style::semibold(13.0), pal().text);
+        let title = lone.then(|| self.palette_title(shown));
+        if let Some(title) = &title {
+            back.widget_info(|| WidgetInfo::labeled(Role::Label, true, title.as_str()));
         }
-        let back = if let Palette::Plugin(i) = shown
+        let mut back = if let Palette::Plugin(i) = shown
             && let Some(panel) = plugin_palette(i)
         {
             back.on_hover_text(tf("Plugin panel: {}", &[panel.plugin_name]))
@@ -970,7 +968,8 @@ impl BimApp {
         {
             f.at = at - self.grab;
         }
-        ui.scope_builder(UiBuilder::new().max_rect(rect.shrink2(vec2(4.0, 2.0))).layout(Layout::left_to_right(Align::Center)), |ui| {
+        let header_ui = UiBuilder::new().max_rect(rect.shrink2(vec2(4.0, 2.0))).layout(Layout::left_to_right(Align::Center));
+        let header = ui.scope_builder(header_ui, |ui| {
             ui.spacing_mut().item_spacing.x = 2.0;
             if !lone {
                 for tab in &stack.tabs {
@@ -984,7 +983,7 @@ impl BimApp {
                     self.palette_menu_popup(&r, *tab);
                 }
             }
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            let controls = ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 let name = shown.title();
                 // The Tools palette is BIMCraft's ribbon in another dress: like the ribbon, no box closes it.
                 if shown != Palette::Tools && icon_button(ui, Icon::Close, &tf("Close {}", &[&name])).clicked() {
@@ -992,8 +991,24 @@ impl BimApp {
                 }
                 let r = icon_button(ui, Icon::Dock, &tf("Dock {}", &[&name]));
                 Popup::menu(&r).show(|ui| self.dock_menu(ui, shown, rect));
+                r.rect.left()
             });
+            controls.inner
         });
+        if let Some(title) = title {
+            let ink = pal().text;
+            let left = rect.left() + 12.0;
+            let right = (header.inner - 6.0).max(left);
+            let mut job = egui::text::LayoutJob::simple_singleline(title.clone(), crate::style::semibold(13.0), ink);
+            job.wrap = egui::text::TextWrapping::truncate_at_width(right - left);
+            let galley = ui.painter().layout_job(job);
+            if galley.elided {
+                back = back.on_hover_text(title);
+            }
+            let text_rect = Rect::from_min_max(pos2(left, rect.top()), pos2(right, rect.bottom()));
+            let at = text_rect.left_center() - vec2(0.0, galley.size().y / 2.0);
+            ui.painter().with_clip_rect(text_rect).galley(at, galley, ink);
+        }
         self.palette_menu_popup(&back, shown);
         let body = Frame::NONE;
         body.show(ui, |ui| {

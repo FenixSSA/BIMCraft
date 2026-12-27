@@ -7671,6 +7671,10 @@ msgstr ""
 msgid "Close Inactive Views: keep this view and one view of every other open family"
 msgstr ""
 
+#: crates/ui-egui/src/lib.rs:2527
+msgid "Close Other Tabs"
+msgstr "Fermer les autres onglets"
+
 #: crates/ui-egui/src/lib.rs:7933
 #: crates/ui-egui/src/lib.rs:11701
 msgid "Close Project"
@@ -7680,9 +7684,21 @@ msgstr ""
 msgid "Close Shaft"
 msgstr ""
 
+#: crates/ui-egui/src/lib.rs:2522
+msgid "Close Tab"
+msgstr "Fermer l’onglet"
+
 #: crates/ui-egui/src/codes.rs:1421
 msgid "Close Table"
 msgstr ""
+
+#: crates/ui-egui/src/lib.rs:2528
+msgid "Close Tabs to the Left"
+msgstr "Fermer les onglets à gauche"
+
+#: crates/ui-egui/src/lib.rs:2529
+msgid "Close Tabs to the Right"
+msgstr "Fermer les onglets à droite"
 
 #: crates/ui-egui/src/editor/tabs.rs:360
 #: crates/ui-rune/src/messages.rs:86

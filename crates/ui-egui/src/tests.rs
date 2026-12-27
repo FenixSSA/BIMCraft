@@ -8583,6 +8583,7 @@ mod window;
 mod work_plane_based;
 mod working3d;
 mod workplane;
+mod workspace_layout;
 
 #[test]
 fn a_mass_edits_its_levels_and_its_top_outline_in_its_properties_which_lofts_it() {
