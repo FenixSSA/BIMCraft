@@ -224,17 +224,12 @@ mod gpu {
 /// The view house drawn alone in `rect` as `cam` turns it, with the pointer at `hover`: the colours at `at`. (The family's
 /// {3D} keeps its pictures in a renderer that draws none, so the house is drawn on a harness of its own.)
 fn house_ink(cam: Camera, rect: egui::Rect, hover: Option<Pos2>, at: &[Pos2]) -> Vec<[u8; 4]> {
-    named_ink(cam, rect, hover, 0.0, at)
-}
-
-/// As [`house_ink`], with the sides' names `names` of the way faded in.
-fn named_ink(cam: Camera, rect: egui::Rect, hover: Option<Pos2>, names: f32, at: &[Pos2]) -> Vec<[u8; 4]> {
     let colours = crate::view_house::Colours::default();
     let mut h = Harness::builder()
         .with_accessibility_check(false)
         .allow_missing_glyphs()
         .with_size([240.0, 140.0])
-        .build_ui(move |ui| crate::view_house::draw(ui.painter(), &cam, rect, hover, names, &colours));
+        .build_ui(move |ui| crate::view_house::draw(ui.painter(), &cam, rect, hover, &colours));
     h.run();
     let image = h.render().unwrap();
     at.iter().map(|p| image.get_pixel(p.x.round() as u32, p.y.round() as u32).0).collect()
@@ -251,13 +246,14 @@ fn view_house_zones_screenshots() {
     let front = Camera { azimuth: -90.0, elevation: 0.0, ..home };
     let below = Camera { azimuth: 30.0, elevation: -35.0, ..home };
     let back = Camera { azimuth: 135.0, elevation: 50.0, ..home };
+    let previous = crate::lang::get();
+    crate::lang::set(crate::lang::Lang::Russian);
     let rect = egui::Rect::from_min_size(egui::pos2(14.0, 14.0), vec2(crate::view_house::SIZE, crate::view_house::SIZE));
     for dark in [false, true] {
         for (view, cam) in [("home", home), ("front", front), ("below", below), ("back", back)] {
             for (name, zone) in [("none", None), ("face", Some([0, -1, 0])), ("edge", Some([1, -1, 0])), ("corner", Some([1, -1, 1]))] {
                 let hover = zone.and_then(|z| crate::view_house::zone_points(&cam, rect, z).first().copied());
                 let colours = crate::view_house::Colours::default();
-                let names = if zone.is_some() { 1.0 } else { 0.0 };
                 let mut h = Harness::builder()
                     .with_accessibility_check(false)
                     .allow_missing_glyphs()
@@ -266,7 +262,7 @@ fn view_house_zones_screenshots() {
                     .build_ui(move |ui| {
                         let ground = if dark { egui::Color32::from_rgb(40, 42, 46) } else { egui::Color32::WHITE };
                         ui.painter().rect_filled(ui.max_rect().expand(8.0), 0.0, ground);
-                        crate::view_house::draw(ui.painter(), &cam, rect, hover, names, &colours);
+                        crate::view_house::draw(ui.painter(), &cam, rect, hover, &colours);
                     });
                 h.run();
                 let look = if dark { "dark" } else { "light" };
@@ -274,28 +270,23 @@ fn view_house_zones_screenshots() {
             }
         }
     }
+    crate::lang::set(previous);
 }
 
 #[test]
-fn the_view_house_s_names_are_lettered_on_its_sides_seen() {
+fn the_view_house_labels_are_localized_and_visible_without_hover() {
     let (h, _) = opened();
     let rect = egui::Rect::from_min_size(egui::pos2(60.0, 20.0), vec2(crate::view_house::SIZE, crate::view_house::SIZE));
-    let near_front = Camera { azimuth: -80.0, elevation: 5.0, ..camera(&h) };
-    // Seen from near the front, its name is across the middle of the gable's wall while the pointer is over the house: pixels
-    // round there change.
-    let middle = crate::view_house::zone_points(&near_front, rect, [0, -1, 0])[0];
-    let band: Vec<Pos2> = (-12..=12).flat_map(|dx| (-12..=12).map(move |dy| middle + vec2(dx as f32, dy as f32))).collect();
-    let (plain, named) = (named_ink(near_front, rect, None, 0.0, &band), named_ink(near_front, rect, None, 1.0, &band));
-    assert!(plain.iter().zip(&named).filter(|(a, b)| a != b).count() > 4, "FRONT is lettered there");
-    // Looking straight at the front, as a click on it leaves the camera, the name stays without the pointer.
-    let front = Camera { azimuth: -90.0, elevation: 0.0, ..camera(&h) };
-    let middle = crate::view_house::zone_points(&front, rect, [0, -1, 0])[0];
-    let band: Vec<Pos2> = (-12..=12).flat_map(|dx| (-12..=12).map(move |dy| middle + vec2(dx as f32, dy as f32))).collect();
-    assert_eq!(named_ink(front, rect, None, 0.0, &band), named_ink(front, rect, None, 1.0, &band), "FRONT stays");
-    let top = Camera { azimuth: 30.0, elevation: 90.0, ..camera(&h) };
-    let middle = crate::view_house::zone_points(&top, rect, [0, 0, 1])[0];
-    let band: Vec<Pos2> = (-12..=12).flat_map(|dx| (-12..=12).map(move |dy| middle + vec2(dx as f32, dy as f32))).collect();
-    assert_eq!(named_ink(top, rect, None, 0.0, &band), named_ink(top, rect, None, 1.0, &band), "TOP stays, from any azimuth");
+    let camera = Camera { azimuth: -65.0, elevation: 19.0, ..camera(&h) };
+    let middle = crate::view_house::zone_points(&camera, rect, [0, -1, 0])[0];
+    let probes: Vec<Pos2> = (-15..=15).flat_map(|dx| (-6..=6).map(move |dy| middle + vec2(dx as f32, dy as f32))).collect();
+    let previous = crate::lang::get();
+    crate::lang::set(crate::lang::Lang::English);
+    let english = house_ink(camera, rect, None, &probes);
+    crate::lang::set(crate::lang::Lang::Russian);
+    let russian = house_ink(camera, rect, None, &probes);
+    crate::lang::set(previous);
+    assert!(english.iter().zip(&russian).filter(|(a, b)| a != b).count() > 10, "the label is translated even off hover");
 }
 
 #[test]
@@ -415,7 +406,7 @@ fn view_house_turntable_screenshot() {
                 .with_pixels_per_point(ppp)
                 .build_ui(move |ui| {
                     ui.painter().rect_filled(ui.max_rect().expand(8.0), 0.0, egui::Color32::WHITE);
-                    crate::view_house::draw(ui.painter(), &cam, rect, None, 1.0, &colours);
+                    crate::view_house::draw(ui.painter(), &cam, rect, None, &colours);
                 });
             one.run();
             let img = one.render().unwrap();

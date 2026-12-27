@@ -1034,7 +1034,7 @@ pub struct BimApp {
     /// Whether the 3D view's section box shows what it cuts filled (Settings > Performance): off, its faces are left hollow,
     /// which spares cutting the model each time the box moves.
     pub(crate) cut_fills_3d: bool,
-    /// The view house's colours (House Colors, kept in Settings), and whether House Colors is open.
+    /// The orientation cube's colours, kept in Settings, and whether Cube Colors is open.
     pub(crate) house_colours: crate::view_house::Colours,
     pub(crate) house_colours_open: bool,
     /// Which gizmo the project's 3D views and the families' show in their corner, the view house or the triad.

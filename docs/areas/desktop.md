@@ -1177,7 +1177,7 @@ angle, for what comes to sketch on one later (an opening on a wall). A Line or P
 from the last point to the cursor, with its length (`sketch3d_preview`; the other shapes' previews are `shape_preview`'s).
 
 The navigation triad (`triad.rs`; the core's `triad.rs` has what any front end needs of it), the gizmo a 3D view shows in its corner
-when the user picks it over the view house (below; never both). Left of the 3D view's navigation bar (`BimApp::triad_rect`, which
+when the user picks it over the orientation cube (below; never both). Left of the 3D view's navigation bar (`BimApp::triad_rect`, which
 steps under the Options Bar as the bar does) stand the x, y and z axes in red, green and blue, turning with the camera, each end a marker (the positive a disc with its letter, the negative a
 ring with a minus), the far ones fainter. A click on an end turns the camera to look from that side
 (`triad::turned`): +z the top, -z the bottom, -y the front, +y the back, -x the left, +x the right; the target, closeness and lens stay,
@@ -1193,54 +1193,26 @@ its own and never reaches the model behind (the view under it is not hovered eit
 `triad_draw` draws over the picture, so the processor's and the card's alike, and the pick uses the camera alone, so it picks the same
 on both. A floating or linked 3D view beside the active one draws it but takes no clicks.
 
-### The view house
+### The orientation cube
 
-The ViewCube, shaped as a little house (`view_house.rs`), in the top right corner of the project's 3D view (left of its navigation
-bar), of the family's {3D} and of the adaptive modelling view. A low-poly gable house, the model's directions plain on it: its front
-is the gable with the door in its middle (the model's south, -y, Revit's Front), its right side the wall with the window in its middle
-(east, +x), its top the roof, its bottom the floor. It turns with the camera, drawn on the painter from the camera alone, so it is the
-same over the processor's picture and the card's, shaded by a light over the front left.
+The cube (`view_house.rs`) stands at the top right of the project's 3D view, left of its navigation bar, and in the family
+and adaptive 3D views. Front is the model's south (-y), Right is east (+x), and Top is up (+z). The cube turns with the camera,
+using the same projection over GPU and software views. Its face labels are localized and visible at rest. Labels on nearly
+edge-on faces fade out as the face narrows.
 
-- **Drawn back to front by how it is made**, not by depth (`order`): its body (the floor, the walls, the gables) is convex and so is each
-  slab of its roof, so the faces of one that face the eye never overlap; the roof's undersides and the far eave's fascia go first, then
-  the body, then the roof's tops, eaves and verges, the farther slab first. By depth alone a long wall's middle came nearer the eye than
-  the eave over it, and showed through the roof. Its faces are filled as plain meshes with their edges as lines of their own: egui's
-  polygon runs its anti-aliased rim out along each corner's bisector by one over its sine, and a side seen nearly edge on shot out in
-  long spikes as the house turned.
-- **The house or the triad, never both.** The gizmo each environment shows is the user's (`Gizmos`, `view_gizmo` in `settings.json`):
-  the project's 3D views the house by default, the families' {3D} the triad. Both have the same right-click menu, whose View House and
-  Navigation Triad swap them; the triad stands where the house would. `Orbit::gizmo` is set by the view each frame, `Orbit::input` makes
-  the one widget, and `Orbit::nav` keeps where it stood (`Nav`: the canvas and the corner). The family's stands in the canvas's corner
-  as the project's does, up over the Options Bar's row its view keeps (untiled), not in the view's own pane below it. The adaptive
-  modelling view always shows the house.
+- **Zones.** Each visible face has a center, four edge bands and four corners. The same projection and band boundaries
+  drive painting and picking (`Face::quad`, `Face::pick`). Hover highlights the zone on every face it belongs to. `look`
+  maps each of the 26 directions to the camera angles.
+- **Click, drag and Home.** A click on a zone glides to its direction and fits the model. Dragging orbits. The small Home icon
+  restores the default 3D view. The adaptive modelling view takes clicks and draws the same cube.
+- **Menu.** Go Home, Zoom to Fit, Perspective or Parallel (project views), and Orient to View. Project views use
+  `orient_to_view` and its section box and camera rules. Family views offer their own plans and elevations.
+- **Settings.** The project defaults to the Orientation Cube and family views to the Navigation Triad. Their menu can switch
+  between the two. Cube Colors controls the top and bottom, sides, edge bands and corners, with Reset. Existing `view_house`
+  and `view_gizmo` settings are read as before. The original default palette is mapped to the cube's default colors.
 
-- **Zones, as the ViewCube's.** Each side is three by three: its middle looks from that side, a strip along its rim (a band 0.3 of half
-  the side) from the edge it shares with its neighbour, a square in its corner from the corner of three. The roof (all of it, eaves and
-  verges too) is the top; a gable over its eaves is the top edge over its wall. A pick finds the nearest face under the pointer and the
-  band its point is in (`zone_at`); the zone under the pointer is lit on every side that shows it (`part`, the face cut to the zone's
-  bands), an edge on two, a corner on three. `look` gives the camera's azimuth and elevation: a side's as Revit's (the top and bottom a
-  degree short of straight, facing north), an edge's 45° and a corner's 35.26° between.
-- **A click turns and fits.** The camera glides there (`Glide`, eased, the short way round, as long as the interface's animations take,
-  instantly where they are off), then the model is fitted on the worker and the zoom glides to it too (`Orbit::turn_to`, `glide_frame`).
-  The hand, the wheel, the 3D mouse or the triad take the camera from a glide.
-- **A drag orbits** round the middle of what the view shows, as the hand's orbit does. **Home**, the small house over its corner, is
-  Revit's default 3D view.
-- **Names.** While the pointer is over it (or drags it) each side seen names itself (FRONT, RIGHT, TOP…, translated, in semibold), lettered in the
-  side's plane: the galley's glyphs mapped onto the side, so a name leans and foreshortens with it, drawn just after its side so the
-  eaves cover it as they cover the wall. A wall's reads along it, on a soft plate over the door or the window; the roof's lies on the
-  slope facing the eye (over both, folded at the ridge, from above), and the roof's and the floor's turn to read as upright as they can.
-  A side seen nearly edge on shows none. The side the camera looks straight at, as a click on it leaves it (`facing`; the top and
-  the bottom from any azimuth), keeps its name with the pointer elsewhere, as the ViewCube's does.
-- **Its menu** (right click), as the ViewCube's: Go Home; Zoom to Fit; Perspective and Parallel (the `perspective` command; the project's
-  only); Orient to View, by kind (Floor Plans, Ceiling Plans, Elevations, Sections, 3D Views: the core's `orient::targets`), which runs
-  `orient_to_view` (the view turned to look as the other does and, for a plan, a section or an elevation square to the axes, its section
-  box set round what that view shows) and glides there; the family's offers its own plans and elevations. View House or Navigation
-  Triad (above). House Colors… opens a dialog
-  with the roof's, the walls', the door's and the window's colour and Reset; Settings keeps them (`view_house` in `settings.json`).
-
-`Orbit::input` makes the house's widget over the view's before the triad's, so a click, a drag or a right click on it is its own; what it
-asks comes back in `Input::house`, `navigate` does the turns and the drags, and the view does the rest (`BimApp::house_asked`; the family's
-in `family_3d`). The adaptive modelling view takes its clicks and draws it, without the drag or the menu.
+`Orbit::input` registers one navigation widget above the view, and `Orbit::nav` keeps its canvas and anchor. Input asks for
+turns or drags, and the project and family views apply the existing camera actions.
 
 Floor goes into sketch mode at once, in a plan as in 3D, as Revit's does (`set_tool`); its sketch's ribbon has Walls' Outline
 (`walls_outline_panel`), which puts the outline the level's walls enclose, and its courtyards, in the sketch as lines to edit
@@ -1293,7 +1265,7 @@ bar over its bottom left, each drawn after the view in a child `Ui` that takes n
 allocate it, and an auto-sized floating view window would grow a little every frame), so they are over it for the hand too. A schedule
 keeps its tab strip, so its first rows aren't under the tabs. A plan or a section is fitted into what the two cards leave clear
 (`Canvas::room`, `FLOATING_CARD`), the Options Bar comes below the tabs (`BimApp::tabs_foot`), and a palette docks along the view only below
-them. The zoom controls and 3D view house start below the floating tabs. Views also stand side by side in Split or Tile (`dock.rs`, `Arrange`), each in a window of its own with a header; a click
+them. The zoom controls and 3D orientation cube start below the floating tabs. Views also stand side by side in Split or Tile (`dock.rs`, `Arrange`), each in a window of its own with a header; a click
 on a schedule row in an inactive window both activates that window and picks what the row lists, while any other click only
 activates it. A pick made on a schedule row is applied once, after every view has drawn (`BimApp::pending_pick`), so the plan,
 the section and the 3D view all show it in the same frame. The Options Bar (`BimApp::options_bar`) floats over the view's top left, an `Area` above it, while there's something on it (a

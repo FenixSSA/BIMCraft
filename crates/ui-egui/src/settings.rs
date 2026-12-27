@@ -138,7 +138,7 @@ pub struct Settings {
     pub drawing: crate::software::Drawing,
     /// Fill what the 3D view's section box cuts.
     pub cut_fills_3d: bool,
-    /// The view house's roof, walls, door and window (House Colors).
+    /// The orientation cube's palette (Cube Colors).
     pub house_colours: crate::view_house::Colours,
     /// The gizmo in the corner of the project's 3D views and of the families', the view house or the triad.
     pub gizmos: crate::view_house::Gizmos,

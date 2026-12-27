@@ -1,7 +1,7 @@
-//! The view house in the project's 3D view, Revit's ViewCube as a little house (`view_house.rs`): it stands left of the
+//! The orientation cube in the project's 3D view (`view_house.rs`): it stands left of the
 //! navigation bar with the triad left of it; a click on a side, an edge or a corner looks from there, Home goes home, a drag
 //! orbits, and none of them reach the model behind; its right-click menu orients the view to a section (cutting it with a
-//! section box), turns perspective on, and opens House Colors, which Settings keeps. Both profiles, as the triad's tests.
+//! section box), turns perspective on, and opens Cube Colors, which Settings keeps. Both profiles, as the triad's tests.
 
 use super::*;
 use crate::orbit::Orbit;
@@ -58,8 +58,9 @@ fn the_house_stands_left_of_the_navigation_bar_in_both_profiles_and_the_triad_on
         let (house, nav) = (house(&h), h.state().nav_corner(view));
         assert!(view.contains_rect(house), "rev {rev}: {house:?} in {view:?}");
         assert!(house.right() < nav.x && (house.top() - nav.y).abs() < 1.0, "rev {rev}: beside the navigation bar");
+        assert!(view_house::home_rect(house).top() >= h.state().tab_bar.bottom(), "rev {rev}: the cube and Home clear the tabs");
         assert_eq!(h.state().triad_at(bimcraft_core::triad::End::PlusZ), None, "rev {rev}: the house alone, no triad");
-        // From Revit's default view the roof, the front with its door and the right side with its window are seen.
+        // The default view shows the cube's top, front and right.
         let sides: Vec<&str> = view_house::sides_seen(&camera(&h), house).into_iter().map(|s| s.1).collect();
         assert_eq!(sides, ["TOP", "FRONT", "RIGHT"], "rev {rev}");
         // The menu's Navigation Triad: the triad where the house stood, and the house gone; its own menu brings the house back.
@@ -69,7 +70,7 @@ fn the_house_stands_left_of_the_navigation_bar_in_both_profiles_and_the_triad_on
         assert!(house.contains(top), "rev {rev}: where the house was");
         let empty = h.state().triad_empty().expect("a place with no end");
         right_click_at(&mut h, empty);
-        h.get_all_by_label("View House").last().expect("the triad's menu offers the house").click();
+        h.get_all_by_label("Orientation Cube").last().expect("the triad's menu offers the house").click();
         h.run();
         assert_eq!(h.state().gizmos.project, Gizmo::House, "rev {rev}");
         assert_eq!(h.state().triad_at(bimcraft_core::triad::End::PlusZ), None, "rev {rev}: never both");
@@ -135,16 +136,16 @@ fn a_drag_on_the_house_orbits_the_view_and_selects_nothing() {
 }
 
 #[test]
-fn the_pointer_over_the_house_names_its_sides() {
+fn the_cube_only_tracks_hover_inside_its_navigation_overlay() {
     let mut h = three_d(true, BOX);
     let off = house(&h).left_bottom() + vec2(-60.0, 60.0);
     h.hover_at(off);
     h.run();
-    assert_eq!(h.state().orbit.house_names(&h.ctx), 0.0, "no names with the pointer elsewhere");
+    assert!(h.state().orbit.house.at.is_none(), "no highlighted zone with the pointer elsewhere");
     let on = zone(&h, [0, -1, 0])[0];
     h.hover_at(on);
     h.run();
-    assert_eq!(h.state().orbit.house_names(&h.ctx), 1.0, "named while the pointer is over it");
+    assert_eq!(h.state().orbit.house.at, Some(on), "the cube tracks the point for highlighting");
 }
 
 /// The house's right-click menu, on whichever side shows, then `path`'s items in turn (a submenu's with its arrow).
@@ -384,14 +385,14 @@ fn house_colors_are_the_users_and_settings_keep_them() {
     let file = dir.path().join("settings.json");
     let mut h = three_d(true, BOX);
     h.state_mut().use_settings(file.clone());
-    house_menu(&mut h, &["House Colors…"]);
-    assert!(h.state().house_colours_open, "House Colors opens");
-    h.state_mut().house_colours.roof = [180, 40, 30];
+    house_menu(&mut h, &["Cube Colors…"]);
+    assert!(h.state().house_colours_open, "Cube Colors opens");
+    h.state_mut().house_colours.caps = [180, 40, 30];
     press(&mut h, "Close");
     assert!(!h.state().house_colours_open);
     let again = kept(&file);
-    assert_eq!(again.state().house_colours.roof, [180, 40, 30], "kept for the next start");
-    assert_eq!(again.state().house_colours.walls, view_house::Colours::default().walls);
+    assert_eq!(again.state().house_colours.caps, [180, 40, 30], "kept for the next start");
+    assert_eq!(again.state().house_colours.sides, view_house::Colours::default().sides);
 }
 
 #[test]
@@ -435,7 +436,7 @@ fn view_house_window_screenshots() {
             h.render().unwrap().save(folder.join(format!("{profile}-{look}-hover.png"))).unwrap();
             let roof = zone(&h, [0, 0, 1])[0];
             right_click_at(&mut h, roof);
-            h.get_all_by_label("Orient to View ⏵").last().unwrap().click();
+            h.get_all_by_label("Orient to View").last().unwrap().click();
             h.run();
             h.render().unwrap().save(folder.join(format!("{profile}-{look}-menu.png"))).unwrap();
         }

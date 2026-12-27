@@ -3657,12 +3657,12 @@ msgstr "Linea d'asse: la linea attorno a cui ruota il profilo, disegnata con due
 #: crates/core/src/commands.rs:6506
 #: crates/ui-egui/src/camera.rs:26
 #: crates/ui-egui/src/editor/types_dialog.rs:282
-#: crates/ui-egui/src/view_house.rs:1021
+#: crates/ui-egui/src/view_house.rs:602
 #: crates/ui-rune/src/ui/topbar.rs:107
 msgid "Axonometric"
 msgstr "Assonometria"
 
-#: crates/ui-egui/src/view_house.rs:55
+#: crates/ui-egui/src/view_house.rs:37
 msgid "BACK"
 msgstr "RETRO"
 
@@ -3776,7 +3776,7 @@ msgstr ""
 msgid "BIMCraft's, with the function keys for views and Archicad's chords for editing"
 msgstr ""
 
-#: crates/ui-egui/src/view_house.rs:53
+#: crates/ui-egui/src/view_house.rs:35
 msgid "BOTTOM"
 msgstr "SOTTO"
 
@@ -5518,7 +5518,7 @@ msgid "Category: Railings > {}, in IFC {}"
 msgstr ""
 
 #: crates/ui-egui/src/camera.rs:113
-#: crates/ui-egui/src/view_house.rs:1025
+#: crates/ui-egui/src/view_house.rs:606
 msgid "Cavalier"
 msgstr ""
 
@@ -7591,7 +7591,6 @@ msgstr "In senso orario"
 #: crates/ui-egui/src/inquiry.rs:241
 #: crates/ui-egui/src/key_tables.rs:353
 #: crates/ui-egui/src/keynotes.rs:120
-#: crates/ui-egui/src/lib.rs:2497
 #: crates/ui-egui/src/manage_links.rs:184
 #: crates/ui-egui/src/materials.rs:1403
 #: crates/ui-egui/src/parameters.rs:925
@@ -7624,7 +7623,7 @@ msgstr "In senso orario"
 #: crates/ui-egui/src/tabcolors.rs:140
 #: crates/ui-egui/src/table_edit.rs:607
 #: crates/ui-egui/src/underlay.rs:473
-#: crates/ui-egui/src/view_house.rs:1124
+#: crates/ui-egui/src/view_house.rs:703
 #: crates/ui-rune/src/discipline/codecheck.rs:905
 #: crates/ui-rune/src/discipline/ids_of_selection.rs:164
 #: crates/ui-rune/src/discipline/linkset.rs:200
@@ -8832,6 +8831,7 @@ msgid "Corner Y"
 msgstr ""
 
 #: crates/ui-egui/src/reinforce.rs:175
+#: crates/ui-egui/src/view_house.rs:694
 #: crates/ui-rune/src/messages.rs:95
 msgid "Corners"
 msgstr ""
@@ -9355,6 +9355,14 @@ msgstr ""
 msgid "Crosshatch"
 msgstr "Tratteggio incrociato"
 
+#: crates/ui-egui/src/view_house.rs:684
+msgid "Cube Colors"
+msgstr "Colori del cubo"
+
+#: crates/ui-egui/src/view_house.rs:648
+msgid "Cube Colors…"
+msgstr "Colori del cubo…"
+
 #: crates/core/src/units.rs:450
 msgid "Cubic centimetres"
 msgstr ""
@@ -9876,8 +9884,8 @@ msgstr ""
 msgid "Default (one list)"
 msgstr ""
 
-#: crates/ui-egui/src/lib.rs:7232
-#: crates/ui-egui/src/view_house.rs:1038
+#: crates/ui-egui/src/lib.rs:7272
+#: crates/ui-egui/src/view_house.rs:619
 msgid "Default 3D View"
 msgstr "Vista 3D predefinita"
 
@@ -11066,7 +11074,6 @@ msgstr "Fatto."
 #: crates/ui-egui/src/curtain.rs:719
 #: crates/ui-egui/src/curtain.rs:730
 #: crates/ui-egui/src/properties.rs:4481
-#: crates/ui-egui/src/view_house.rs:1114
 msgid "Door"
 msgstr "Porta"
 
@@ -11861,6 +11868,10 @@ msgstr ""
 #: crates/ui-egui/src/site/limits.rs:429
 msgid "Edge"
 msgstr ""
+
+#: crates/ui-egui/src/view_house.rs:693
+msgid "Edge Bands"
+msgstr "Fasce degli spigoli"
 
 #: crates/ui-egui/src/site/stormwater.rs:318
 msgid "Edge of the ground"
@@ -13235,7 +13246,7 @@ msgstr "Altezza del punto di vista:"
 msgid "Eye-Dome Lighting"
 msgstr ""
 
-#: crates/ui-egui/src/view_house.rs:54
+#: crates/ui-egui/src/view_house.rs:36
 msgid "FRONT"
 msgstr "FRONTE"
 
@@ -14978,7 +14989,7 @@ msgid "Framing: mark a Structure layer Framed for the members to stand in"
 msgstr ""
 
 #: crates/ui-egui/src/camera.rs:125
-#: crates/ui-egui/src/view_house.rs:1026
+#: crates/ui-egui/src/view_house.rs:607
 msgid "Free Axonometric"
 msgstr ""
 
@@ -15301,7 +15312,7 @@ msgstr ""
 msgid "Go Down One Story"
 msgstr ""
 
-#: crates/ui-egui/src/view_house.rs:1007
+#: crates/ui-egui/src/view_house.rs:588
 msgid "Go Home"
 msgstr ""
 
@@ -16395,14 +16406,6 @@ msgstr "Ospita questo progetto"
 
 #: crates/core/src/units.rs:597
 msgid "Hours"
-msgstr ""
-
-#: crates/ui-egui/src/view_house.rs:1103
-msgid "House Colors"
-msgstr ""
-
-#: crates/ui-egui/src/view_house.rs:1067
-msgid "House Colors…"
 msgstr ""
 
 #: crates/core/src/codes.rs:558
@@ -17675,7 +17678,7 @@ msgid "Isolated Footing (FI): click where the footing goes"
 msgstr "Plinto (FI): clicca dove va il plinto"
 
 #: crates/ui-egui/src/camera.rs:125
-#: crates/ui-egui/src/view_house.rs:1023
+#: crates/ui-egui/src/view_house.rs:604
 msgid "Isometric"
 msgstr ""
 
@@ -18384,7 +18387,7 @@ msgstr "Lavello cucina"
 msgid "Know the survey coordinates of one spot, such as a site corner or a benchmark? Type them here, press Pick Point and Specify, and click that spot in the view. The window hides while you pick and comes back so you can check before OK. A wall's corner gives its bottom; a floor, roof or ceiling gives its top."
 msgstr "Conosci le coordinate di rilievo di un punto, come l'angolo di un lotto o un caposaldo? Scrivile qui, premi Scegli punto e specifica, e clicca quel punto nella vista. La finestra si nasconde mentre scegli e ricompare per un controllo prima di OK. Il vertice di un muro dà la sua base; un solaio, una copertura o un controsoffitto la superficie superiore."
 
-#: crates/ui-egui/src/view_house.rs:57
+#: crates/ui-egui/src/view_house.rs:39
 msgid "LEFT"
 msgstr "SINISTRA"
 
@@ -20699,7 +20702,7 @@ msgid "Miles per hour"
 msgstr ""
 
 #: crates/ui-egui/src/camera.rs:112
-#: crates/ui-egui/src/view_house.rs:1024
+#: crates/ui-egui/src/view_house.rs:605
 msgid "Military"
 msgstr ""
 
@@ -21810,7 +21813,7 @@ msgstr ""
 msgid "Natural Light"
 msgstr "Illuminazione naturale"
 
-#: crates/ui-egui/src/view_house.rs:1062
+#: crates/ui-egui/src/view_house.rs:643
 msgid "Navigation Triad"
 msgstr ""
 
@@ -24108,7 +24111,7 @@ msgid "Organizing by parameters takes every folder away: the organization is res
 msgstr ""
 
 #: crates/core/src/commands.rs:6478
-#: crates/ui-egui/src/view_house.rs:1037
+#: crates/ui-egui/src/view_house.rs:618
 msgid "Orient to View"
 msgstr ""
 
@@ -24120,6 +24123,10 @@ msgstr ""
 #: crates/ui-rune/src/props/table.rs:170
 msgid "Orientation"
 msgstr "Orientamento"
+
+#: crates/ui-egui/src/view_house.rs:643
+msgid "Orientation Cube"
+msgstr "Cubo di orientamento"
 
 #: crates/ui-egui/src/tagtypes.rs:598
 msgid "Orientation of New Tags"
@@ -24528,7 +24535,7 @@ msgstr ""
 
 #: crates/core/src/alignment.rs:71
 #: crates/ui-egui/src/camera.rs:116
-#: crates/ui-egui/src/view_house.rs:1018
+#: crates/ui-egui/src/view_house.rs:599
 msgid "Parallel"
 msgstr "Parallelo"
 
@@ -24947,7 +24954,7 @@ msgstr "ID permanente: {}"
 #: crates/core/src/commands.rs:6493
 #: crates/ui-egui/src/camera.rs:26
 #: crates/ui-egui/src/camera.rs:109
-#: crates/ui-egui/src/view_house.rs:1015
+#: crates/ui-egui/src/view_house.rs:596
 #: crates/ui-rune/src/ui/topbar.rs:107
 msgid "Perspective"
 msgstr "Prospettiva"
@@ -27462,7 +27469,7 @@ msgstr ""
 msgid "REDUNDANT"
 msgstr "RIDONDANTE"
 
-#: crates/ui-egui/src/view_house.rs:56
+#: crates/ui-egui/src/view_house.rs:38
 msgid "RIGHT"
 msgstr "DESTRA"
 
@@ -28082,8 +28089,8 @@ msgstr "Piano rif."
 #: crates/ui-egui/src/editor/view_graphics.rs:593
 #: crates/ui-egui/src/editor/views.rs:685
 #: crates/ui-egui/src/editor/views.rs:686
-#: crates/ui-egui/src/view_house.rs:809
-#: crates/ui-egui/src/view_house.rs:810
+#: crates/ui-egui/src/view_house.rs:397
+#: crates/ui-egui/src/view_house.rs:398
 #: crates/ui-rune/src/messages.rs:302
 msgid "Ref. Level"
 msgstr "Piano di rif."
@@ -28824,7 +28831,7 @@ msgstr ""
 #: crates/ui-egui/src/shortcuts.rs:3511
 #: crates/ui-egui/src/shortcuts.rs:3556
 #: crates/ui-egui/src/shortcuts.rs:3746
-#: crates/ui-egui/src/view_house.rs:1127
+#: crates/ui-egui/src/view_house.rs:706
 msgid "Reset"
 msgstr "Ripristina"
 
@@ -29436,7 +29443,6 @@ msgstr "Avvolgibile"
 
 #: crates/core/src/commands.rs:3013
 #: crates/core/src/tag_types.rs:920
-#: crates/ui-egui/src/view_house.rs:1112
 #: crates/ui-rune/src/discipline/framing_system.rs:118
 msgid "Roof"
 msgstr "Copertura"
@@ -32082,6 +32088,7 @@ msgstr ""
 #: crates/ui-egui/src/editor/sketch.rs:2177
 #: crates/ui-egui/src/railingtype.rs:607
 #: crates/ui-egui/src/reinforce.rs:204
+#: crates/ui-egui/src/view_house.rs:692
 #: crates/ui-rune/src/messages.rs:336
 msgid "Sides"
 msgstr "Lati"
@@ -34235,7 +34242,7 @@ msgstr ""
 msgid "Systems"
 msgstr "Sistemi"
 
-#: crates/ui-egui/src/view_house.rs:52
+#: crates/ui-egui/src/view_house.rs:34
 msgid "TOP"
 msgstr "SOPRA"
 
@@ -35237,10 +35244,6 @@ msgstr ""
 
 #: crates/ui-egui/src/editor/code_window.rs:80
 msgid "The code window is closed."
-msgstr ""
-
-#: crates/ui-egui/src/view_house.rs:1108
-msgid "The colours of the view house in the corner of the 3D views."
 msgstr ""
 
 #: crates/ui-egui/src/canvas.rs:10994
@@ -37808,6 +37811,10 @@ msgstr ""
 msgid "Top Value"
 msgstr "Valore in alto"
 
+#: crates/ui-egui/src/view_house.rs:691
+msgid "Top and Bottom"
+msgstr "Facce superiore e inferiore"
+
 #: crates/ui-egui/src/reinforce.rs:56
 #: crates/ui-rune/src/messages.rs:373
 msgid "Top bars"
@@ -39519,10 +39526,6 @@ msgstr "Filtro di vista"
 msgid "View Filters"
 msgstr "Filtri di vista"
 
-#: crates/ui-egui/src/view_house.rs:1062
-msgid "View House"
-msgstr ""
-
 #: crates/core/src/schedule.rs:1963
 #: crates/ui-egui/src/camera.rs:89
 #: crates/ui-egui/src/properties.rs:6619
@@ -40102,7 +40105,6 @@ msgstr ""
 
 #: crates/ui-egui/src/properties.rs:1019
 #: crates/ui-egui/src/sketch.rs:2189
-#: crates/ui-egui/src/view_house.rs:1113
 #: crates/ui-rune/src/messages.rs:399
 msgid "Walls"
 msgstr "Muri"
@@ -40724,10 +40726,9 @@ msgstr "Gradini a ventaglio:"
 #: crates/core/src/tag_types.rs:910
 #: crates/ui-egui/src/curtain.rs:719
 #: crates/ui-egui/src/curtain.rs:730
-#: crates/ui-egui/src/lib.rs:10389
+#: crates/ui-egui/src/lib.rs:10432
 #: crates/ui-egui/src/orbit/placement.rs:34
 #: crates/ui-egui/src/properties.rs:4481
-#: crates/ui-egui/src/view_house.rs:1115
 msgid "Window"
 msgstr "Finestra"
 
@@ -41325,7 +41326,7 @@ msgstr ""
 #: crates/ui-egui/src/editor/document.rs:2416
 #: crates/ui-egui/src/footer.rs:397
 #: crates/ui-egui/src/orbit.rs:4581
-#: crates/ui-egui/src/view_house.rs:1010
+#: crates/ui-egui/src/view_house.rs:591
 #: crates/ui-rune/src/ui/family/window.rs:147
 #: crates/ui-rune/src/ui/topbar.rs:98
 msgid "Zoom to Fit"
@@ -56410,3 +56411,15 @@ msgstr ""
 #: crates/core/src/codes.rs:661
 #~ msgid "The flow method, the maximum speed, the minimum pressure at a fixture, and the equivalent lengths of pipes and fittings."
 #~ msgstr "Il metodo delle portate, la velocità massima, la pressione minima a un apparecchio, e le lunghezze equivalenti di tubi e raccordi."
+#: crates/ui-egui/src/view_house.rs:1103
+#~ msgid "House Colors"
+#~ msgstr ""
+#: crates/ui-egui/src/view_house.rs:1067
+#~ msgid "House Colors…"
+#~ msgstr ""
+#: crates/ui-egui/src/view_house.rs:1108
+#~ msgid "The colours of the view house in the corner of the 3D views."
+#~ msgstr ""
+#: crates/ui-egui/src/view_house.rs:1062
+#~ msgid "View House"
+#~ msgstr ""

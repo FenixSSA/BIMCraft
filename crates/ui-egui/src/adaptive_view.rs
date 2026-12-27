@@ -100,7 +100,7 @@ pub(crate) struct Modeller {
     pub(crate) picking_plane: bool,
     /// Work Plane > Show: the work plane drawn, tinted, with a grid on it.
     pub(crate) show_work_plane: bool,
-    /// The view house's colours, the window's (House Colors).
+    /// The orientation cube's colours, shared with the window.
     pub(crate) house: crate::view_house::Colours,
 }
 
@@ -985,12 +985,11 @@ fn draw(
             p.arrow(base, end - base, Stroke::new(2.0, color));
         }
     }
-    // The view house, as Revit's ViewCube: the zone under the pointer lit, the sides named while it is over it; Home over its corner.
+    // The same orientation cube and hover zones as in the project's 3D view.
     let corner = crate::view_house::corner(rect);
     if let Some(house) = crate::view_house::rect(rect, corner) {
         let over = hover.filter(|h| crate::view_house::on(rect, corner, *h));
-        let names = ui.ctx().animate_bool_with_time(ui.scope_id().with("adaptive-house-names"), over.is_some(), 0.15);
-        crate::view_house::draw(&p, cam, house, over, names, &m.house);
+        crate::view_house::draw(&p, cam, house, over, &m.house);
     }
     p.rect_stroke(rect, 2.0, Stroke::new(1.0, pal().border), StrokeKind::Inside);
     if all.order.is_empty() {

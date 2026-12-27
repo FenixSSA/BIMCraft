@@ -511,7 +511,7 @@ left out, and the rest are cut to its sides. A section's picture has its own cli
 (`Mesh::section_box`), a pixel outside it is discarded by the point it shows (`fs_scene_cut`, `fs_clear`), `Mesh::visible_cut` leaves out what lies wholly past a side,
 and a pick asks `Boxed` as the picture does. So a face being dragged is a uniform (`Gpu::draw_cut`), and builds nothing.
 
-Orient to View (`orient.rs`, the `orient_to_view` command; the view house's menu offers it: [the desktop](desktop.md#the-view-house)), as
+Orient to View (`orient.rs`, the `orient_to_view` command; the orientation cube's menu offers it: [the desktop](desktop.md#the-orientation-cube)), as
 Revit's ViewCube menu has it: a 3D view turned to look as another view does, and cut to what that view shows. A floor plan is looked
 at from above and boxed by its crop (the model's extent without one) from the bottom of its view range to its cut plane; a ceiling plan
 (a level's with `ceiling: true`) from below, from its cut plane to its top; a section or an elevation square to its line, boxed along
