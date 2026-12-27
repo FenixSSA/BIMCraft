@@ -18,7 +18,7 @@ use serde_json::{Map, Value, json};
 use crate::BimApp;
 
 pub(crate) mod tree;
-use crate::lang::{t, tf};
+use crate::lang::{t, tc, tf};
 use crate::popup::{self, Modal};
 use crate::style::pal;
 
@@ -1026,7 +1026,7 @@ fn discipline_tab(ui: &mut Ui, m: &Model, d: &mut CodesDialog, actions: &mut Act
     let moved = tab.changes(m);
     let custom = !moved.is_empty() && tab.target.is_none();
     ui.horizontal(|ui| {
-        ui.label(RichText::new(t("Code:")).strong());
+        ui.label(RichText::new(tc("building-code", "Code:")).strong());
         let now = if custom { tf("Custom (based on {})", &[t(&base.name)]) } else { base.title() };
         let c = ComboBox::from_id_salt(("building-code-selector", disc.key())).selected_text(now).width(340.0).show_ui(ui, |ui| {
             for (c, _) in all.iter().filter(|(c, _)| c.amends.is_empty()) {

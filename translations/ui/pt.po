@@ -7456,7 +7456,6 @@ msgstr "Seções do Código"
 msgid "Code in force: {} {}"
 msgstr ""
 
-#: crates/ui-egui/src/codes.rs:1029
 #: crates/ui-egui/src/cowork.rs:686
 #: crates/ui-egui/src/cowork.rs:747
 #: crates/ui-rune/src/ui/cowork.rs:61
@@ -42725,6 +42724,11 @@ msgstr "✔ conferido"
 #: crates/ui-egui/src/codes.rs:1096
 msgid "🔍 find a rule…"
 msgstr "🔍 procurar uma regra…"
+
+#: crates/ui-egui/src/codes.rs:1029
+msgctxt "building-code"
+msgid "Code:"
+msgstr "Código:"
 
 #: crates/ui-egui/src/cad.rs:104
 msgctxt "cad"
