@@ -8547,6 +8547,8 @@ mod titlebar;
 mod tools;
 mod toposolid;
 mod toposurface;
+#[cfg(target_os = "macos")]
+mod trackpad;
 mod triad;
 mod trim;
 mod typed;

@@ -1472,10 +1472,12 @@ impl BimApp {
         if !ui.rect_contains_pointer(rect) {
             return;
         }
+        let drawing = self.tool != crate::Tool::Modify || self.sketch_plan().is_some() || matches!(self.sheet, Sheet::Family(..));
         let asked = ui.input(|i| {
             i.events.iter().any(|e| match e {
                 egui::Event::PointerButton { pos, pressed: true, .. } => rect.contains(*pos),
-                egui::Event::MouseWheel { .. } | egui::Event::Zoom(_) => true,
+                egui::Event::MouseWheel { .. } => !drawing || !crate::canvas::ViewScroll::is_precise(e),
+                egui::Event::Zoom(_) => !cfg!(target_os = "macos") || !drawing,
                 _ => false,
             })
         });

@@ -1064,20 +1064,23 @@ impl Canvas {
             Camera { scale: v.scale, cx: v.cx, cy: v.cy }
         });
         let woken = self.woken(ui);
-        let (hover, wheel, pinch, middle) = ui.input(|i| {
+        let (hover, scroll, pinch, middle, pointer_down) = ui.input(|i| {
             (
                 i.pointer.hover_pos().filter(|at| response.hovered() || (woken && rect.contains(*at))),
-                i.smooth_scroll_delta.y,
+                ViewScroll::read(i),
                 i.zoom_delta(),
                 (i.pointer.button_pressed(PointerButton::Middle), i.pointer.button_down(PointerButton::Middle)),
+                i.pointer.any_down() || i.pointer.any_released(),
             )
         });
         if let (Some(at), Some(v)) = (hover, self.view(id)) {
             let at = at - rect.min;
             // A wheel notch (about 50 points) zooms by a fifth.
-            let factor = (f64::from(wheel) * 0.004).exp() * f64::from(pinch);
-            if factor.is_finite() && factor != 1.0 {
-                self.hold(id, v.mm(at.into()), at, v.scale * factor.clamp(0.2, 5.0));
+            let factor = (f64::from(scroll.wheel) * 0.004).exp() * f64::from(pinch);
+            let factor = if factor.is_finite() { factor.clamp(0.2, 5.0) } else { 1.0 };
+            let pan = if pointer_down { Vec2::ZERO } else { scroll.pan_2d() };
+            if factor != 1.0 || pan != Vec2::ZERO {
+                self.hold(id, v.mm(at.into()), at + pan, v.scale * factor);
             }
             if middle.0 {
                 self.grab = Some(v.mm(at.into()));
@@ -10512,5 +10515,70 @@ fn cut_refusal(error: &str, family: &str) -> String {
         t("The component doesn't cut this wall: there is nothing to uncut.").to_string()
     } else {
         error.to_string()
+    }
+}
+
+/// Canvas navigation from one frame. Read precise deltas before egui folds Shift-scroll onto one axis.
+#[derive(Clone, Copy, Debug, Default)]
+pub(crate) struct ViewScroll {
+    pub(crate) wheel: f32,
+    pub(crate) pan: Vec2,
+    pub(crate) turn: Vec2,
+    pub(crate) coast: Vec2,
+}
+
+impl ViewScroll {
+    pub(crate) fn is_precise(event: &Event) -> bool {
+        cfg!(target_os = "macos")
+            && matches!(
+                event,
+                Event::MouseWheel {
+                    unit: egui::MouseWheelUnit::Point,
+                    source: egui::MouseWheelSource::Trackpad | egui::MouseWheelSource::Momentum,
+                    ..
+                }
+            )
+    }
+
+    pub(crate) fn read(input: &egui::InputState) -> Self {
+        use egui::MouseWheelSource::{Momentum, Trackpad};
+        let mut scroll = Self { wheel: input.smooth_scroll_delta.y, ..Self::default() };
+        if !cfg!(target_os = "macos") {
+            return scroll;
+        }
+        if matches!(input.scroll_source(), Some(Trackpad | Momentum)) {
+            // The precise samples below are already smooth. Leave egui's separately reported zoom (including pinch) alone.
+            scroll.wheel = 0.0;
+        }
+        let limit = vec2(1000.0, 1000.0);
+        for event in &input.events {
+            if !Self::is_precise(event) {
+                continue;
+            }
+            // Even an end event can be in the same frame as the last movement.
+            scroll.wheel = 0.0;
+            if let Event::MouseWheel { delta, phase: egui::TouchPhase::Move, source, modifiers, .. } = event
+                && delta.is_finite()
+                && !(modifiers.alt || modifiers.ctrl || modifiers.mac_cmd || modifiers.command)
+            {
+                let total = if *source == Momentum {
+                    &mut scroll.coast
+                } else if modifiers.shift {
+                    &mut scroll.turn
+                } else {
+                    &mut scroll.pan
+                };
+                *total = (*total + delta.clamp(-limit, limit)).clamp(-limit, limit);
+            }
+        }
+        scroll
+    }
+
+    pub(crate) fn pan_2d(self) -> Vec2 {
+        self.pan + self.turn + self.coast
+    }
+
+    pub(crate) fn moving(self) -> bool {
+        self.wheel != 0.0 || self.pan != Vec2::ZERO || self.turn != Vec2::ZERO || self.coast != Vec2::ZERO
     }
 }

@@ -518,6 +518,13 @@ selection box, as in a plan, adding to the selection with Ctrl held and taking f
 them is drawn, the far edges of each plane and its head (`Orbit::select`, drawn by `canvas::box_shapes`), which picks what `Scene::in_box` finds: from the left what lies wholly
 inside, from the right what it touches, by where the model is rather than what's in front, so what's behind is boxed too. What is drawn as lines (a component's model lines, a ground's contours)
 is boxed by them, as the section box leaves them.
+
+On macOS, a two-finger scroll pans the drawing or the 3D view. Shift with the same gesture orbits the 3D view about its
+target while keeping its zoom. In a 2D view, Shift keeps the gesture as a pan. A pinch still zooms, and a mouse wheel with
+line steps and the middle-button gestures keep their existing actions. The window uses the backend's precise scroll events,
+which some mice can also send. Momentum continues a pan, and an orbit stops when the fingers lift. A gesture on an
+inactive floating view does not switch away from an active drawing tool.
+
 While a selection box is dragged, what letting it go there would change is lit in the hover colour, in every view that boxes: what
 it adds to the selection, or with Shift what it takes away (in a sketch in a plan Shift adds, as Ctrl does), a group by its members
 and, in a railing's Edit Hosts, the one host it picks (`canvas::box_lights`). Each view finds it with what the release calls
