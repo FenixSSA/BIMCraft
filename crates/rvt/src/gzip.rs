@@ -20,6 +20,7 @@
 
 use std::io::Read;
 
+use bimcraft_core::progress::Progress;
 use flate2::{Crc, read::DeflateDecoder};
 
 pub const MAGIC: [u8; 3] = [0x1f, 0x8b, 0x08];
@@ -102,6 +103,7 @@ pub enum Fail {
     NoMember,
     Bad { offset: usize, reason: String },
     TooMuch,
+    Cancelled,
 }
 
 /// The length of the gzip header at `at`, with its optional fields; `None` when it is cut short or has a reserved flag set.
@@ -132,13 +134,23 @@ fn header_len(data: &[u8], at: usize) -> Option<usize> {
 
 /// Inflates the member at `at` onto `out`, which grows by at most `room` bytes (nothing is left on `out` if it fails).
 /// Returns where the member ends in `data` and whether the 8 bytes after it are its CRC-32 and length.
-fn member_into(data: &[u8], at: usize, out: &mut Vec<u8>, room: usize) -> Result<(usize, bool), Fail> {
+fn member_into(
+    data: &[u8],
+    at: usize,
+    out: &mut Vec<u8>,
+    room: usize,
+    mut observe: impl FnMut(usize) -> Result<(), Fail>,
+) -> Result<(usize, bool), Fail> {
     let bad = |reason: String| Fail::Bad { offset: at, reason };
     let body = at + header_len(data, at).ok_or_else(|| bad("the gzip header is cut short".into()))?;
     let start = out.len();
     let mut deflate = DeflateDecoder::new(&data[body..]);
     let mut buf = [0u8; 16 * 1024];
     loop {
+        if let Err(e) = observe(0) {
+            out.truncate(start);
+            return Err(e);
+        }
         match deflate.read(&mut buf) {
             Ok(0) => break,
             Ok(n) => {
@@ -147,6 +159,10 @@ fn member_into(data: &[u8], at: usize, out: &mut Vec<u8>, room: usize) -> Result
                     return Err(Fail::TooMuch);
                 }
                 out.extend_from_slice(&buf[..n]);
+                if let Err(e) = observe(n) {
+                    out.truncate(start);
+                    return Err(e);
+                }
             }
             Err(e) => {
                 out.truncate(start);
@@ -163,19 +179,35 @@ fn member_into(data: &[u8], at: usize, out: &mut Vec<u8>, room: usize) -> Result
     Ok((end, trailer))
 }
 
+fn unpacked(progress: Option<&Progress>, bytes: usize) -> Result<(), Fail> {
+    if let Some(p) = progress {
+        if p.cancelled() {
+            return Err(Fail::Cancelled);
+        }
+        if bytes != 0 {
+            p.add_unpacked_bytes(bytes as u64);
+        }
+    }
+    Ok(())
+}
+
 /// The first member of a stream whose pages are already stripped, looked for in its first bytes.
 pub fn inflate_first(data: &[u8], room: usize) -> Result<Inflated, Fail> {
+    inflate_first_watched(data, room, None)
+}
+
+pub(crate) fn inflate_first_watched(data: &[u8], room: usize, progress: Option<&Progress>) -> Result<Inflated, Fail> {
     let mut failure = Fail::NoMember;
     let head = &data[..data.len().min(FIRST_MEMBER_WITHIN)];
     for at in memchr::memmem::find_iter(head, &MAGIC) {
         let mut got = Inflated::default();
-        match member_into(data, at, &mut got.bytes, room) {
+        match member_into(data, at, &mut got.bytes, room, |n| unpacked(progress, n)) {
             Ok((_, trailer)) => {
                 got.ends.push(got.bytes.len());
                 (got.members, got.trailers_ok) = (1, usize::from(trailer));
                 return Ok(got);
             }
-            Err(Fail::TooMuch) => return Err(Fail::TooMuch),
+            Err(e @ (Fail::TooMuch | Fail::Cancelled)) => return Err(e),
             Err(other) => failure = other,
         }
     }
@@ -187,6 +219,10 @@ pub fn inflate_first(data: &[u8], room: usize) -> Result<Inflated, Fail> {
 /// Members are found by their magic, and a magic inside a member that has just inflated is data, not a member: the walk
 /// resumes at that member's end (past its trailer when it has one). A magic that does not inflate is counted and skipped.
 pub fn inflate_members(data: &[u8], room: usize) -> Result<Inflated, Fail> {
+    inflate_members_watched(data, room, None)
+}
+
+pub(crate) fn inflate_members_watched(data: &[u8], room: usize, progress: Option<&Progress>) -> Result<Inflated, Fail> {
     let mut got = Inflated::default();
     let mut floor = 0;
     let mut last = None;
@@ -195,14 +231,14 @@ pub fn inflate_members(data: &[u8], room: usize) -> Result<Inflated, Fail> {
             continue;
         }
         let left = room.saturating_sub(got.bytes.len());
-        match member_into(data, at, &mut got.bytes, left) {
+        match member_into(data, at, &mut got.bytes, left, |n| unpacked(progress, n)) {
             Ok((end, trailer)) => {
                 got.ends.push(got.bytes.len());
                 got.members += 1;
                 got.trailers_ok += usize::from(trailer);
                 floor = end + if trailer { 8 } else { 0 };
             }
-            Err(Fail::TooMuch) => return Err(Fail::TooMuch),
+            Err(e @ (Fail::TooMuch | Fail::Cancelled)) => return Err(e),
             Err(fail) => {
                 got.skipped += 1;
                 last = Some(fail);
@@ -213,4 +249,26 @@ pub fn inflate_members(data: &[u8], room: usize) -> Result<Inflated, Fail> {
         return Err(last.unwrap_or(Fail::NoMember));
     }
     Ok(got)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn cancelling_between_inflate_chunks_discards_the_unfinished_member() {
+        let data = crate::fixture::gzip(&[7; 80 * 1024]);
+        let mut output = vec![42];
+        let progress = bimcraft_core::progress::Progress::new();
+        let result = member_into(&data, 0, &mut output, 80 * 1024, |bytes| {
+            unpacked(Some(&progress), bytes)?;
+            if bytes > 0 {
+                progress.cancel();
+            }
+            Ok(())
+        });
+        assert!(matches!(result, Err(Fail::Cancelled)));
+        assert_eq!(output, [42]);
+        assert_eq!(progress.snapshot().unpacked_bytes, 16 * 1024);
+    }
 }

@@ -330,6 +330,9 @@ pub(crate) fn import(cx: &mut Import, f: &Facts, g: &Gathered) {
     let sketches = sketch_lines(f);
     let mut made: BTreeMap<u32, String> = BTreeMap::new();
     for r in f.of_category(OST_FLOORS) {
+        if cx.cancelled() {
+            return;
+        }
         let name = |cx: &mut Import, tid: u32, typ: &crate::walls::LayeredType| {
             made.entry(tid)
                 .or_insert_with(|| {
@@ -391,6 +394,9 @@ pub(crate) fn import(cx: &mut Import, f: &Facts, g: &Gathered) {
     }
     let mut made: BTreeMap<u32, String> = BTreeMap::new();
     for r in f.of_category(OST_CEILINGS) {
+        if cx.cancelled() {
+            return;
+        }
         let name = |cx: &mut Import, tid: u32, typ: &crate::walls::LayeredType| {
             made.entry(tid)
                 .or_insert_with(|| {
@@ -553,6 +559,9 @@ pub(crate) fn outline_of(tris: &[[[f64; 3]; 3]]) -> Option<(Vec<P2>, f64, f64)> 
 pub(crate) fn shafts(cx: &mut Import, f: &Facts, g: &Gathered) {
     let label = "shaft opening";
     for r in f.of_category(OST_SHAFT_OPENINGS) {
+        if cx.cancelled() {
+            return;
+        }
         let read = crate::generic::drawn_where_it_stands(g, r)
             .and_then(|d| outline_of(&d.triangles).ok_or_else(|| "what they draw is no prism standing upright".to_string()));
         let (boundary, z0, z1, note) = match read {

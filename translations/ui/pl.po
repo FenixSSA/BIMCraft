@@ -151,7 +151,7 @@ msgstr "1 zmiana"
 msgid "1 clash"
 msgstr "1 kolizja"
 
-#: crates/ui-egui/src/revit.rs:206
+#: crates/ui-egui/src/revit.rs:306
 #: crates/ui-rune/src/app/revit.rs:111
 msgid "1 element"
 msgstr "1 element"
@@ -4517,6 +4517,10 @@ msgstr ""
 msgid "Building Name"
 msgstr "Nazwa budynku"
 
+#: crates/rvt/src/import.rs:315
+msgid "Building Revit geometry by group"
+msgstr ""
+
 #: crates/core/src/commands.rs:999
 msgid "Building Shell"
 msgstr "Bryła budynku"
@@ -4830,8 +4834,8 @@ msgstr "Widok szczegółu: kliknij dwa przeciwległe narożniki fragmentu na rzu
 msgid "Callouts"
 msgstr "Widoki szczegółu"
 
-#: crates/ui-egui/src/revit.rs:76
-#: crates/ui-egui/src/revit.rs:243
+#: crates/ui-egui/src/revit.rs:80
+#: crates/ui-egui/src/revit.rs:326
 #: crates/ui-rune/src/revit.rs:77
 msgid "Came in: {}"
 msgstr "Wprowadzono: {}"
@@ -4945,6 +4949,7 @@ msgstr ""
 #: crates/ui-egui/src/revisions/on_sheet.rs:52
 #: crates/ui-egui/src/revisions.rs:296
 #: crates/ui-egui/src/revisions.rs:412
+#: crates/ui-egui/src/revit.rs:271
 #: crates/ui-egui/src/scale.rs:148
 #: crates/ui-egui/src/scale.rs:209
 #: crates/ui-egui/src/schedgrid/checks.rs:453
@@ -5098,6 +5103,7 @@ msgstr "Anulowano."
 #: crates/ui-egui/src/clouds.rs:465
 #: crates/ui-egui/src/export/worker.rs:223
 #: crates/ui-egui/src/opening.rs:193
+#: crates/ui-egui/src/revit.rs:244
 msgid "Cancelling…"
 msgstr "Anulowanie…"
 
@@ -7278,7 +7284,7 @@ msgstr "Zgodnie z ruchem wskazówek zegara"
 #: crates/ui-egui/src/pyaddins.rs:624
 #: crates/ui-egui/src/rebar_detail.rs:174
 #: crates/ui-egui/src/revisions.rs:340
-#: crates/ui-egui/src/revit.rs:266
+#: crates/ui-egui/src/revit.rs:349
 #: crates/ui-egui/src/schedgrid/checks.rs:570
 #: crates/ui-egui/src/script.rs:174
 #: crates/ui-egui/src/settings.rs:831
@@ -8138,7 +8144,7 @@ msgid "Coordination check stopped."
 msgstr "Sprawdzanie koordynacji zatrzymano."
 
 #: crates/ui-egui/src/plugins.rs:579
-#: crates/ui-egui/src/revit.rs:267
+#: crates/ui-egui/src/revit.rs:350
 #: crates/ui-rune/src/messages.rs:90
 msgid "Copied"
 msgstr "Skopiowano"
@@ -8290,7 +8296,7 @@ msgstr "Kopiuj identyfikatory IFC GlobalId"
 msgid "Copy ODT Document Set"
 msgstr "Kopiuj zestaw dokumentów ODT"
 
-#: crates/ui-egui/src/revit.rs:267
+#: crates/ui-egui/src/revit.rs:350
 msgid "Copy Report"
 msgstr "Kopiuj raport"
 
@@ -8475,8 +8481,8 @@ msgid "Couldn't open {}: a Revit family or template is not read, only a project 
 msgstr "Nie można otworzyć {}: obsługiwane są tylko projekty programu Revit (.rvt), nie rodziny ani szablony"
 
 #: crates/ui-egui/src/opening.rs:117
-#: crates/ui-egui/src/revit.rs:154
-#: crates/ui-egui/src/revit.rs:176
+#: crates/ui-egui/src/revit.rs:171
+#: crates/ui-egui/src/revit.rs:197
 #: crates/ui-rune/src/app/revit.rs:71
 #: crates/ui-rune/src/app/revit.rs:91
 msgid "Couldn't open {}: {}"
@@ -11746,6 +11752,10 @@ msgstr "Obowiązujące nachylenia: {} → {}"
 #: crates/core/src/codes.rs:467
 msgid "Egress"
 msgstr "Ewakuacja"
+
+#: crates/ui-egui/src/revit.rs:109
+msgid "Elapsed: {}"
+msgstr ""
 
 #: crates/core/src/fixtures.rs:239
 msgid "Elbow 90"
@@ -16251,6 +16261,11 @@ msgstr "Zaimportowano; stary profil znajduje się w {}."
 msgid "Importing"
 msgstr "Importowanie"
 
+#: crates/ui-egui/src/revit.rs:232
+#: crates/ui-egui/src/revit.rs:286
+msgid "Importing Revit model"
+msgstr ""
+
 #: crates/ui-egui/src/opening.rs:186
 msgid "Importing {}"
 msgstr "Importowanie {}"
@@ -17871,8 +17886,8 @@ msgstr "Pominięto lub zmieniono ({})"
 msgid "Left out {} outliers: {}"
 msgstr ""
 
-#: crates/ui-egui/src/revit.rs:78
-#: crates/ui-egui/src/revit.rs:248
+#: crates/ui-egui/src/revit.rs:82
+#: crates/ui-egui/src/revit.rs:331
 #: crates/ui-rune/src/revit.rs:79
 msgid "Left out: {}"
 msgstr "Pominięto: {}"
@@ -21936,8 +21951,8 @@ msgstr "Blok uwag: kliknij arkusz, aby wstawić numerowaną listę uwag"
 msgid "Note:"
 msgstr "Uwaga:"
 
-#: crates/ui-egui/src/revit.rs:84
-#: crates/ui-egui/src/revit.rs:257
+#: crates/ui-egui/src/revit.rs:88
+#: crates/ui-egui/src/revit.rs:340
 #: crates/ui-rune/src/revit.rs:85
 msgid "Noted"
 msgstr "Zanotowano"
@@ -22104,8 +22119,8 @@ msgstr "Nie ma nic do narysowania: element nie ma prętów."
 msgid "Nothing to report: no ponding, no water running at a wall, no paving too flat."
 msgstr ""
 
-#: crates/ui-egui/src/revit.rs:80
-#: crates/ui-egui/src/revit.rs:250
+#: crates/ui-egui/src/revit.rs:84
+#: crates/ui-egui/src/revit.rs:333
 #: crates/ui-rune/src/revit.rs:81
 msgid "Nothing was left out."
 msgstr "Nic nie pominięto."
@@ -22906,7 +22921,7 @@ msgstr "Otwórz skrypt w edytorze"
 msgid "Open to the air"
 msgstr ""
 
-#: crates/ui-egui/src/revit.rs:208
+#: crates/ui-egui/src/revit.rs:308
 #: crates/ui-rune/src/app/revit.rs:112
 msgid "Opened from {}: {}, {} left out."
 msgstr "Otwarto z {}: {}, pominięto {}."
@@ -22916,7 +22931,6 @@ msgstr "Otwarto z {}: {}, pominięto {}."
 #: crates/core/src/schedule.rs:1743
 #: crates/ui-egui/src/lib.rs:8240
 #: crates/ui-egui/src/opening.rs:184
-#: crates/ui-egui/src/revit.rs:217
 #: crates/ui-rune/src/ui/revit.rs:25
 msgid "Opening"
 msgstr "Otwieranie"
@@ -22932,7 +22946,12 @@ msgstr "Otwieranie"
 msgid "Opening Area"
 msgstr "Powierzchnia otworów"
 
-#: crates/ui-egui/src/revit.rs:221
+#: crates/rvt/src/import.rs:250
+#: crates/ui-egui/src/revit.rs:246
+msgid "Opening Revit file"
+msgstr ""
+
+#: crates/ui-egui/src/revit.rs:238
 #: crates/ui-rune/src/ui/revit.rs:23
 msgid "Opening a Revit file: {}"
 msgstr "Otwieranie pliku Revit: {}"
@@ -25664,6 +25683,14 @@ msgstr "Prefiks"
 msgid "Prefix:"
 msgstr "Prefiks:"
 
+#: crates/ui-egui/src/revit.rs:294
+msgid "Preparing first view"
+msgstr ""
+
+#: crates/rvt/src/import.rs:515
+msgid "Preparing imported Revit shapes"
+msgstr ""
+
 #: crates/ui-egui/src/cad.rs:21
 #: crates/ui-rune/src/messages.rs:294
 msgid "Preserve"
@@ -25812,6 +25839,14 @@ msgstr "Zapisano zestaw wydruku {}."
 
 #: crates/ui-egui/src/schedgrid/checks.rs:285
 msgid "Problems: {}"
+msgstr ""
+
+#: crates/ui-egui/src/revit.rs:257
+msgid "Processed: {}"
+msgstr ""
+
+#: crates/ui-egui/src/revit.rs:255
+msgid "Processed: {} of {}"
 msgstr ""
 
 #: crates/ui-egui/src/settings.rs:1076
@@ -26514,9 +26549,17 @@ msgstr ""
 msgid "Read {} plants into {}."
 msgstr ""
 
+#: crates/ui-egui/src/revit.rs:261
+msgid "Read: {} MiB"
+msgstr ""
+
 #: crates/ui-egui/src/assistant.rs:584
 msgid "Reading OpenRouter's model list…"
 msgstr "Odczytywanie listy modeli OpenRouter…"
+
+#: crates/rvt/src/import.rs:258
+msgid "Reading and unpacking Revit data"
+msgstr ""
 
 #: crates/core/src/import.rs:3919
 msgid "Reading beams, pipes and ducts"
@@ -26546,9 +26589,17 @@ msgstr "Odczytywanie elementów"
 msgid "Reading floors"
 msgstr "Odczytywanie podłóg"
 
+#: crates/rvt/src/inventory.rs:597
+msgid "Reading geometry from Revit partitions"
+msgstr ""
+
 #: crates/core/src/import.rs:3742
 msgid "Reading masses"
 msgstr "Odczytywanie brył"
+
+#: crates/rvt/src/inventory.rs:679
+msgid "Reading nested Revit shapes"
+msgstr ""
 
 #: crates/core/src/import.rs:3081
 msgid "Reading openings"
@@ -27933,8 +27984,12 @@ msgstr ""
 msgid "Revit XML import is supported; export it from Revit."
 msgstr "Obsługiwany jest import XML z Revita; wyeksportuj plik z Revita."
 
-#: crates/ui-egui/src/revit.rs:238
-#: crates/ui-egui/src/revit.rs:285
+#: crates/ui-egui/src/revit.rs:192
+msgid "Revit import cancelled."
+msgstr ""
+
+#: crates/ui-egui/src/revit.rs:321
+#: crates/ui-egui/src/revit.rs:368
 #: crates/ui-rune/src/app/revit.rs:132
 #: crates/ui-rune/src/ui/topbar.rs:131
 msgid "Revit import report"
@@ -29113,6 +29168,10 @@ msgstr "Przeskalowano {}; pozostawiono bez zmian: {}{}: {}"
 #: crates/ui-rune/src/props/table.rs:413
 msgid "Scan"
 msgstr "Skanuj"
+
+#: crates/rvt/src/inventory.rs:776
+msgid "Scanning Revit partitions for elements"
+msgstr ""
 
 #: crates/core/src/commands.rs:1511
 #: crates/ui-egui/src/site/landscape.rs:561
@@ -37259,6 +37318,10 @@ msgstr "Odblokuj wyrównanie"
 msgid "Unnamed"
 msgstr "Bez nazwy"
 
+#: crates/ui-egui/src/revit.rs:264
+msgid "Unpacked: {} MiB"
+msgstr ""
+
 #: crates/core/src/commands.rs:8934
 msgid "Unpacking the project"
 msgstr "Rozpakowywanie projektu"
@@ -37588,6 +37651,10 @@ msgstr "Nadpisania widoczności/grafiki"
 #: crates/core/src/panel_schedule.rs:272
 msgid "VA"
 msgstr "VA"
+
+#: crates/rvt/src/import.rs:457
+msgid "Validating Revit elements (including rechecks)"
+msgstr ""
 
 #: crates/core/src/graphics.rs:218
 #: crates/ui-egui/src/site/landscape.rs:382
@@ -41373,7 +41440,7 @@ msgstr "Edytowalne: {}"
 msgid "{} element(s) on the clipboard."
 msgstr "Elementy w schowku: {}."
 
-#: crates/ui-egui/src/revit.rs:206
+#: crates/ui-egui/src/revit.rs:306
 #: crates/ui-rune/src/app/revit.rs:111
 msgid "{} elements"
 msgstr "Elementy: {}"
@@ -42606,7 +42673,7 @@ msgstr "{}: projekt nie zawiera rodziny do umieszczenia; najpierw ją wczytaj."
 msgid "{}: the work plane faces you; points go up and down as well as along"
 msgstr "{}: płaszczyzna robocza jest skierowana w Twoją stronę; punkty można przesuwać w górę, w dół i wzdłuż niej"
 
-#: crates/ui-egui/src/revit.rs:138
+#: crates/ui-egui/src/revit.rs:151
 #: crates/ui-rune/src/app/revit.rs:54
 msgid "{}: this build of BIMCraft was made without Revit support (`--no-default-features`); build with the default `rvt` feature to read Revit files"
 msgstr "{}: tę kompilację BIMCraft utworzono bez obsługi Revit (`--no-default-features`); aby odczytywać pliki Revit, skompiluj program z domyślną funkcją `rvt`"

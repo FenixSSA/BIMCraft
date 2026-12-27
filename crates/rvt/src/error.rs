@@ -6,6 +6,8 @@ pub type Result<T> = std::result::Result<T, Error>;
 
 #[derive(Debug)]
 pub enum Error {
+    /// The user cancelled the import.
+    Cancelled,
     /// The file is not a Compound File, or it is one and not Revit's.
     NotRevit(String),
     /// Something is over a limit (`size` is what was found, `limit` what was allowed); `what` says what.
@@ -29,6 +31,7 @@ pub enum Error {
 impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            Error::Cancelled => f.write_str(bimcraft_core::progress::CANCELLED),
             Error::NotRevit(why) | Error::Damaged(why) | Error::Io(why) | Error::Format(why) => f.write_str(why),
             Error::TooBig { what, limit, .. } => write!(f, "{what}, over the limit of {limit}"),
             Error::NoStream(name) => write!(f, "the file has no stream named {name}"),

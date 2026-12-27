@@ -22,6 +22,13 @@ Moved from the root `CLAUDE.md`, word for word: the root keeps the rules and the
   until the model passes, so what comes back always checks. A reader never invents: what a record does not say, or the reader cannot
   decode, becomes a line of `Imported::skipped` through `Import::left_out` or `note`, grouped by reason with the ids. Every length it
   takes is within `records::MAX_FEET` of zero, since the importer asks the model for geometry (a room's region) before the check.
+
+  The desktop reads Revit files on a worker and shows the current stage, elapsed time, completed work and bytes read and unpacked.
+  Partition and shape preparation stages with a known total also show a progress bar. Validation counts checks across passes,
+  including elements checked again. Cancel asks the worker to stop between
+  reads, records and geometry batches. The previous project stays open, and a cancelled import never publishes a new tab.
+  After a successful import the desktop indicates while the first view is being prepared.
+
   Wall sides follow the file's flip (set: the exterior is on the right, so start and end swap and an arc's sign changes); an opening's
   host is the nearest wall below its own id in its reference list, else above, and its hole is its box along an axis-parallel wall;
   a column is its box's rectangle (a turned one: its symbol's size and the placement's angle); a floor, ceiling or roof is the loops

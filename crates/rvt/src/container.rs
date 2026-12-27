@@ -13,6 +13,9 @@
 use std::io::{Read, Seek, SeekFrom};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::Path;
+use std::sync::Arc;
+
+use bimcraft_core::progress::Progress;
 
 use crate::error::{Error, Result};
 use crate::gzip::{self, Fail, Inflated};
@@ -54,6 +57,7 @@ pub struct Revit {
     /// Every stream, by path without the leading slash, with the size its directory entry declares; sorted.
     streams: Vec<(String, u64)>,
     limits: Limits,
+    pub(crate) progress: Option<Arc<Progress>>,
 }
 
 impl std::fmt::Debug for Revit {
@@ -99,7 +103,7 @@ impl Revit {
         let file = guarded(|| cfb::OpenOptions::new().open_with(source))
             .map_err(|e| Error::Damaged(format!("the Compound File container is damaged: {e}")))?;
         let streams = list(&file, &limits)?;
-        let revit = Self { file, streams, limits };
+        let revit = Self { file, streams, limits, progress: None };
         if revit.stream_len(BASIC_FILE_INFO).is_none() {
             return Err(Error::NotRevit(format!(
                 "this is a Compound File but not a Revit one: it has no {BASIC_FILE_INFO} stream (its streams: {})",
@@ -121,6 +125,7 @@ impl Revit {
 
     /// A stream's bytes as stored (pages and all).
     pub fn read_stream(&mut self, name: &str) -> Result<Vec<u8>> {
+        self.check_progress()?;
         let declared = self.stream_len(name).ok_or_else(|| Error::NoStream(name.to_string()))?;
         if declared > self.limits.max_stream {
             return Err(Error::TooBig {
@@ -131,11 +136,26 @@ impl Revit {
         }
         let mut out = Vec::new();
         let file = &mut self.file;
-        guarded(|| {
-            let mut stream = file.open_stream(format!("/{name}"))?;
-            stream.by_ref().take(declared).read_to_end(&mut out)
-        })
-        .map_err(|e| Error::Damaged(format!("stream {name} cannot be read: {e}")))?;
+        let progress = self.progress.as_deref();
+        let read = guarded(|| {
+            let mut stream = file.open_stream(format!("/{name}"))?.take(declared);
+            if let Some(progress) = progress {
+                let mut buf = [0; 64 * 1024];
+                while !progress.cancelled() {
+                    let n = stream.read(&mut buf)?;
+                    if n == 0 {
+                        break;
+                    }
+                    out.extend_from_slice(&buf[..n]);
+                    progress.add_read_bytes(n as u64);
+                }
+                Ok(out.len())
+            } else {
+                stream.read_to_end(&mut out)
+            }
+        });
+        self.check_progress()?;
+        read.map_err(|e| Error::Damaged(format!("stream {name} cannot be read: {e}")))?;
         if out.len() as u64 != declared {
             return Err(Error::Damaged(format!(
                 "stream {name} holds {} bytes but its directory entry says {declared}: the file is cut short or damaged",
@@ -149,13 +169,17 @@ impl Revit {
     /// the container pages it.
     pub fn inflate(&mut self, name: &str) -> Result<Inflated> {
         let data = self.unpaged(name)?;
-        gzip::inflate_first(&data, self.limits.max_inflated).map_err(|f| self.failure(name, f))
+        gzip::inflate_first_watched(&data, self.limits.max_inflated, self.progress.as_deref()).map_err(|f| self.failure(name, f))
     }
 
     /// Every gzip member of a stream (a partition), inflated and joined.
     pub fn inflate_all(&mut self, name: &str) -> Result<Inflated> {
         let data = self.unpaged(name)?;
-        gzip::inflate_members(&data, self.limits.max_inflated).map_err(|f| self.failure(name, f))
+        gzip::inflate_members_watched(&data, self.limits.max_inflated, self.progress.as_deref()).map_err(|f| self.failure(name, f))
+    }
+
+    pub(crate) fn check_progress(&self) -> Result<()> {
+        if self.progress.as_deref().is_some_and(Progress::cancelled) { Err(Error::Cancelled) } else { Ok(()) }
     }
 
     fn unpaged(&mut self, name: &str) -> Result<Vec<u8>> {
@@ -166,6 +190,7 @@ impl Revit {
     fn failure(&self, name: &str, fail: Fail) -> Error {
         let stream = name.to_string();
         match fail {
+            Fail::Cancelled => Error::Cancelled,
             Fail::NoMember => Error::NoGzip(stream),
             Fail::Bad { offset, reason } => Error::BadDeflate { stream, offset, reason },
             Fail::TooMuch => Error::TooMuch { stream, limit: self.limits.max_inflated },

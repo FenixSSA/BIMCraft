@@ -284,6 +284,9 @@ pub(crate) fn import(cx: &mut Import, f: &Facts, g: &Gathered) {
     for (category, label) in [(OST_DOORS, "door"), (OST_WINDOWS, "window")] {
         let symbols = f.symbols.get(&category).cloned().unwrap_or_default();
         for r in f.of_category(category) {
+            if cx.cancelled() {
+                return;
+            }
             let read = (|| -> Result<Pending, String> {
                 let named = candidates(r, &walls);
                 if named.is_empty() {
@@ -410,6 +413,9 @@ pub(crate) fn import(cx: &mut Import, f: &Facts, g: &Gathered) {
     }
     let mut families = OpeningFamilies::default();
     for p in pending {
+        if cx.cancelled() {
+            return;
+        }
         let (width, offset) = (micron(p.span.1 - p.span.0), micron((p.span.0 + p.span.1) / 2.0));
         let label = if p.door { "door" } else { "window" };
         // Its shape, where its graphics draw one that reads: a family of its own, drawn as Revit draws it; else a type of the

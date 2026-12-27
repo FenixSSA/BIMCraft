@@ -729,6 +729,9 @@ fn boxes(
     let mut type_family: BTreeMap<u32, Option<(u32, String)>> = BTreeMap::new();
     let mut type_box: BTreeMap<u32, Option<[f64; 6]>> = BTreeMap::new();
     for r in records() {
+        if cx.cancelled() {
+            return;
+        }
         let Some((ty, _)) = symbol_of(r, &symbols, g, category, f.release) else { continue };
         if let Some(fam) = family_of(r, g, category, f.release) {
             let held = type_family.entry(ty).or_insert_with(|| Some(fam.clone()));
@@ -746,6 +749,9 @@ fn boxes(
     // What comes in, and how: each element's family, type and stand, and what it draws where its shape is used.
     let mut plans: Vec<Plan> = Vec::new();
     for r in records() {
+        if cx.cancelled() {
+            return;
+        }
         // A model group is no body, and terrain's box is a solid block over the site: neither is a box of anything.
         if f.tags.group == Some(r.class_tag) {
             cx.left_out(label, r.id, "it is a model group (class ElementGroup): its members come in on their own, and its box is no body");
@@ -828,6 +834,9 @@ fn boxes(
         }
     }
     for p in plans {
+        if cx.cancelled() {
+            return;
+        }
         let r = p.r;
         let v = variant(&p);
         let n = variants.get(&(p.family.clone(), p.type_name.clone())).and_then(|held| held.iter().position(|h| *h == v)).unwrap_or(0);

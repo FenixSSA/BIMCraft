@@ -49,6 +49,9 @@ pub(crate) fn import(cx: &mut Import, f: &Facts, g: &Gathered) {
     let sketches = sketch_lines(f);
     let mut made: BTreeMap<u32, String> = BTreeMap::new();
     for r in f.of_category(OST_ROOFS) {
+        if cx.cancelled() {
+            return;
+        }
         let name = |cx: &mut Import, tid: u32, typ: &LayeredType| {
             made.entry(tid)
                 .or_insert_with(|| {

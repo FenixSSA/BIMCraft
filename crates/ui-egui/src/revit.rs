@@ -13,9 +13,10 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::mpsc::{Receiver, TryRecvError, channel};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use bimcraft_core::import::Imported;
+use bimcraft_core::progress::Progress;
 use egui::{Align, Context, Id, Label, Layout, RichText, ScrollArea};
 
 use crate::lang::{category, t, tf};
@@ -23,7 +24,7 @@ use crate::style::pal;
 use crate::{BimApp, Status};
 
 /// Reads a Revit project into a model, or says why not. It runs on a thread of its own, and may take minutes on a big file.
-pub type Importer = Arc<dyn Fn(&Path) -> Result<Imported, String> + Send + Sync>;
+pub type Importer = Arc<dyn Fn(&Path, Arc<Progress>) -> Result<Imported, String> + Send + Sync>;
 
 /// The extensions File > Open offers: a project's every name (`.bimcraft` and `.revcraft` are from before the short ones), `.ifc`,
 /// and `.rvt` only with a reader.
@@ -45,6 +46,8 @@ pub fn is_revit(path: &Path) -> bool {
 pub(crate) struct Job {
     file: String,
     answer: Receiver<Result<Imported, String>>,
+    progress: Arc<Progress>,
+    since: Instant,
 }
 
 /// What a Revit import said about itself, kept for the window to show until another project replaces it: what came in by
@@ -58,6 +61,7 @@ pub(crate) struct Report {
     pub(crate) open: bool,
     /// Copy Report was pressed: its button says so.
     copied: bool,
+    first_view_since: Option<Instant>,
 }
 
 impl Report {
@@ -98,6 +102,15 @@ pub(crate) fn split_ids(note: &str) -> (&str, Option<&str>) {
 
 fn file_name(path: &Path) -> String {
     path.file_name().map_or_else(|| path.to_string_lossy().into_owned(), |n| n.to_string_lossy().into_owned())
+}
+
+fn elapsed(since: Instant) -> String {
+    let seconds = since.elapsed().as_secs();
+    tf("Elapsed: {}", &[&format!("{:02}:{:02}", seconds / 60, seconds % 60)])
+}
+
+fn mib(bytes: u64) -> String {
+    format!("{:.1}", bytes as f64 / (1024.0 * 1024.0))
 }
 
 /// How many elements a note of an import says were left out: `N walls left out, why (ids …)` is N. Notes that say something
@@ -145,16 +158,20 @@ impl BimApp {
         }
         let (send, answer) = channel();
         let path = path.to_path_buf();
+        let since = Instant::now();
+        let progress = Arc::new(Progress::new());
+        let worker_progress = Arc::clone(&progress);
         // The reader is hostile-input code: whatever it does, the window gets an answer.
         let spawned = std::thread::Builder::new().name("revit-import".into()).spawn(move || {
-            let read = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| reader(&path))).unwrap_or_else(|p| Err(stopped(&*p)));
+            let read = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| reader(&path, worker_progress)))
+                .unwrap_or_else(|p| Err(stopped(&*p)));
             let _ = send.send(read);
         });
         if let Err(e) = spawned {
             self.status = Status { text: tf("Couldn't open {}: {}", &[&file, &e.to_string()]), error: true, folders: Vec::new() };
             return false;
         }
-        self.revit_job = Some(Job { file, answer });
+        self.revit_job = Some(Job { file, answer, progress, since });
         true
     }
 
@@ -170,64 +187,130 @@ impl BimApp {
             }
             Err(TryRecvError::Disconnected) => Err("the Revit reader stopped without an answer".to_string()),
         };
-        let Some(Job { file, .. }) = self.revit_job.take() else { return };
+        let Some(Job { file, progress, since, .. }) = self.revit_job.take() else { return };
+        if progress.cancelled() {
+            self.status = Status { text: t("Revit import cancelled.").to_string(), error: false, folders: Vec::new() };
+            return;
+        }
         match answer {
-            Ok(imported) => self.install_revit(&file, imported),
+            Ok(imported) => self.install_revit(&file, imported, since),
             Err(e) => self.status = Status { text: tf("Couldn't open {}: {}", &[&file, &e]), error: true, folders: Vec::new() },
         }
     }
 
     /// A Revit project that came in is a new project tab, in front: new, unsaved (saving asks for a `.bimc` name) and in no
     /// list of recent files. The projects and family documents that were open stay as they were.
-    fn install_revit(&mut self, file: &str, imported: Imported) {
-        let elements = imported.model.elements.len();
-        let left = imported.skipped.iter().filter_map(|n| count_left_out(n)).sum::<usize>();
+    fn install_revit(&mut self, file: &str, imported: Imported, since: Instant) {
         let mut counts: BTreeMap<&str, usize> = BTreeMap::new();
         for e in imported.model.elements.values() {
             *counts.entry(e.category()).or_default() += 1;
         }
         let mut counts: Vec<(String, usize)> = counts.into_iter().map(|(c, n)| (c.to_string(), n)).collect();
         counts.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
-        let schema = imported.schema;
         // The report comes up by itself when the import has something to say: nothing pops up over a clean one.
         let report = Report {
             file: file.to_string(),
-            schema: schema.clone(),
+            schema: imported.schema,
             counts,
             open: !imported.skipped.is_empty(),
             notes: imported.skipped,
             copied: false,
+            first_view_since: Some(since),
         };
         let mut s = self.fresh_session();
         s.reset(imported.model, None);
         // With a recovery copy of its own, as for any new project.
         self.install_new_project(s);
         self.revit_report = Some(report);
-        let count = if elements == 1 { t("1 element").to_string() } else { tf("{} elements", &[&elements.to_string()]) };
-        self.status = Status {
-            text: tf("Opened from {}: {}, {} left out.", &[&schema, &count, &left.to_string()]),
-            error: false,
-            folders: Vec::new(),
-        };
     }
 
     /// The box over the window while a Revit file is read: nothing under it can be touched while the read is under way.
     pub(crate) fn importing_box(&self, ctx: &Context) {
         let Some(job) = &self.revit_job else { return };
-        Modal::new(Id::unique("revit-import"), t("Opening")).icon(crate::icons::Icon::Open).width(580.0).closable(false).show(ctx, |ui| {
-            crate::popup::body(ui, |ui| {
-                ui.horizontal(|ui| {
-                    ui.spinner();
+        let progress = job.progress.snapshot();
+        let cancelling = job.progress.cancelled();
+        Modal::new(Id::unique("revit-import"), t("Importing Revit model"))
+            .icon(crate::icons::Icon::Open)
+            .width(580.0)
+            .closable(false)
+            .show(ctx, |ui| {
+                crate::popup::body(ui, |ui| {
                     ui.label(RichText::new(tf("Opening a Revit file: {}", &[&job.file])).strong());
+                    ui.horizontal(|ui| {
+                        if progress.total.is_none() || cancelling {
+                            ui.spinner();
+                        }
+                        let stage = if cancelling {
+                            msg!("Cancelling…")
+                        } else if progress.stage.is_empty() {
+                            msg!("Opening Revit file")
+                        } else {
+                            progress.stage
+                        };
+                        ui.label(t(stage));
+                    });
+                    if let Some(total) = progress.total {
+                        let done = progress.done.min(total);
+                        ui.add(egui::ProgressBar::new((done as f64 / total as f64) as f32));
+                        ui.label(tf("Processed: {} of {}", &[&done.to_string(), &total.to_string()]));
+                    } else if progress.done != 0 {
+                        ui.label(tf("Processed: {}", &[&progress.done.to_string()]));
+                    }
+                    ui.horizontal_wrapped(|ui| {
+                        if progress.read_bytes != 0 {
+                            ui.label(tf("Read: {} MiB", &[&mib(progress.read_bytes)]));
+                        }
+                        if progress.unpacked_bytes != 0 {
+                            ui.label(tf("Unpacked: {} MiB", &[&mib(progress.unpacked_bytes)]));
+                        }
+                    });
+                    ui.label(elapsed(job.since));
+                });
+                crate::popup::footer(ui, |ui| {
+                    ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+                        if ui.add_enabled(!cancelling, egui::Button::new(t("Cancel"))).clicked() {
+                            job.progress.cancel();
+                            ctx.request_repaint();
+                        }
+                    });
                 });
             });
-        });
     }
 }
 
 impl BimApp {
     /// The report of the last Revit import, while it is open: what came in, what was left out and why, with the element ids.
     pub(crate) fn report_window(&mut self, ctx: &Context) {
+        if let Some(since) = self.revit_report.as_ref().and_then(|report| report.first_view_since) {
+            if !self.settled() {
+                Modal::new(Id::unique("revit-first-view"), t("Importing Revit model"))
+                    .icon(crate::icons::Icon::Open)
+                    .width(580.0)
+                    .closable(false)
+                    .show(ctx, |ui| {
+                        crate::popup::body(ui, |ui| {
+                            ui.horizontal(|ui| {
+                                ui.spinner();
+                                ui.label(t("Preparing first view"));
+                            });
+                            ui.label(elapsed(since));
+                        });
+                    });
+                ctx.request_repaint_after(Duration::from_millis(100));
+                return;
+            }
+            if let Some(report) = &mut self.revit_report {
+                report.first_view_since = None;
+                let elements: usize = report.counts.iter().map(|(_, n)| n).sum();
+                let left = report.notes.iter().filter_map(|note| count_left_out(note)).sum::<usize>();
+                let count = if elements == 1 { t("1 element").to_string() } else { tf("{} elements", &[&elements.to_string()]) };
+                self.status = Status {
+                    text: tf("Opened from {}: {}, {} left out.", &[&report.schema, &count, &left.to_string()]),
+                    error: false,
+                    folders: Vec::new(),
+                };
+            }
+        }
         let Some(report) = self.revit_report.as_ref().filter(|r| r.open) else { return };
         let (left, noted, left_out) = report.split();
         let came_in: usize = report.counts.iter().map(|(_, n)| n).sum();

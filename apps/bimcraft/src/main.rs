@@ -489,9 +489,9 @@ fn dwg_child(_: &[String]) -> Option<ExitCode> {
 /// behind the `rvt` feature. A build without it hands the window none, which then offers no `.rvt` and says why when given one.
 #[cfg(feature = "rvt")]
 fn revit_reader() -> Option<Importer> {
-    Some(std::sync::Arc::new(|path: &Path| {
+    Some(std::sync::Arc::new(|path: &Path, progress| {
         let stem = path.file_stem().map_or_else(|| ui_msg!("Project").into(), |s| s.to_string_lossy().into_owned());
-        bimcraft_rvt::import_path(path, &stem).map_err(|e| e.to_string())
+        bimcraft_rvt::import_path_with_progress(path, &stem, progress).map_err(|e| e.to_string())
     }))
 }
 
@@ -532,11 +532,15 @@ mod tests {
         let file = path.join("Barn House.rvt");
         std::fs::write(&file, bimcraft_rvt::project_fixture::Project::new(2024).file()).unwrap();
         let read = revit_reader().expect("a build with the feature has a reader");
-        let imported = read(&file).unwrap();
+        let progress = || std::sync::Arc::new(bimcraft_core::progress::Progress::new());
+        let imported = read(&file, progress()).unwrap();
         assert_eq!((imported.model.name.as_str(), imported.schema.as_str()), ("Barn House", "Revit 2024"));
         // A file that is not Revit's is refused, in words, not a panic.
         std::fs::write(&file, b"not a Revit file").unwrap();
-        assert!(read(&file).is_err());
+        assert!(read(&file, progress()).is_err());
+        let cancelled = progress();
+        cancelled.cancel();
+        assert_eq!(read(&path.join("not on disk.rvt"), cancelled).err().as_deref(), Some(bimcraft_core::progress::CANCELLED));
         let _ = std::fs::remove_dir_all(path);
     }
 

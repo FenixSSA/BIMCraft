@@ -637,6 +637,7 @@ name = "bimcraft-rvt"
 version = "1.0.0-pre.1"
 dependencies = [
  "bimcraft-core",
+ "bimcraft-i18n",
  "cfb",
  "flate2",
  "memchr",

@@ -6324,7 +6324,7 @@ impl BimApp {
         !self.canvas.drawing.busy()
             && self.orbit.waiting.is_none()
             && !self.orbit.busy()
-            && !self.opening_busy()
+            && !(self.opening_busy() || self.importing())
             && self.cloud_reading.is_none()
             && !(matches!(self.sheet, Sheet::Section(_)) && self.cut.busy())
             // The 3D view's picture is of the model as it is now, with what its links build: its scene made, on the card and drawn.

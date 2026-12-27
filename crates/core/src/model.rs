@@ -16244,6 +16244,18 @@ impl Model {
     /// Everything that must hold between commands: references resolve, geometry is finite and
     /// not degenerate, doors and windows fit their walls and don't overlap.
     pub fn check(&self) -> Result<(), String> {
+        self.check_watched(None)
+    }
+
+    /// The same checks, with a count of element checks and cancellation between elements.
+    pub fn check_with_progress(&self, progress: &crate::progress::Progress) -> Result<(), String> {
+        self.check_watched(Some(progress))
+    }
+
+    fn check_watched(&self, progress: Option<&crate::progress::Progress>) -> Result<(), String> {
+        if let Some(p) = progress {
+            p.check()?;
+        }
         crate::fascia::check_types(self)?;
         self.check_revisions()?;
         crate::gutter::check_types(self)?;
@@ -16920,17 +16932,20 @@ impl Model {
                 return Err(format!("ceiling type `{n}`: grid {} mm; its tiles are 100 mm or wider, or 0 for none", t.grid));
             }
         }
-        let t = match self.tally_on_every_core().filter(|_| !cfg!(test) || !ONE_BY_ONE.with(std::cell::Cell::get)) {
+        let t = match self.tally_on_every_core(progress).filter(|_| !cfg!(test) || !ONE_BY_ONE.with(std::cell::Cell::get)) {
             Some(t) => t,
             // The way it always was, which says the first thing wrong in the order of the ids.
             None => {
                 let mut t = Tally::default();
                 for (&id, e) in &self.elements {
-                    self.check_element(id, e, &mut t)?;
+                    self.check_counted_element(id, e, &mut t, progress)?;
                 }
                 t
             }
         };
+        if let Some(p) = progress {
+            p.check()?;
+        }
         self.check_shared(&t)?;
         // Last, so what a rule above says of a reference comes first.
         self.check_ids()
@@ -16940,7 +16955,7 @@ impl Model {
     /// own, the parts' tallies then put together in the order of the ids. None for a small project, or wherever anything is
     /// wrong or two parts hold what the whole may hold once (a name, a view placed, the project's information): the check then
     /// goes through them one by one, so what it says is what it always said (`a_check_on_every_core_..` holds the two together).
-    fn tally_on_every_core(&self) -> Option<Tally<'_>> {
+    fn tally_on_every_core(&self, progress: Option<&crate::progress::Progress>) -> Option<Tally<'_>> {
         use rayon::prelude::*;
         if self.elements.len() < 20_000 {
             return None;
@@ -16950,7 +16965,7 @@ impl Model {
             .par_chunks(4096)
             .map(|chunk| {
                 let mut t = Tally::default();
-                chunk.iter().try_for_each(|(id, e)| self.check_element(*id, e, &mut t)).ok().map(|()| t)
+                chunk.iter().try_for_each(|(id, e)| self.check_counted_element(*id, e, &mut t, progress)).ok().map(|()| t)
             })
             .collect();
         let mut whole = Tally::default();
@@ -16958,6 +16973,23 @@ impl Model {
             whole.join(part?)?;
         }
         Some(whole)
+    }
+
+    fn check_counted_element<'a>(
+        &'a self,
+        id: Id,
+        e: &'a Element,
+        tally: &mut Tally<'a>,
+        progress: Option<&crate::progress::Progress>,
+    ) -> Result<(), String> {
+        if let Some(p) = progress {
+            p.check()?;
+        }
+        let result = self.check_element(id, e, tally);
+        if let Some(p) = progress {
+            p.step(1);
+        }
+        result
     }
 
     /// What [`Model::check`] says is wrong with each element on its own, in the order of the ids, on every core: what an

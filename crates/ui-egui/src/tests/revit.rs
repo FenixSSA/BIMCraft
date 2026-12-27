@@ -36,7 +36,7 @@ struct Rig {
 fn rig(answer: impl Fn() -> Result<Imported, String> + Send + Sync + 'static) -> Rig {
     let asked: Arc<Mutex<Vec<PathBuf>>> = Arc::default();
     let log = Arc::clone(&asked);
-    let reader: Importer = Arc::new(move |path: &Path| {
+    let reader: Importer = Arc::new(move |path: &Path, _progress| {
         log.lock().unwrap().push(path.to_path_buf());
         answer()
     });
@@ -58,7 +58,7 @@ impl Rig {
     /// Frames a few milliseconds apart until the import is over: the reader runs on a thread of its own.
     fn done(&mut self) {
         for _ in 0..2000 {
-            if !self.h.state().importing() {
+            if self.h.state().settled() {
                 return;
             }
             self.h.step();
@@ -231,6 +231,23 @@ fn while_a_revit_file_is_read_the_window_says_so_stays_alive_and_holds_still() {
     assert_eq!(r.project(), "Survey");
     assert_eq!(*r.asked.lock().unwrap(), [PathBuf::from("/projects/house.rvt"), PathBuf::from("/projects/second.rvt")]);
     assert!(r.h.query_by_label_contains("Opening a Revit file").is_none(), "and the box goes with the last");
+}
+
+#[test]
+fn cancelling_revit_keeps_the_original_project_even_when_the_reader_returns_success() {
+    let (mut r, release) = gated();
+    let model = Arc::clone(&r.h.state().session.model);
+    let count = r.h.state().project_count();
+    r.open("/projects/house.rvt");
+    r.h.step();
+    r.h.get_by_label("Cancel").click_accesskit();
+    r.h.step();
+    assert!(r.h.query_by_label("Cancelling…").is_some());
+    release.send(()).unwrap();
+    r.done();
+    assert_eq!(r.h.state().project_count(), count);
+    assert!(Arc::ptr_eq(&model, &r.h.state().session.model));
+    assert_eq!(r.status().text, "Revit import cancelled.");
 }
 
 #[test]

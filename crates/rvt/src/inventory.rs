@@ -592,6 +592,10 @@ impl crate::Revit {
     /// partitions, for what the records name.
     pub(crate) fn gather(&mut self, release: u32, tags: &Tags, ids: &[u32], wants: &Wants) -> Result<Gathered> {
         let names: Vec<String> = self.stream_names().into_iter().filter(|n| n.starts_with("Partitions/")).map(String::from).collect();
+        let progress = self.progress.clone();
+        if let Some(p) = &progress {
+            p.stage(bimcraft_i18n::ui_msg!("Reading geometry from Revit partitions"), names.len() as u64);
+        }
         let wide = release >= 2024;
         // Up to 2023 a material the object does not name gives itself a name in its own data.
         let (material_ids, columns) = (&wants.materials, &wants.columns);
@@ -624,17 +628,21 @@ impl crate::Revit {
             let number = name.rsplit('/').next().and_then(|n| n.parse::<u32>().ok()).unwrap_or(0);
             let buf = self.inflate_all(name)?.bytes;
             element_data(&buf, tags, wide, wanted, number, &mut data);
+            self.check_progress()?;
             if wide {
                 crate::phases::scan(&buf, number, &mut phase_scan);
             }
             element_placements(&buf, tags, wide, &wants.placements, number, &mut placements, &mut mirrors);
+            self.check_progress()?;
             material_names(&buf, tags, wide, ids, layouts.as_ref(), &mut materials, &mut looks);
             category_materials(&buf, tags, release, &CATEGORY_MATERIAL_CATEGORIES, &mut styled);
             column_nodes(&buf, columns, &mut nodes);
             room_entries(&buf, wide, &wants.rooms, number, &mut room_names);
+            self.check_progress()?;
             if let Some(layouts) = &layouts {
                 systems.partition(&buf, number, layouts, &wants.systems);
                 for (id, at) in crate::graphics::roots(&buf, layouts, &every) {
+                    self.check_progress()?;
                     if trees.get(&id).is_none_or(|(held, ..)| *held <= number) {
                         trees.insert(id, (number, k, at));
                     }
@@ -653,6 +661,10 @@ impl crate::Revit {
             for e in entries {
                 named.offer(e.id, number, (e.name, e.category));
             }
+            self.check_progress()?;
+            if let Some(p) = &progress {
+                p.step(1);
+            }
         }
         // The shapes of the symbols drawn, each partition that holds one inflated again; then those the symbols read nest, a round
         // for each depth of nesting, and the nested drawn into those nesting them.
@@ -661,6 +673,11 @@ impl crate::Revit {
         if let Some(layouts) = &layouts {
             let mut symbols: BTreeSet<u32> =
                 drawn.values().filter_map(|d| d.as_ref().ok()).flat_map(|d| d.placed.iter().map(|(s, _)| *s)).collect();
+            if !symbols.is_empty()
+                && let Some(p) = &progress
+            {
+                p.stage(bimcraft_i18n::ui_msg!("Reading nested Revit shapes"), 0);
+            }
             for _ in 0..=crate::shapes::MAX_NESTING {
                 let mut by_partition: BTreeMap<usize, Vec<(u32, usize)>> = BTreeMap::new();
                 for symbol in &symbols {
@@ -672,8 +689,12 @@ impl crate::Revit {
                     let Some(name) = names.get(k) else { continue };
                     let buf = self.inflate_all(name)?.bytes;
                     for (symbol, at) in symbols {
+                        self.check_progress()?;
                         let shape = crate::graphics::read(&buf, at, layouts).and_then(|tree| crate::shapes::shape(&tree, layouts));
                         shapes.insert(symbol, shape);
+                        if let Some(p) = &progress {
+                            p.step(1);
+                        }
                     }
                 }
                 symbols = shapes
@@ -750,6 +771,10 @@ impl crate::Revit {
         if names.is_empty() {
             return Err(Error::Format("the file has no Partitions stream, so it holds no elements".into()));
         }
+        let progress = self.progress.clone();
+        if let Some(p) = &progress {
+            p.stage(bimcraft_i18n::ui_msg!("Scanning Revit partitions for elements"), names.len() as u64);
+        }
         let wide = release >= 2024;
         let mut elements: BTreeMap<(i64, u32), (u16, bool)> = BTreeMap::new();
         let mut level_records: BTreeMap<u32, bool> = BTreeMap::new();
@@ -770,11 +795,13 @@ impl crate::Revit {
             };
             if wide {
                 records_64(&buf, &tags, &ids, number, &mut seen);
+                self.check_progress()?;
                 types_64(&buf, &tags, &ids, number, &mut |t| types.push(t));
                 levels_64(&buf, &tags, release, &ids, keep(OST_GRIDS), &mut found);
                 owned_64(&buf, &ids, &mut found);
             } else {
                 records_32(&buf, &tags, &ids, number, &mut seen);
+                self.check_progress()?;
                 types_32(&buf, &tags, &ids, number, &mut |t| types.push(t));
                 levels_32(&buf, &tags, release, &ids, keep(OST_GRIDS), &mut found);
             }
@@ -797,6 +824,10 @@ impl crate::Revit {
                         named.insert(block.id, (number, block));
                     }
                 }
+            }
+            self.check_progress()?;
+            if let Some(p) = &progress {
+                p.step(1);
             }
         }
         // A level inside another element is no project level, however its block reads.

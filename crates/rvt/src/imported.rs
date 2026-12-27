@@ -73,6 +73,9 @@ pub(crate) fn shaped(cx: &mut Import, f: &Facts, g: &Gathered) {
     }
     let hosts = walls::curtain_hosts(f);
     for r in f.current.values().filter(|r| CATEGORIES.contains(&r.category) && !hosts.contains(&r.id)) {
+        if cx.cancelled() {
+            return;
+        }
         let Some((kind, ids)) = made.get(&r.id) else { continue };
         let takes = |id: &Id| {
             cx.model.elements.get(*id).is_some_and(|e| {

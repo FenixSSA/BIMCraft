@@ -161,7 +161,7 @@ fn sources(directory: &Path, paths: &mut BTreeSet<PathBuf>) -> Result<(), String
 
 pub fn extract(root: &Path, domain: &str) -> Result<Document, String> {
     // The folders whose calls to `t`, `tf`, `tc` and the widget helpers are messages: both windows for the interface's template, which
-    // also reads the core for its `msg!` and `ui_msg!` markers (the labels of commands and shortcuts) and for nothing else of it.
+    // also reads the core and Revit reader for marked messages, such as command labels and import stages.
     // A folder that is not there is an error.
     let read: &[&str] = match domain {
         "ui" => &["crates/ui-egui/src", "apps/bimcraft/src", "crates/ui-rune/src"],
@@ -174,6 +174,7 @@ pub fn extract(root: &Path, domain: &str) -> Result<Document, String> {
     }
     if domain == "ui" {
         sources(&root.join("crates/core/src"), &mut paths)?;
+        sources(&root.join("crates/rvt/src"), &mut paths)?;
     }
     let mut entries = Entries::new();
     for path in paths {
@@ -248,12 +249,16 @@ mod tests {
     }
 
     #[test]
-    fn the_ui_domain_reads_both_windows_in_full_and_the_core_for_its_markers_only() {
+    fn the_ui_domain_reads_both_windows_in_full_and_the_core_and_reader_for_their_markers_only() {
         let root = tempfile::tempdir().unwrap();
         egui_window(root.path());
         write(root.path(), "crates/ui-rune/src/a.rs", r#"fn f() { t("Rune words"); let _ = msg!("Rune marker"); }"#);
         write(root.path(), "crates/core/src/b.rs", r#"fn g() { t("Core literal"); let _ = ui_msg!("Core marker"); }"#);
-        assert_eq!(keys(&extract(root.path(), "ui").unwrap()), BTreeSet::from(["Egui words", "Rune words", "Rune marker", "Core marker"]));
+        write(root.path(), "crates/rvt/src/c.rs", r#"fn g() { t("Reader literal"); let _ = ui_msg!("Reading Revit"); }"#);
+        assert_eq!(
+            keys(&extract(root.path(), "ui").unwrap()),
+            BTreeSet::from(["Egui words", "Rune words", "Rune marker", "Core marker", "Reading Revit"])
+        );
     }
 
     #[test]
@@ -263,6 +268,8 @@ mod tests {
         write(root.path(), "crates/ui-rune/src/a.rs", r#"fn f() { t("Rune words"); }"#);
         assert!(extract(root.path(), "ui").is_err(), "the core's markers are missing: a template without them would lose the labels");
         write(root.path(), "crates/core/src/b.rs", r#"fn g() { let _ = ui_msg!("Core marker"); }"#);
+        assert!(extract(root.path(), "ui").is_err(), "the Revit reader's markers are missing");
+        write(root.path(), "crates/rvt/src/c.rs", r#"fn g() { let _ = ui_msg!("Reading Revit"); }"#);
         assert!(extract(root.path(), "ui").is_ok());
     }
 

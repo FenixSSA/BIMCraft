@@ -8,11 +8,14 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::Path;
+use std::sync::Arc;
 
 use bimcraft_core::geom::P2;
 use bimcraft_core::ids::Guid;
 use bimcraft_core::import::Imported;
 use bimcraft_core::model::{Element, Id, Level, MAX_TEXT, Model, culprit};
+use bimcraft_core::progress::Progress;
+use bimcraft_i18n::ui_msg;
 
 use crate::inventory::{Inventory, OST_LEVELS, Survey, Wants, category_name};
 use crate::records::{Record, TypeRecord};
@@ -85,6 +88,7 @@ pub(crate) fn origin(from: &str) -> Option<(String, Result<u32, &str>)> {
 pub(crate) struct Import {
     pub model: Model,
     pub skipped: Vec<String>,
+    progress: Option<Arc<Progress>>,
     /// Each element made, and what it was in the file (`Wall 423099`), for the notes that say why one was dropped.
     pub from: HashMap<Id, String>,
     /// The model's level for each Revit level.
@@ -105,6 +109,10 @@ pub(crate) struct Import {
 }
 
 impl Import {
+    pub(crate) fn cancelled(&self) -> bool {
+        self.progress.as_deref().is_some_and(Progress::cancelled)
+    }
+
     /// A `kind` (`wall`) of Revit id `id` is left out, for `reason`.
     pub fn left_out(&mut self, kind: &str, id: u32, reason: &str) {
         self.groups.entry((true, kind.to_string(), reason.to_string())).or_default().push(id);
@@ -233,7 +241,23 @@ pub fn import(bytes: &[u8], name: &str) -> Result<Imported, String> {
 
 /// Reads the Revit project at `path`, from disk (a large file is not held in memory twice).
 pub fn import_path(path: &Path, name: &str) -> Result<Imported, String> {
+    import_file(path, name, None)
+}
+
+/// Like [`import_path`], with progress and the option to stop without publishing a model.
+pub fn import_path_with_progress(path: &Path, name: &str, progress: Arc<Progress>) -> Result<Imported, String> {
+    progress.check()?;
+    progress.stage(ui_msg!("Opening Revit file"), 0);
+    import_file(path, name, Some(progress))
+}
+
+fn import_file(path: &Path, name: &str, progress: Option<Arc<Progress>>) -> Result<Imported, String> {
     let mut revit = Revit::open(path, Limits::default()).map_err(|e| e.to_string())?;
+    if let Some(p) = &progress {
+        p.check()?;
+        p.stage(ui_msg!("Reading and unpacking Revit data"), 0);
+    }
+    revit.progress = progress;
     build(&mut revit, name).map(|(i, _)| i)
 }
 
@@ -250,12 +274,14 @@ pub(crate) fn build(revit: &mut Revit, name: &str) -> Result<(Imported, HashMap<
     let e = |e: crate::Error| e.to_string();
     let survey = revit.survey(&|c| CATEGORIES.contains(&c) || generic::reads(c)).map_err(e)?;
     let title = revit.document_atom().ok().flatten().and_then(|a| a.title).filter(|t| !t.trim().is_empty());
+    revit.check_progress().map_err(e)?;
     let mut m = Model::new(&clip(title.as_deref().unwrap_or(name)));
     m.elements.clear();
     m.next_id = 1;
     let mut cx = Import {
         model: m,
         skipped: Vec::new(),
+        progress: revit.progress.clone(),
         from: HashMap::new(),
         levels: HashMap::new(),
         walls: HashMap::new(),
@@ -285,22 +311,39 @@ pub(crate) fn build(revit: &mut Revit, name: &str) -> Result<(Imported, HashMap<
     systems::wanted(&facts, &mut wants.systems);
     let gathered = revit.gather(release, &facts.tags, &facts.ids, &wants).map_err(e)?;
     cx.looks = gathered.looks.iter().filter_map(|(id, l)| Some((gathered.materials.get(id)?.clone(), *l))).collect();
-    walls::import(&mut cx, &facts, &gathered);
-    floors::import(&mut cx, &facts, &gathered);
-    floors::shafts(&mut cx, &facts, &gathered);
-    roofs::import(&mut cx, &facts, &gathered);
-    attached(&mut cx, &facts);
-    openings::import(&mut cx, &facts, &gathered);
-    columns::import(&mut cx, &facts, &gathered);
-    rooms::import(&mut cx, &facts, &gathered);
-    pipes::import(&mut cx, &facts, &gathered);
-    ducts::import(&mut cx, &facts, &gathered);
-    framing::import(&mut cx, &facts, &gathered);
-    imported::shaped(&mut cx, &facts, &gathered);
-    cx.swept = sweeps::import(&mut cx, &facts, &gathered);
-    generic::import(&mut cx, &facts, &gathered, &inv);
-    phases::apply(&mut cx, &facts, gathered.phases.as_ref());
-    systems::colour(&mut cx, &facts, &gathered);
+    if let Some(p) = &revit.progress {
+        p.stage(ui_msg!("Building Revit geometry by group"), 0);
+    }
+    macro_rules! build_groups {
+        ($($group:expr),+ $(,)?) => {
+            $(
+                revit.check_progress().map_err(e)?;
+                $group;
+                if let Some(p) = &revit.progress {
+                    p.step(1);
+                }
+            )+
+        };
+    }
+    build_groups!(
+        walls::import(&mut cx, &facts, &gathered),
+        floors::import(&mut cx, &facts, &gathered),
+        floors::shafts(&mut cx, &facts, &gathered),
+        roofs::import(&mut cx, &facts, &gathered),
+        attached(&mut cx, &facts),
+        openings::import(&mut cx, &facts, &gathered),
+        columns::import(&mut cx, &facts, &gathered),
+        rooms::import(&mut cx, &facts, &gathered),
+        pipes::import(&mut cx, &facts, &gathered),
+        ducts::import(&mut cx, &facts, &gathered),
+        framing::import(&mut cx, &facts, &gathered),
+        imported::shaped(&mut cx, &facts, &gathered),
+        cx.swept = sweeps::import(&mut cx, &facts, &gathered),
+        generic::import(&mut cx, &facts, &gathered, &inv),
+        phases::apply(&mut cx, &facts, gathered.phases.as_ref()),
+        systems::colour(&mut cx, &facts, &gathered),
+    );
+    revit.check_progress().map_err(e)?;
     let from = cx.from.clone();
     finish(cx, format!("Revit {release}")).map(|i| (i, from))
 }
@@ -409,6 +452,11 @@ fn unread(cx: &mut Import, inv: &Inventory) {
 
 /// What breaks a rule is left out with the rule (a wall takes its doors and windows along), then the model is checked once more.
 fn finish(mut cx: Import, schema: String) -> Result<Imported, String> {
+    let progress = cx.progress.as_deref();
+    if let Some(p) = progress {
+        p.stage(ui_msg!("Validating Revit elements (including rechecks)"), 0);
+        p.check()?;
+    }
     cx.model.adopt_materials();
     // Each material the model makes of the file's takes its look: its shading colour, and how much shows through it, in percent.
     for (name, look) in &cx.looks {
@@ -424,8 +472,12 @@ fn finish(mut cx: Import, schema: String) -> Result<Imported, String> {
     // A floor whose shape the model refuses keeps its outline, level, and says why.
     let mut unshaped: Vec<(Id, String)> = Vec::new();
     let mut checked = false;
+    let validate = |m: &Model| match progress {
+        Some(p) => m.check_with_progress(p),
+        None => m.check(),
+    };
     for _ in 0..=m.elements.len() {
-        let Err(error) = m.check() else {
+        let Err(error) = validate(m) else {
             checked = true;
             break;
         };
@@ -455,17 +507,29 @@ fn finish(mut cx: Import, schema: String) -> Result<Imported, String> {
         }
     }
     if !checked {
-        m.check()?;
+        validate(m)?;
     }
     // Each imported shape is held to its element as the model now has it, a wall's doors and windows those that came in.
     let shaped: Vec<Id> = m.elements.iter().filter(|(_, e)| e.imported().is_some()).map(|(id, _)| *id).collect();
+    if let Some(p) = progress {
+        p.stage(ui_msg!("Preparing imported Revit shapes"), shaped.len() as u64);
+    }
     for id in shaped {
+        if let Some(p) = progress {
+            p.check()?;
+        }
         let key = bimcraft_core::imported::key(m, id);
         if let Some(key) = key
             && let Some(Some(s)) = m.elements.get_mut(id).and_then(|e| e.imported_mut())
         {
             s.key = key;
         }
+        if let Some(p) = progress {
+            p.step(1);
+        }
+    }
+    if let Some(p) = progress {
+        p.check()?;
     }
     for (id, why) in dropped {
         cx.dropped(id, &why);

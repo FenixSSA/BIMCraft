@@ -59,6 +59,9 @@ pub(crate) fn import(cx: &mut Import, f: &Facts, g: &Gathered) {
     // not change as rooms come in.
     let mut faces: BTreeMap<Guid, Vec<Vec<P2>>> = BTreeMap::new();
     for r in f.of_category(OST_ROOMS) {
+        if cx.cancelled() {
+            return;
+        }
         if !seen.insert(r.id) {
             continue;
         }

@@ -49,8 +49,8 @@ let heading = ui_msg!("Properties");
 ```
 
 `msg!` and `ui_msg!` return the English literal unchanged. Core `msg!` messages enter the project template and are also
-available to interface translators; `ui_msg!` messages enter only the interface template. Markers in the UI enter only
-the interface template. Do not mark user data, JSON field keys or arbitrary diagnostics. A `// TRANSLATORS:` comment
+available to interface translators; `ui_msg!` messages enter only the interface template. Markers in the UI and the Revit
+reader also enter only the interface template. Do not mark user data, JSON field keys or arbitrary diagnostics. A `// TRANSLATORS:` comment
 immediately before a literal becomes an extracted comment. Templates include source references. Test code is excluded.
 The small unnamed English list in `lang.rs` retains historical keys still accepted by translation lookup.
 

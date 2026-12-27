@@ -291,6 +291,9 @@ pub(crate) fn import(cx: &mut Import, f: &Facts, g: &Gathered) {
     let mut made: BTreeMap<(u32, i64), String> = BTreeMap::new();
     let hosts = curtain_hosts(f);
     for r in f.of_category(OST_WALLS) {
+        if cx.cancelled() {
+            return;
+        }
         let who = |why: &str| (r.id, why.to_string());
         let wall = (|| -> Result<(Wall, String), (u32, String)> {
             let copies = g.data.get(&r.id).map(Vec::as_slice).unwrap_or_default();

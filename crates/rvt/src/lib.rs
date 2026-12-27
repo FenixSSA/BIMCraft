@@ -45,7 +45,7 @@ mod walls;
 
 pub use container::{BASIC_FILE_INFO, Limits, Revit};
 pub use error::{Error, Result};
-pub use import::{import, import_path, import_path_with_origins};
+pub use import::{import, import_path, import_path_with_origins, import_path_with_progress};
 
 #[cfg(test)]
 mod tests;
