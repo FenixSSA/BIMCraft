@@ -21,10 +21,10 @@ done
 mkdir -p "$DIR/hicolor/scalable/apps"
 cp "$DIR/bimcraft.svg" "$DIR/hicolor/scalable/apps/$ID.svg"
 
-# macOS draws app icons on Apple's grid, an 824 px body on a 1024 px canvas, where the tile fills
-# 960: shrunk to 824 and centred, it sits as large as the Dock's other icons.
+# On macOS the original tile is inset on a transparent canvas to match the visual size of nearby Dock icons.
+# A 768 px render gives the drawing about seven eighths of its former width without changing the shared artwork.
 MAC="$DIR/bimcraft-macos-1024.png"
-magick "$SRC" -filter Lanczos -resize "$((1024 * 824 / 960))x" -background none -gravity center \
+magick "$SRC" -filter Lanczos -resize 768x -background none -gravity center \
   -extent 1024x1024 -strip "$MAC"
 python3 - "$MAC" "$DIR/bimcraft.icns" <<'EOF'
 import sys
