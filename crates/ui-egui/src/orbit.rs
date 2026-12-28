@@ -4776,6 +4776,12 @@ mod edits {
         assert!(orbit.prepare(&ctx, &session.model, (320, 240), None, true));
         let scene = Arc::clone(&orbit.scene.as_ref().unwrap().1);
         assert!(orbit.prepare(&ctx, &other.model, (320, 240), None, true));
+        // The old mesh stays until the GPU has uploaded the replacement.
+        let pending = orbit.whole.as_ref().unwrap();
+        assert!(Arc::ptr_eq(&pending.model, &other.model));
+        assert!(!Arc::ptr_eq(pending.scene.as_ref().unwrap(), &scene));
+        orbit.whole_ready = true;
+        assert!(orbit.prepare(&ctx, &other.model, (320, 240), None, true));
         let (shown, cached) = orbit.scene.as_ref().unwrap();
         assert!(Arc::ptr_eq(shown, &other.model));
         assert!(!Arc::ptr_eq(cached, &scene));
