@@ -195,12 +195,38 @@ fn view_fit_camera(scene: &Scene, model: &Model, view: Option<Id>, width: u32, h
     scene.fit_from(Camera { lens, ..scene.fit_in(AZIMUTH, ELEVATION, width, height, look) }, look)
 }
 
+/// The scene builder reads the untemplated plant representation and the effective
+/// phase, filter and design options. Camera and other Look settings are applied
+/// to this geometry separately. Keeping the full effective settings here is
+/// conservative when two distinct filters produce the same set of openings.
+fn same_scene_geometry(model: &Model, from: Option<Id>, to: Option<Id>) -> bool {
+    if from == to {
+        return true;
+    }
+    let unchanged = bimcraft_core::graphics::Graphics::default();
+    let graphics = |view: Option<Id>| {
+        view.or_else(|| model.default_3d()).and_then(|id| bimcraft_core::graphics::graphics_of(model, id)).unwrap_or(&unchanged)
+    };
+    let (from, to) = (graphics(from), graphics(to));
+    if from.plants != to.plants {
+        return false;
+    }
+    let (from, to) = (from.resolved(model), to.resolved(model));
+    (from.phase.as_ref(), from.phase_filter.as_ref(), &from.options) == (to.phase.as_ref(), to.phase_filter.as_ref(), &to.options)
+}
+
+fn same_scene_snapshot(before: &Arc<Model>, after: &Arc<Model>, view: Option<Id>) -> bool {
+    Arc::ptr_eq(before, after) || (before.uid == after.uid && view3d::scene_kept_in(before, after, view))
+}
+
 struct SceneJob {
     /// The machine's memory, asked when the whole scene is made afresh.
     memory: Option<Memory>,
     model: Arc<Model>,
     /// The 3D view it is drawn as (none: the default `{3D}`), whose look the mesh is made in and the camera fitted by.
     view: Option<Id>,
+    /// The originating view the core's Scene uses for its incremental geometry.
+    geometry_view: Option<Id>,
     scene: Option<Arc<Scene>>,
     /// The scene of a model before this one, which an edit brings up to date instead of making the whole scene again.
     from: Option<(Arc<Model>, Arc<Scene>)>,
@@ -221,6 +247,7 @@ struct SceneDone {
     heavy: Option<Option<Heavy>>,
     model: Arc<Model>,
     view: Option<Id>,
+    geometry_view: Option<Id>,
     /// The scene of every element, or why it wasn't made: too big for all the memory the machine has.
     scene: Result<Arc<Scene>, String>,
     /// The camera fitted to the scene, when the job asked for one.
@@ -269,6 +296,7 @@ fn patch_scene(job: &SceneJob, cancel: &crate::view_worker::Cancel) -> Result<Op
         heavy: None,
         model: Arc::clone(&job.model),
         view: job.view,
+        geometry_view: job.geometry_view,
         scene: Ok(Arc::clone(base)),
         fitted: None,
         mesh: Some(Ok(Arc::clone(mesh))),
@@ -304,6 +332,7 @@ fn build_scene(job: SceneJob, cancel: &crate::view_worker::Cancel) -> Option<Sce
             heavy,
             model: job.model,
             view: job.view,
+            geometry_view: job.geometry_view,
             scene: Err(h.words()),
             fitted: None,
             mesh: None,
@@ -314,8 +343,10 @@ fn build_scene(job: SceneJob, cancel: &crate::view_worker::Cancel) -> Option<Sce
     }
     let scene = match (job.scene, job.from) {
         (Some(scene), _) => scene,
-        (None, Some((model, scene))) => Arc::new(scene.update_for_view_cancellable(&model, &job.model, job.view, &|| cancel.cancelled())?),
-        (None, None) => Arc::new(Scene::new_for_view_cancellable(&job.model, job.view, &|| cancel.cancelled())?),
+        (None, Some((model, scene))) => {
+            Arc::new(scene.update_for_view_cancellable(&model, &job.model, job.geometry_view, &|| cancel.cancelled())?)
+        }
+        (None, None) => Arc::new(Scene::new_for_view_cancellable(&job.model, job.geometry_view, &|| cancel.cancelled())?),
     };
     if cancel.cancelled() {
         return None;
@@ -354,7 +385,18 @@ fn build_scene(job: SceneJob, cancel: &crate::view_worker::Cancel) -> Option<Sce
     if cancel.cancelled() {
         return None;
     }
-    Some(SceneDone { heavy, model: job.model, view: job.view, scene: Ok(scene), fitted, mesh, patched: None, base: None, shadow })
+    Some(SceneDone {
+        heavy,
+        model: job.model,
+        view: job.view,
+        geometry_view: job.geometry_view,
+        scene: Ok(scene),
+        fitted,
+        mesh,
+        patched: None,
+        base: None,
+        shadow,
+    })
 }
 
 /// How many of their points the 3D view draws at most, unless the user said (Settings > Graphics): on the card, and on the processor.
@@ -684,8 +726,9 @@ pub struct Orbit {
     pub(crate) ppp: f32,
     /// The scene of the model shown last, in the 3D view or a section's.
     pub(crate) scene: Option<(Arc<Model>, Arc<Scene>)>,
-    /// The view whose phase/filter produced `scene`.
+    /// The view this scene is currently drawn in, and the view the core used to build its geometry.
     scene_view: Option<Id>,
+    geometry_view: Option<Id>,
     scene_generation: u64,
     pending_tab: Option<(Pos2, bool)>,
     /// What the model shown needs of a machine with less memory free than that: said over the view, which shows it whole.
@@ -869,6 +912,7 @@ impl Default for Orbit {
             ppp: 1.0,
             scene: None,
             scene_view: None,
+            geometry_view: None,
             scene_generation: 0,
             pending_tab: None,
             heavy: None,
@@ -1475,25 +1519,54 @@ impl Orbit {
         self.placement_drag = None;
     }
 
-    /// Show 3D view `view` of `model` (none: the default `{3D}`). Another view looks as its own graphics say, so the mesh, the
-    /// caps and the picture made for the one before are made again; its scene, which no view's graphics change, is kept. The
-    /// default view named by its id once it is made is the same view.
-    pub(crate) fn show_view(&mut self, model: &Model, view: Option<Id>) {
-        let shown = |v: Option<Id>| {
-            v.filter(|v| matches!(model.elements.get(*v), Some(bimcraft_core::model::Element::View3D(_)))).or_else(|| model.default_3d())
-        };
-        if shown(self.view) == shown(view) {
+    /// Switch views on the same project's latest geometry. Keep only one scene; a
+    /// different look builds its mesh and picker from that scene on a worker.
+    pub(crate) fn show_view(&mut self, model: &Arc<Model>, view: Option<Id>) {
+        let shown = |v: Option<Id>| v.filter(|v| matches!(model.elements.get(*v), Some(Element::View3D(_)))).or_else(|| model.default_3d());
+        let previous = self.view;
+        if shown(previous) == shown(view) {
             return;
         }
         self.view = view;
         self.suspend();
         self.unpatch();
-        self.requested = None;
+
+        let compatible = self.scene.as_ref().is_some_and(|(before, _)| {
+            before.uid == model.uid
+                && same_scene_geometry(before, self.geometry_view, self.scene_view)
+                && same_scene_geometry(model, self.geometry_view, view)
+        });
+        let kept = compatible && self.scene.as_ref().is_some_and(|(before, _)| same_scene_snapshot(before, model, self.scene_view));
+        let same_look = kept
+            && self.scene.as_ref().is_some_and(|(before, _)| Look::of_3d_view(before, self.scene_view) == Look::of_3d_view(model, view));
+
+        if compatible {
+            // If an edit intervened, keep this as the previous snapshot and let
+            // the existing incremental update find the affected geometry.
+            self.scene_view = view;
+            if kept && let Some((seen, _)) = &mut self.scene {
+                *seen = Arc::clone(model);
+            }
+        }
+        if same_look && let Some((seen, Ok(_))) = &mut self.mesh {
+            *seen = Arc::clone(model);
+        } else {
+            let_go(&mut self.mesh, None);
+            let_go(&mut self.shadow, None);
+        }
+        // A cap source is geometry; finished caps also depend on this view's look and box.
+        if !same_scene_geometry(model, previous, view)
+            || self.cap_source.as_ref().is_some_and(|(before, _)| !same_scene_snapshot(before, model, previous))
+        {
+            let_go(&mut self.cap_source, None);
+        } else if let Some((seen, _)) = &mut self.cap_source {
+            *seen = Arc::clone(model);
+        }
+        // A new view can hatch caps at a different scale, even with the same Look.
+        let_go(&mut self.caps, None);
+        let_go(&mut self.picker, None);
+        let_go(&mut self.shown, None);
         self.requested_card = false;
-        self.mesh = None;
-        self.picker = None;
-        self.shown = None;
-        self.caps = None;
         self.caps_requested = None;
         self.cap_worker = None;
     }
@@ -1523,7 +1596,7 @@ impl Orbit {
     /// is nothing to make again, or to wait for.
     fn keep_for_a_new_box(&mut self, model: &Arc<Model>) {
         let Some((before, scene)) = &self.scene else { return };
-        if Arc::ptr_eq(before, model) || !bimcraft_core::view3d::scene_kept_in(before, model, self.view) {
+        if self.scene_view != self.view || Arc::ptr_eq(before, model) || !view3d::scene_kept_in(before, model, self.view) {
             return;
         }
         let scene = Arc::clone(scene);
@@ -1608,8 +1681,7 @@ impl Orbit {
         {
             self.install(done);
         }
-        // A cached scene is reusable only for the same model and the same 3D view.
-        // Different phases/filters can change hosted-opening and wall-join geometry.
+        // show_view has already accepted a compatible scene for this view, if it could keep one.
         let current = self.scene.as_ref().is_some_and(|(m, _)| Arc::ptr_eq(m, model) && self.scene_view == self.view);
         let needs_mesh = card && (!current || !self.mesh.as_ref().is_some_and(|(m, _)| Arc::ptr_eq(m, model)));
         if (!current || needs_mesh || self.camera.is_none())
@@ -1623,32 +1695,23 @@ impl Orbit {
             let memory = bimcraft_core::memory::free()
                 .zip(bimcraft_core::memory::pressure())
                 .map(|(free, p)| Memory { free, room: p.total.saturating_sub(bimcraft_core::memory::used().unwrap_or(0) as u64) });
+            let from = if !current && self.scene_view == self.view && same_scene_geometry(model, self.geometry_view, self.view) {
+                self.base
+                    .clone()
+                    .or_else(|| self.scene.clone())
+                    .or_else(|| self.last.clone())
+                    .filter(|(before, _)| before.uid == model.uid && same_scene_geometry(before, self.geometry_view, self.view))
+            } else {
+                None
+            };
             let job = SceneJob {
                 memory,
                 model: Arc::clone(model),
                 view: self.view,
-                // Do not pass a scene from another view as an already-built scene.
-                scene: self
-                    .scene
-                    .as_ref()
-                    .filter(|(m, _)| Arc::ptr_eq(m, model) && self.scene_view == self.view)
-                    .map(|(_, s)| Arc::clone(s)),
-                // Incremental updates may reuse a scene only when it was built for this same view.
-                // A different phase/filter requires a fresh scene, not an update of the previous view.
-                from: if current {
-                    None
-                } else if self.scene_view == self.view {
-                    self.base.clone().or_else(|| self.scene.clone()).or_else(|| self.last.clone())
-                } else {
-                    None
-                },
-                // An edit on the card is a patch over the scene and mesh made last, while they are of one model
-                // and of this view.
-                patch_over: if current || !needs_mesh || self.camera.is_none() || self.scene_view != self.view {
-                    None
-                } else {
-                    self.patch_base()
-                },
+                geometry_view: if current || from.is_some() { self.geometry_view } else { self.view },
+                scene: self.scene.as_ref().filter(|_| current).map(|(_, scene)| Arc::clone(scene)),
+                patch_over: if !needs_mesh || self.camera.is_none() || from.is_none() { None } else { self.patch_base() },
+                from,
                 width,
                 height,
                 lens,
@@ -1703,7 +1766,7 @@ impl Orbit {
             }
         }
         // The scene before an edit is drawn until the model's own comes.
-        self.camera.is_some() && self.scene.is_some()
+        self.camera.is_some() && self.scene.is_some() && (!card || self.mesh.is_some())
     }
 
     /// The scene and mesh an edit's patch is drawn over: those made last, while the mesh is of the scene's model.
@@ -1757,6 +1820,7 @@ impl Orbit {
             memory: None,
             model: Arc::clone(model),
             view: self.view,
+            geometry_view: self.geometry_view,
             scene: None,
             from: self.base.clone(),
             patch_over: None,
@@ -1838,6 +1902,7 @@ impl Orbit {
         self.extent = scene.bounds();
         self.scene_generation = self.scene_generation.wrapping_add(1);
         self.scene_view = done.view;
+        self.geometry_view = done.geometry_view;
         let_go(&mut self.scene, Some((done.model, scene)));
         let_go(&mut self.last, None);
     }
@@ -4640,6 +4705,83 @@ mod edits {
     use std::time::Duration;
 
     #[test]
+    fn views_share_geometry_but_only_reuse_the_mesh_with_the_same_look() {
+        let mut session = bimcraft_core::engine::Session::new();
+        session.execute("wall", &json!({"points":[[0,0],[5000,0]]})).unwrap();
+        let b = session.execute("duplicate_view", &json!({"view":"{3D}","name":"B"})).unwrap()["id"].as_u64().unwrap();
+        let c = session.execute("duplicate_view", &json!({"view":"{3D}","name":"C"})).unwrap()["id"].as_u64().unwrap();
+        session.execute("graphics", &json!({"view":c,"hide":["walls"]})).unwrap();
+        let d = session.execute("duplicate_view", &json!({"view":"{3D}","name":"D"})).unwrap()["id"].as_u64().unwrap();
+        session.execute("graphics", &json!({"view":d,"plants":"low_poly"})).unwrap();
+        let model = Arc::clone(&session.model);
+        let ctx = egui::Context::default();
+        let mut orbit = Orbit::default();
+        assert!(orbit.prepare(&ctx, &model, (320, 240), None, true));
+        let scene = Arc::clone(&orbit.scene.as_ref().unwrap().1);
+        let mesh = Arc::clone(orbit.mesh.as_ref().unwrap().1.as_ref().unwrap());
+
+        orbit.show_view(&model, Some(b));
+        assert!(orbit.prepare(&ctx, &model, (320, 240), None, true));
+        assert!(Arc::ptr_eq(&scene, &orbit.scene.as_ref().unwrap().1));
+        assert!(Arc::ptr_eq(&mesh, orbit.mesh.as_ref().unwrap().1.as_ref().unwrap()));
+
+        orbit.show_view(&model, Some(c));
+        assert!(orbit.prepare(&ctx, &model, (320, 240), None, true));
+        assert!(Arc::ptr_eq(&scene, &orbit.scene.as_ref().unwrap().1));
+        let filtered = orbit.mesh.as_ref().unwrap().1.as_ref().unwrap();
+        assert!(filtered.triangles() < mesh.triangles());
+
+        orbit.show_view(&model, Some(d));
+        assert!(orbit.prepare(&ctx, &model, (320, 240), None, true));
+        assert!(!Arc::ptr_eq(&scene, &orbit.scene.as_ref().unwrap().1));
+    }
+
+    #[test]
+    fn view_cache_keeps_cut_sources_but_rebuilds_caps_for_the_box_and_phase() {
+        let mut session = bimcraft_core::engine::Session::new();
+        session.execute("wall", &json!({"points":[[0,0],[5000,0]]})).unwrap();
+        let b = session.execute("duplicate_view", &json!({"view":"{3D}","name":"B"})).unwrap()["id"].as_u64().unwrap();
+        let c = session.execute("duplicate_view", &json!({"view":"{3D}","name":"C"})).unwrap()["id"].as_u64().unwrap();
+        session.execute("graphics", &json!({"view":c,"phase":"Existing"})).unwrap();
+        let model = &session.model;
+        let ctx = egui::Context::default();
+        let mut orbit = Orbit::default();
+        let a_cut = ([1000., -300., 0.], [4000., 300., 1800.]);
+        let b_cut = ([1800., -300., 0.], [4000., 300., 1500.]);
+        let first = orbit.caps_for(&ctx, model, a_cut).unwrap();
+        let source = Arc::clone(&orbit.cap_source.as_ref().unwrap().1);
+
+        orbit.show_view(model, Some(b));
+        let shared = orbit.caps_for(&ctx, model, b_cut).unwrap();
+        assert!(Arc::ptr_eq(&source, &orbit.cap_source.as_ref().unwrap().1));
+        assert_ne!(first.caps(), shared.caps());
+        let fresh = build_caps(CapJob { model: Arc::clone(model), view: Some(b), source: None, cut: b_cut }, &Default::default()).unwrap();
+        assert!(!fresh.caps.caps().is_empty());
+        assert_eq!(fresh.caps.caps(), shared.caps());
+
+        orbit.show_view(model, Some(c));
+        assert!(orbit.cap_source.is_none());
+        orbit.caps_for(&ctx, model, b_cut).unwrap();
+        assert!(!Arc::ptr_eq(&source, &orbit.cap_source.as_ref().unwrap().1));
+    }
+
+    #[test]
+    fn view_cache_rebuilds_for_another_project_with_the_same_view_id() {
+        let mut session = bimcraft_core::engine::Session::new();
+        session.execute("wall", &json!({"points":[[0,0],[5000,0]]})).unwrap();
+        let other = bimcraft_core::engine::Session::new();
+        assert_ne!(session.model.uid, other.model.uid);
+        let ctx = egui::Context::default();
+        let mut orbit = Orbit::default();
+        assert!(orbit.prepare(&ctx, &session.model, (320, 240), None, true));
+        let scene = Arc::clone(&orbit.scene.as_ref().unwrap().1);
+        assert!(orbit.prepare(&ctx, &other.model, (320, 240), None, true));
+        let (shown, cached) = orbit.scene.as_ref().unwrap();
+        assert!(Arc::ptr_eq(shown, &other.model));
+        assert!(!Arc::ptr_eq(cached, &scene));
+    }
+
+    #[test]
     fn after_an_edit_the_worker_brings_the_last_scene_up_to_date_and_draws_the_whole_scene_s_picture() {
         let mut s = bimcraft_core::engine::Session::new();
         s.script(
@@ -4661,6 +4803,7 @@ mod edits {
             memory: None,
             model: Arc::clone(&after),
             view: None,
+            geometry_view: None,
             scene: None,
             from: Some((before, scene)),
             patch_over: None,
@@ -4695,6 +4838,7 @@ mod edits {
             memory: Some(memory),
             model: Arc::clone(model),
             view: None,
+            geometry_view: None,
             scene: None,
             from: None,
             patch_over: None,
@@ -4769,6 +4913,7 @@ mod edits {
                 memory: None,
                 model: Arc::clone(&model),
                 view,
+                geometry_view: view,
                 scene: None,
                 from: None,
                 patch_over: None,
@@ -5077,6 +5222,7 @@ mod worker_measurements {
             memory: None,
             model,
             view: None,
+            geometry_view: None,
             scene: None,
             from: None,
             patch_over: None,

@@ -1116,6 +1116,7 @@ pub struct BimApp {
     /// What `element_json` says of the elements the palette has shown, of the model it was found in (`BimApp::elements_json`):
     /// the palette reads it every frame, and a component's room costs its level's room boundaries.
     palette_json: RefCell<Option<KeptJson>>,
+    terrain_properties: Option<properties::TerrainProperties>,
     /// File > Settings, while open, at its page; the settings file, when the app was given one, and what it holds; the
     /// theme it asks for, put in force on the next frame.
     settings_page: Option<settings::Page>,
@@ -2888,6 +2889,7 @@ impl BimApp {
             text_colour: None,
             palette_filter: None,
             palette_json: RefCell::new(None),
+            terrain_properties: None,
             ribbon_peek: false,
             scan_contrast: footer::HIGH_CONTRAST,
             scan_memory_mb: None,
@@ -12498,6 +12500,7 @@ impl BimApp {
             self.bench = Some(bench);
         }
         self.pump(ctx);
+        self.cancel_hidden_terrain_properties();
     }
 
     /// Tab over the plan cycles through what's under the cursor, as in Revit (or moves between a shape's numbers),

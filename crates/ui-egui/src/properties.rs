@@ -36,6 +36,69 @@ use egui::{
 };
 use serde_json::{Value, json};
 
+/// Exact terrain facts belong to one displayed selection in one immutable model.
+pub(crate) struct TerrainProperties {
+    shown: Option<(Weak<Model>, Vec<Id>)>,
+    worker: crate::view_worker::Latest<(Arc<Model>, Vec<Id>), crate::KeptJson>,
+    failed: bool,
+}
+
+impl TerrainProperties {
+    fn new(ctx: Context) -> Self {
+        let worker = crate::view_worker::Latest::new(
+            |(model, ids): (Arc<Model>, Vec<Id>), cancel| {
+                let rooms = Rooms::new(&model);
+                let mut rows = HashMap::new();
+                for id in ids {
+                    if cancel.cancelled() {
+                        return None;
+                    }
+                    rows.insert(id, Arc::new(element_exact(&model, id, &rooms)));
+                }
+                Some((Arc::downgrade(&model), rows))
+            },
+            move || ctx.request_repaint(),
+        );
+        Self { shown: None, worker, failed: false }
+    }
+
+    fn shows(&self, model: &Arc<Model>, ids: &[Id]) -> bool {
+        self.shown.as_ref().is_some_and(|(seen, selection)| seen.as_ptr() == Arc::as_ptr(model) && selection == ids)
+    }
+
+    fn request(&mut self, model: &Arc<Model>, ids: &[Id], missing: Vec<Id>) {
+        if !self.shows(model, ids) {
+            self.worker.request((Arc::clone(model), missing));
+            self.shown = Some((Arc::downgrade(model), ids.to_vec()));
+            self.failed = false;
+        }
+    }
+
+    fn cancel(&mut self) {
+        if self.shown.take().is_some() {
+            self.worker.cancel();
+        }
+    }
+}
+
+/// Terrain's editable scalar fields, available while the solid and its quantities are being worked out.
+fn terrain_fields(model: &Model, id: Id) -> Option<Arc<Value>> {
+    let Some(Element::Toposolid(t)) = model.elements.get(id) else { return None };
+    Some(Arc::new(json!({
+        "category": "toposolid",
+        "level": t.level,
+        "offset": t.offset,
+        "flat_bottom": t.flat_bottom,
+        "flat_top": t.flat_top,
+        "thickness": model.toposolid_thickness(t),
+        "interval": t.interval,
+        "pattern_angle": t.pattern_angle,
+        "smooth": t.smooth,
+        "name": t.name,
+        "host": t.host.and_then(|guid| model.elements.id(guid)),
+    })))
+}
+
 pub(crate) struct RoofSlopeDialog {
     before: Arc<Model>,
     params: Value,
@@ -3178,7 +3241,11 @@ impl BimApp {
 
     /// Whether any of `ids` has another type than `name`, under `key`.
     fn of_another_type(&self, ids: &[Id], key: &str, name: &str) -> bool {
-        self.elements_json(&self.session.model, ids).iter().any(|j| j[key].as_str() != Some(name))
+        let model = &self.session.model;
+        if key == "type" {
+            return self.palette_type_names(model, ids).iter().any(|current| current.as_deref() != Some(name));
+        }
+        self.elements_json(model, ids).iter().any(|j| j[key].as_str() != Some(name))
     }
 
     /// The selection's categories and how many of each.
@@ -3267,11 +3334,29 @@ impl BimApp {
         }
     }
 
-    /// The type the elements the palette shows share, if they do.
-    fn shared_type(&self, m: &Model) -> Option<String> {
-        let names: BTreeSet<String> =
-            self.elements_json(m, &self.palette_ids()).iter().filter_map(|j| j["type"].as_str().map(String::from)).collect();
+    /// The Type Selector and ribbon can read a toposolid's type without building its excavations.
+    fn palette_type_names(&self, model: &Model, ids: &[Id]) -> Vec<Option<String>> {
+        let others: Vec<_> =
+            ids.iter().copied().filter(|id| model.elements.get(*id).is_some_and(|e| !matches!(e, Element::Toposolid(_)))).collect();
+        let facts = if others.is_empty() { Vec::new() } else { self.elements_json(model, &others) };
+        let mut other_rows = facts.iter();
+        ids.iter()
+            .map(|id| match model.elements.get(*id) {
+                Some(Element::Toposolid(t)) => Some(t.type_name.clone()),
+                Some(_) => other_rows.next().and_then(|row| row["type"].as_str().map(String::from)),
+                None => None,
+            })
+            .collect()
+    }
+
+    /// The type the elements share, if they do.
+    fn type_name_in_common(&self, model: &Model, ids: &[Id]) -> Option<String> {
+        let names: BTreeSet<_> = self.palette_type_names(model, ids).into_iter().flatten().collect();
         if names.len() == 1 { names.into_iter().next() } else { None }
+    }
+
+    fn shared_type(&self, model: &Model) -> Option<String> {
+        self.type_name_in_common(model, &self.palette_ids())
     }
 
     /// Whether every tag the palette shows is of no type.
@@ -3344,11 +3429,7 @@ impl BimApp {
             return Some((category, self.shared_type(m).unwrap_or_default(), ids));
         }
         let name = match ids.is_empty() {
-            false => {
-                let names: BTreeSet<String> =
-                    self.elements_json(m, &ids).iter().filter_map(|j| j["type"].as_str().map(String::from)).collect();
-                if names.len() == 1 { names.into_iter().next() } else { None }
-            }
+            false => self.type_name_in_common(m, &ids),
             true => self.types.get(category).cloned().or_else(|| m.default_type(category).map(String::from)),
         };
         Some((category, name?, ids))
@@ -4451,9 +4532,7 @@ impl BimApp {
     pub(crate) fn type_selector(&mut self, ui: &mut Ui, model: &Model, subject: Subject) {
         let (category, mut current) = match subject {
             Subject::Element(id) => match model.elements.get(id) {
-                Some(e) => {
-                    (model.filed_category(e), self.elements_json(model, &[id]).first().and_then(|j| j["type"].as_str().map(String::from)))
-                }
+                Some(e) => (model.filed_category(e), self.type_name_in_common(model, &[id])),
                 None => return,
             },
             Subject::Elements(category) => (category, self.shared_type(model)),
@@ -4860,15 +4939,77 @@ impl BimApp {
         }
     }
 
+    pub(crate) fn cancel_hidden_terrain_properties(&mut self) {
+        let Some(work) = self.terrain_properties.as_ref() else { return };
+        let visible = self.docking.stack_of(crate::dock::Palette::Properties).and_then(crate::dock::Stack::shown)
+            == Some(crate::dock::Palette::Properties)
+            && !self.home.shown
+            && !self.family_doc();
+        if (!visible || !work.shows(&self.session.model, &self.palette_ids()))
+            && let Some(work) = self.terrain_properties.as_mut()
+        {
+            work.cancel();
+        }
+    }
+
+    /// Keeps completed facts only for the selection still on this model and lets the palette show editable scalar fields while it waits.
+    fn exact_terrain_rows(&mut self, ui: &mut Ui, model: &Arc<Model>, ids: &[Id]) -> Option<Vec<Arc<Value>>> {
+        let missing: Vec<Id> = {
+            let kept = self.palette_json.borrow();
+            let rows = kept.as_ref().filter(|(seen, _)| seen.as_ptr() == Arc::as_ptr(model));
+            ids.iter().copied().filter(|id| !rows.is_some_and(|(_, rows)| rows.contains_key(id))).collect()
+        };
+        if missing.is_empty() {
+            return Some(self.elements_json(model, ids));
+        }
+        let work = self.terrain_properties.get_or_insert_with(|| TerrainProperties::new(ui.ctx().clone()));
+        work.request(model, ids, missing);
+        if let Some((seen, result)) = work.worker.take()
+            && seen.as_ptr() == Arc::as_ptr(model)
+            && Arc::ptr_eq(model, &self.session.model)
+        {
+            {
+                let mut kept = self.palette_json.borrow_mut();
+                match kept.as_mut() {
+                    Some((prior, rows)) if prior.as_ptr() == seen.as_ptr() => rows.extend(result),
+                    _ => *kept = Some((seen, result)),
+                }
+            }
+            work.shown = None;
+            return Some(self.elements_json(model, ids));
+        }
+        work.failed |= work.worker.take_error().is_some() || work.worker.start().is_err();
+        if work.failed {
+            ui.label(t("Could not calculate properties."));
+        } else {
+            ui.horizontal(|ui| {
+                ui.spinner();
+                ui.label(t("Calculating…"));
+            });
+        }
+        None
+    }
+
     /// The element's parameters, group by group.
     /// The elements' parameters, group by group: what they share shows, what varies is blank, and cumulative
     /// measurements (Length, Area, Volume, Perimeter, Weight) show their combined total.
     /// An edit changes all of them, in one step.
-    fn parameters(&mut self, ui: &mut Ui, model: &Model, ids: &[Id], rows: &[Row]) {
+    fn parameters(&mut self, ui: &mut Ui, model: &Arc<Model>, ids: &[Id], rows: &[Row]) {
         self.headed.clear();
         let Some(&id) = ids.first() else { return };
         self.callout_reference(ui, model, id);
-        let all = self.elements_json(model, ids);
+        // Ordinary UI harnesses use inline facts, as they do for section geometry.
+        let deferred = !cfg!(test)
+            && Arc::ptr_eq(model, &self.session.model)
+            && ids.iter().all(|id| matches!(model.elements.get(*id), Some(Element::Toposolid(_))));
+        let (all, waiting) = if deferred {
+            match self.exact_terrain_rows(ui, model, ids) {
+                Some(exact) => (exact, false),
+                None => (ids.iter().filter_map(|&id| terrain_fields(model, id)).collect(), true),
+            }
+        } else {
+            (self.elements_json(model, ids), false)
+        };
         let Some(first) = all.first().map(Arc::clone) else { return };
         let v: serde_json::Map<String, Value> = rows
             .iter()
@@ -4889,8 +5030,9 @@ impl BimApp {
         let mut groups: Vec<&'static str> = Vec::new();
         // An image on a sheet or in a section has no level, the one constraint an image has.
         let no_level = first["category"] == "image" && first["level"].is_null();
-        for (g, ..) in rows {
-            if !groups.contains(g) && !(no_level && *g == "Constraints") {
+        let available = |key: &str| !waiting || first.get(key).is_some();
+        for (g, key, ..) in rows {
+            if available(key) && !groups.contains(g) && !(no_level && *g == "Constraints") {
                 groups.push(g);
             }
         }
@@ -4932,7 +5074,7 @@ impl BimApp {
             }
             grid(ui, ("properties", id, group), |ui| {
                 for &(_, key, label, kind) in rows.iter().filter(|r| r.0 == group) {
-                    if !work_plane_row(label, based) {
+                    if !available(key) || !work_plane_row(label, based) {
                         continue;
                     }
                     let val = &v[key];
@@ -5450,10 +5592,7 @@ impl BimApp {
                 // A toposolid's Flat Bottom: ticked, its bottom is level where its lowest point's is now; unticked, it
                 // follows its top again.
                 let (key, val) = match (key, val.as_bool()) {
-                    ("flat", Some(on)) => {
-                        let lowest = ids.first().map(|id| bimcraft_core::element_json(model, *id)["bottom"][0].clone());
-                        ("flat_bottom", if on { lowest.unwrap_or(Value::Null) } else { Value::Null })
-                    }
+                    ("flat", Some(on)) => ("flat_bottom", if on { first["bottom"][0].clone() } else { Value::Null }),
                     (key, _) => (key, val),
                 };
                 let mut p = nested(key, val);
@@ -11191,5 +11330,67 @@ fn shown_category<'m>(model: &'m Model, e: &'m Element) -> &'m str {
     match e {
         Element::Annotation(a) if model.families.get(&a.family).is_some_and(|f| f.is_detail_item()) => "detailitem",
         _ => bimcraft_core::graphics::named_category(model, e),
+    }
+}
+
+#[cfg(test)]
+mod terrain_properties_tests {
+    use super::*;
+    use bimcraft_core::engine::Session;
+    use std::time::{Duration, Instant};
+
+    fn finish(work: &TerrainProperties) -> crate::KeptJson {
+        let start = Instant::now();
+        loop {
+            work.worker.start().unwrap();
+            if let Some(answer) = work.worker.take() {
+                return answer;
+            }
+            assert!(start.elapsed() < Duration::from_secs(5));
+            std::thread::sleep(Duration::from_millis(5));
+        }
+    }
+
+    #[test]
+    fn terrain_facts_follow_the_latest_selection_and_model() {
+        let mut session = Session::new();
+        let a = session.execute("toposolid", &json!({"boundary": [[0, 0], [1000, 0], [1000, 1000], [0, 1000]]})).unwrap()["id"]
+            .as_u64()
+            .unwrap();
+        let b = session.execute("toposolid", &json!({"boundary": [[2000, 0], [4000, 0], [4000, 2000], [2000, 2000]]})).unwrap()["id"]
+            .as_u64()
+            .unwrap();
+        let before = Arc::clone(&session.model);
+        let mut work = TerrainProperties::new(Context::default());
+        work.request(&before, &[a], vec![a]);
+        work.worker.start().unwrap();
+        work.cancel();
+        session.execute("modify", &json!({"ids":[b], "name":"B", "offset": 300})).unwrap();
+        let edited = Arc::clone(&session.model);
+        assert!(!work.shows(&before, &[a]));
+        assert!(work.worker.take().is_none());
+        assert_eq!(terrain_fields(&edited, b).unwrap()["offset"], json!(300.0));
+        work.request(&edited, &[b], vec![b]);
+        let (seen, rows) = finish(&work);
+        assert_eq!(seen.as_ptr(), Arc::as_ptr(&edited));
+        assert_eq!(rows.len(), 1);
+        let exact = element_exact(&edited, b, &Rooms::new(&edited));
+        assert_eq!(rows[&b].as_ref(), &exact);
+        assert!(exact["volume_m3"].as_f64().is_some_and(|x| x > 0.0));
+        assert!(!work.shows(&before, &[b]));
+        assert!(!work.shows(&edited, &[a, b]));
+
+        session.execute("undo", &json!({})).unwrap();
+        let restored = &session.model;
+        assert!(!work.shows(restored, &[b]));
+        work.request(restored, &[a, b], vec![a, b]);
+        let (seen, rows) = finish(&work);
+        assert_eq!(seen.as_ptr(), Arc::as_ptr(restored));
+        assert_eq!(rows.len(), 2);
+        assert_eq!(rows[&b]["offset"], terrain_fields(&before, b).unwrap()["offset"]);
+        let rooms = Rooms::new(restored);
+        for id in [a, b] {
+            assert_eq!(rows[&id].as_ref(), &element_exact(restored, id, &rooms));
+        }
     }
 }

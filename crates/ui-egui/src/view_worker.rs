@@ -125,6 +125,16 @@ impl<I: Send + 'static, O: Send + 'static> Latest<I, O> {
         }
     }
 
+    /// Drops queued and completed work and asks the running request to stop.
+    pub(crate) fn cancel(&self) {
+        if let Ok(mut state) = self.state.lock() {
+            state.current.cancel();
+            state.pending = None;
+            state.ready = None;
+            state.error = None;
+        }
+    }
+
     pub(crate) fn take_error(&self) -> Option<String> {
         self.state.lock().ok()?.error.take()
     }
@@ -200,11 +210,7 @@ impl<I: Send + 'static, O: Send + 'static> Latest<I, O> {
 
 impl<I: Send + 'static, O: Send + 'static> Drop for Latest<I, O> {
     fn drop(&mut self) {
-        if let Ok(mut s) = self.state.lock() {
-            s.current.cancel();
-            s.pending = None;
-            s.ready = None;
-        }
+        self.cancel();
     }
 }
 
@@ -315,5 +321,35 @@ mod tests {
         assert_eq!(Arc::strong_count(&pending), 1);
         release.send(()).unwrap();
         assert!(completion.recv_timeout(Duration::from_secs(5)).unwrap());
+    }
+
+    #[test]
+    fn cancelling_a_running_job_drops_its_result_and_accepts_new_work() {
+        let (entered, enter) = mpsc::channel();
+        let (release, wait) = mpsc::channel();
+        let (done, completion) = mpsc::channel();
+        let worker = Latest::new(
+            move |input, cancel| {
+                if input == 1 {
+                    entered.send(()).unwrap();
+                    wait.recv().unwrap();
+                    assert!(cancel.cancelled());
+                }
+                Some(input)
+            },
+            move || {
+                let _ = done.send(());
+            },
+        );
+        worker.request(1);
+        worker.start().unwrap();
+        enter.recv_timeout(Duration::from_secs(5)).unwrap();
+        worker.cancel();
+        assert!(worker.take().is_none());
+        worker.request(2);
+        release.send(()).unwrap();
+        completion.recv_timeout(Duration::from_secs(5)).unwrap();
+        completion.recv_timeout(Duration::from_secs(5)).unwrap();
+        assert_eq!(worker.take(), Some(2));
     }
 }

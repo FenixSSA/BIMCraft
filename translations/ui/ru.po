@@ -5108,6 +5108,10 @@ msgstr "Вычисляемое значение"
 msgid "Calculated Value…"
 msgstr "Вычисляемое значение…"
 
+#: crates/ui-egui/src/properties.rs:4987
+msgid "Calculating…"
+msgstr "Расчёт…"
+
 #: crates/ui-egui/src/properties.rs:9953
 msgid "Calculation"
 msgstr "Расчёт"
@@ -8999,6 +9003,10 @@ msgstr "Углы"
 #: crates/core/src/materials.rs:29
 msgid "Cost"
 msgstr "Стоимость"
+
+#: crates/ui-egui/src/properties.rs:4983
+msgid "Could not calculate properties."
+msgstr "Не удалось рассчитать свойства."
 
 #: crates/ui-egui/src/editor/document.rs:3900
 #: crates/ui-egui/src/orbit.rs:2796
