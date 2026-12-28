@@ -227,10 +227,45 @@ fn where_over(ring: &[P2], f: impl Fn(P2) -> f64) -> Option<Vec<P2>> {
     (part.len() >= 3 && geom::area(&part).abs() > 1e-6).then_some(part)
 }
 
+/// The plan extent of a ring, compared before intersecting a slab with a cutter.
+struct Extent {
+    min: P2,
+    max: P2,
+}
+
+impl Extent {
+    fn of(ring: &[P2]) -> Self {
+        ring.iter().fold(Self { min: P2(f64::INFINITY, f64::INFINITY), max: P2(f64::NEG_INFINITY, f64::NEG_INFINITY) }, |b, p| Self {
+            min: P2(b.min.0.min(p.0), b.min.1.min(p.1)),
+            max: P2(b.max.0.max(p.0), b.max.1.max(p.1)),
+        })
+    }
+
+    fn of_piece(piece: &[P2]) -> Option<Self> {
+        // split skips its shortest edges. Use the exact test where dropping an edge could reach beyond this box.
+        geom::ring_edges(piece).all(|(a, b)| a.dist(b) > 1e-6).then(|| Self::of(piece))
+    }
+
+    fn meets(&self, other: &Self) -> bool {
+        self.min.0 <= other.max.0 + TOL
+            && other.min.0 <= self.max.0 + TOL
+            && self.min.1 <= other.max.1 + TOL
+            && other.min.1 <= self.max.1 + TOL
+    }
+}
+
 /// What is left of `slab` (its ring convex) once the prism `cutter` is cut out of it.
-fn less(slab: Slab, cutter: &Prism) -> Vec<Slab> {
+fn less(slab: Slab, cutter: &Prism, extent: Option<&Extent>, pieces: &[(Option<Extent>, Vec<P2>)]) -> Vec<Slab> {
     let (ring, low, high) = cutter;
-    let over = topo::inside(&slab.ring, ring);
+    let slab_extent = Extent::of(&slab.ring);
+    if extent.is_some_and(|extent| !slab_extent.meets(extent)) {
+        return vec![slab];
+    }
+    let over: Vec<_> = pieces
+        .iter()
+        .filter(|(bounds, _)| bounds.as_ref().is_none_or(|bounds| slab_extent.meets(bounds)))
+        .filter_map(|(_, piece)| crate::walls::split(slab.ring.clone(), piece).0)
+        .collect();
     if over.is_empty() {
         return vec![slab];
     }
@@ -257,7 +292,11 @@ fn less(slab: Slab, cutter: &Prism) -> Vec<Slab> {
 
 /// `slabs` less every one of `cutters`.
 pub fn cut(slabs: Vec<Slab>, cutters: &[Prism]) -> Vec<Slab> {
-    cutters.iter().fold(slabs, |slabs, cutter| slabs.into_iter().flat_map(|s| less(s, cutter)).collect())
+    cutters.iter().fold(slabs, |slabs, cutter| {
+        let pieces: Vec<_> = crate::walls::convex_pieces(&cutter.0).into_iter().map(|piece| (Extent::of_piece(&piece), piece)).collect();
+        let extent = pieces.iter().all(|(bounds, _)| bounds.is_some()).then(|| Extent::of(&cutter.0));
+        slabs.into_iter().flat_map(|slab| less(slab, cutter, extent.as_ref(), &pieces)).collect()
+    })
 }
 
 /// Where the cutters open toposolid `t`'s top: the edges of the pits in plan, each an edge a cutter made (its own
