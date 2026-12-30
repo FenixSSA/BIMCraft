@@ -4107,16 +4107,13 @@ impl FamilyEditor {
     pub(super) fn zoom_and_pan(&mut self, ui: &Ui, response: &egui::Response, which: Which, view: View) {
         let mut frame = self.views.frames.get(&which).copied().unwrap_or((1.0, (0.0, 0.0)));
         let before = frame;
+        let mut slid = egui::Vec2::ZERO;
         if response.hovered() {
-            let (scroll, pinch, pointer_down) = ui.input(|i| {
-                (
-                    crate::canvas::ViewScroll::read(i),
-                    if cfg!(target_os = "macos") { i.zoom_delta() } else { 1.0 },
-                    i.pointer.any_down() || i.pointer.any_released(),
-                )
-            });
-            let factor = f64::from(scroll.wheel * 0.003).exp() * f64::from(pinch);
-            if !factor.is_nan() && factor != 1.0 {
+            crate::scrolling::over(ui.ctx());
+            let scroll;
+            (slid, scroll) = crate::scrolling::read(ui);
+            let factor = f64::from(scroll * 0.003).exp() * f64::from(ui.input(|i| i.zoom_delta()));
+            if factor.is_finite() && factor != 1.0 {
                 frame.0 = (frame.0 * factor).clamp(0.05, 50.0);
                 // The view's middle moves by what keeps the point under the pointer where it is. The drawing is the pane's size only
                 // up to a cap, so its middle is asked of the view, not of the pane.
@@ -4126,14 +4123,13 @@ impl FamilyEditor {
                     frame.1 = (frame.1.0 + (q.0 - view.cx) * k, frame.1.1 + (q.1 - view.cy) * k);
                 }
             }
-            if !pointer_down {
-                let d = scroll.pan_2d();
-                let scale = view.scale * (frame.0 / before.0);
-                frame.1 = (frame.1.0 - f64::from(d.x) / scale, frame.1.1 + f64::from(d.y) / scale);
+            if ui.input(|i| i.pointer.any_down() || i.pointer.any_released()) {
+                slid = egui::Vec2::ZERO;
             }
         }
-        if response.dragged_by(PointerButton::Middle) {
-            let d = response.drag_delta();
+        let dragged = if response.dragged_by(PointerButton::Middle) { response.drag_delta() } else { egui::Vec2::ZERO };
+        let d = dragged + slid;
+        if d != egui::Vec2::ZERO {
             frame.1 = (frame.1.0 - f64::from(d.x) / view.scale, frame.1.1 + f64::from(d.y) / view.scale);
         }
         if frame != before {

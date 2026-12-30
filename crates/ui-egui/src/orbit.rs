@@ -46,7 +46,7 @@ use bimcraft_core::dims3d;
 use bimcraft_core::geom::{self, P2};
 use bimcraft_core::graphics::{Look, VisualStyle};
 use bimcraft_core::handles::{self, Handle, wall_drag::Stretch};
-use bimcraft_core::model::{Axonometric, Dimension3D, Element, Id, Model, Ref3, TOL, ViewCamera};
+use bimcraft_core::model::{Axonometric, Dimension3D, Element, FaceRole, Id, Model, Ref3, TOL, ViewCamera};
 use bimcraft_core::render::{self, Rgb};
 use bimcraft_core::snap::{self, Found, Kind, Reach, Snaps};
 use bimcraft_core::view3d;
@@ -64,7 +64,7 @@ use egui::{
 };
 use serde_json::json;
 
-use crate::canvas::{PICK, SNAP, ViewScroll, click_modifiers, color};
+use crate::canvas::{PICK, SNAP, click_modifiers, color};
 use crate::icons::Icon;
 use crate::lang::{t, tf};
 use crate::project_tab;
@@ -615,10 +615,13 @@ pub(crate) struct Input {
     pub(crate) rect: Rect,
     pub(crate) ppp: f32,
     pub(crate) size: (u32, u32),
-    /// The pointer over the view (none off it, or over the triad), the wheel's and a pinch's zoom, Shift and Alt (Option on a
-    /// Mac) held, and where the pointer was last, on the view or off it.
+    /// The pointer over the view (none off it, or over the triad), how far two fingers on a trackpad pan it, points
+    /// (`scrolling.rs`), the wheel's and a pinch's zoom, Shift and Alt (Option on a Mac) held, and where the pointer was last, on
+    /// the view or off it.
     pub(crate) hover: Option<Pos2>,
-    scroll: ViewScroll,
+    pub(crate) slid: egui::Vec2,
+    native_turn: Option<bool>,
+    pub(crate) wheel: f32,
     pub(crate) pinch: f32,
     pub(crate) shift: bool,
     pub(crate) alt: bool,
@@ -653,16 +656,23 @@ impl Input {
         modifier: OrbitModifier,
     ) -> Input {
         let side = |v: f32| ((v * ppp).round().max(1.0) as u32).min(MAX_SIDE);
-        let (hover, scroll, pinch, (shift, alt), orbit, latest, focused, frame) = ui.input(|i| {
+        let (slid, wheel) = crate::scrolling::read(ui);
+        let native_turn = crate::scrolling::native_turn(ui.ctx());
+        let (hover, pinch, (shift, alt), orbit, latest, focused, frame) = ui.input(|i| {
             let hover = i.pointer.hover_pos().filter(|_| response.hovered());
             let held = (i.modifiers.shift, i.modifiers.alt);
             let orbit = modifier.held(&i.modifiers);
-            (hover, ViewScroll::read(i), i.zoom_delta(), held, orbit, i.pointer.latest_pos(), i.focused, f64::from(i.stable_dt))
+            (hover, i.zoom_delta(), held, orbit, i.pointer.latest_pos(), i.focused, f64::from(i.stable_dt))
         });
+        if hover.is_some() {
+            crate::scrolling::over_3d(ui.ctx());
+        }
         let motion = device.filter(|_| focused);
-        let scroll = if motion.is_some() { ViewScroll::default() } else { scroll };
+        let (slid, wheel) = if motion.is_some() { (egui::Vec2::ZERO, 0.0) } else { (slid, wheel) };
+        let slid =
+            if native_turn.is_some() && ui.input(|i| i.pointer.any_down() || i.pointer.any_released()) { egui::Vec2::ZERO } else { slid };
         let size = (side(rect.width()), side(rect.height()));
-        Input { rect, ppp, size, hover, scroll, pinch, shift, alt, orbit, latest, asked, house: None, motion, frame }
+        Input { rect, ppp, size, hover, slid, native_turn, wheel, pinch, shift, alt, orbit, latest, asked, house: None, motion, frame }
     }
 
     /// Screen point `p` as a pixel of the picture.
@@ -797,8 +807,6 @@ pub struct Orbit {
     /// A drag under way: whether it orbits (else it pans), where the pointer was last, and the model point it orbits about,
     /// the one under the pointer where it began (none: the target).
     drag: Option<(bool, Pos2, Option<P3>)>,
-    /// Whether the last touch scroll in this view panned and may continue with macOS momentum.
-    trackpad_panned: bool,
     /// The visible selection's centre (`Scene::orbit_pivot`), set by the view for a new drag or a trackpad turn.
     pub(crate) about: Option<P3>,
     /// A selection box being dragged with Shift and the primary button: where it began.
@@ -857,6 +865,12 @@ pub struct Orbit {
     placement_drag: Option<PlacementDrag>,
     /// The door or window the Door or Window tool would place where the cursor is (`openings.rs`).
     opening: Option<openings::OpeningAim>,
+    /// Whether the wall under the pointer doesn't face the section or the elevation the pointer is in.
+    opening_end_on: bool,
+    /// The heights a section's or an elevation's windows can take, kept till the model or the view is another.
+    opening_heights: Option<openings::Heights>,
+    /// The face Place on Face would place on in the section or the elevation the pointer is in, and where on it.
+    placing_face: Option<(Id, FaceRole, P3)>,
     /// The sweep the Wall: Sweep tool would add where the cursor is (`sweeps.rs`).
     sweep: Option<sweeps::SweepAim>,
     /// The eave the Roof: Fascia tool would give or take a fascia where the cursor is (`fascias.rs`).
@@ -964,7 +978,6 @@ impl Default for Orbit {
             asked: None,
             lent: None,
             drag: None,
-            trackpad_panned: false,
             about: None,
             select: None,
             boxed: Vec::new(),
@@ -993,6 +1006,9 @@ impl Default for Orbit {
             dim_witness: None,
             placement_drag: None,
             opening: None,
+            opening_end_on: false,
+            opening_heights: None,
+            placing_face: None,
             sweep: None,
             downspout: None,
             fascia: None,
@@ -1083,7 +1099,7 @@ fn dim_ref(scene: &Scene, cam: &Camera, at: (f64, f64), under: Option<Surface>, 
 }
 
 /// Whether Attach Top/Base takes element `id`: a roof or a floor.
-fn attach_target(m: &Model, id: Id) -> bool {
+pub(crate) fn attach_target(m: &Model, id: Id) -> bool {
     use bimcraft_core::model::Element;
     // A roof or a floor; or the ground, a toposolid of its own, which a wall's base stands on.
     matches!(m.elements.get(id), Some(Element::Roof(_) | Element::Floor(_)))
@@ -2092,12 +2108,24 @@ impl Orbit {
         Some(cam)
     }
 
-    /// `cam` zoomed by the wheel and a pinch, a notch (about 50 points) a fifth, toward what the picture on screen shows under the
-    /// cursor (found in `scene`, the one it was drawn from; none while it is of another model), else toward the cursor.
+    /// `cam` panned by two fingers on a trackpad (turned, with Shift), and zoomed by the wheel and a pinch, a notch (about 50
+    /// points) a fifth, toward what the picture on screen shows under the cursor (found in `scene`, the one it was drawn from; none
+    /// while it is of another model), else toward the cursor.
     /// Then the 3D mouse's cap moves it, and asks for the next frame.
     pub(crate) fn zoom(&self, ctx: &egui::Context, input: &Input, mut cam: Camera, scene: Option<&Scene>) -> Camera {
         if let Some(at) = input.hover {
-            let factor = (f64::from(input.scroll.wheel) * 0.004).exp() * f64::from(input.pinch);
+            if input.slid != egui::Vec2::ZERO {
+                cam = if input.native_turn.unwrap_or(input.shift) {
+                    // As Shift and the middle button's drag does: round what is selected, else the point under the pointer.
+                    let under = || self.picker.as_ref()?.surface(scene, &cam, input.px(at)).map(|s| s.at);
+                    let pivot = self.about.or_else(under).unwrap_or(cam.target);
+                    cam.orbit_about(-f64::from(input.slid.x) * 0.4, f64::from(input.slid.y) * 0.4, pivot)
+                } else {
+                    cam.pan(input.px(at), input.px(at + input.slid))
+                };
+                ctx.request_repaint();
+            }
+            let factor = (f64::from(input.wheel) * 0.004).exp() * f64::from(input.pinch);
             if factor.is_finite() && factor != 1.0 {
                 let factor = factor.clamp(0.2, 5.0);
                 cam = match self.picker.as_ref().and_then(|p| p.surface(scene, &cam, input.px(at))) {
@@ -2135,27 +2163,6 @@ impl Orbit {
         quick: bool,
         scene: Option<&Scene>,
     ) -> Nav {
-        let scroll = input.scroll;
-        if let Some(at) = input.hover
-            && !held
-            && self.drag.is_none()
-            && !ui.input(|i| i.pointer.any_down() || i.pointer.any_released())
-        {
-            if scroll.pan != egui::Vec2::ZERO || scroll.turn != egui::Vec2::ZERO {
-                self.trackpad_panned = scroll.turn == egui::Vec2::ZERO;
-            }
-            let pan = scroll.pan + if self.trackpad_panned { scroll.coast } else { egui::Vec2::ZERO };
-            if pan != egui::Vec2::ZERO {
-                cam = cam.pan(input.px(at), input.px(at + pan));
-            }
-            if scroll.turn != egui::Vec2::ZERO {
-                let pivot = self.about.unwrap_or(cam.target);
-                cam = cam.orbit_about(-f64::from(scroll.turn.x) * 0.4, f64::from(scroll.turn.y) * 0.4, pivot);
-            }
-            if pan != egui::Vec2::ZERO || scroll.turn != egui::Vec2::ZERO {
-                ui.ctx().request_repaint();
-            }
-        }
         if response.drag_started()
             && !held
             && let Some(origin) = ui.input(|i| i.pointer.press_origin())
@@ -2209,7 +2216,12 @@ impl Orbit {
             cam = bimcraft_core::triad::turned(cam, end);
         }
         // The hand, the wheel and the triad take the camera from a glide the view house began.
-        let moving = self.drag.is_some() || scroll.moving() || input.pinch != 1.0 || input.motion.is_some();
+        let moved = self.drag.is_some()
+            || input.slid != egui::Vec2::ZERO
+            || input.wheel != 0.0
+            || input.pinch != 1.0
+            || input.motion.is_some()
+            || input.asked.is_some();
         match input.house {
             Some(crate::view_house::Ask::Look(azimuth, elevation)) => self.turn_to(cam, azimuth, elevation),
             // A drag on the house orbits round the middle of what the view shows, as the hand's does.
@@ -2218,7 +2230,7 @@ impl Orbit {
                 let pivot = self.extent().map_or(cam.target, |(lo, hi)| std::array::from_fn(|i| (lo[i] + hi[i]) / 2.0));
                 cam = cam.orbit_about(-f64::from(d.x) * 0.4, f64::from(d.y) * 0.4, pivot);
             }
-            _ if moving || input.asked.is_some() => self.glide = None,
+            _ if moved => self.glide = None,
             _ => {}
         }
         if let Some(glided) = self.glide_frame(ui) {
@@ -2226,7 +2238,12 @@ impl Orbit {
         }
         self.camera = Some(cam);
         // The hand, the wheel and the 3D mouse have let the camera be.
-        let settled = !moving && self.glide.is_none();
+        let settled = self.drag.is_none()
+            && self.glide.is_none()
+            && input.slid == egui::Vec2::ZERO
+            && input.wheel == 0.0
+            && input.pinch == 1.0
+            && input.motion.is_none();
         Nav { cam, settled, selected_box }
     }
 
@@ -2537,6 +2554,39 @@ impl BimApp {
         self.run("paint", json!({"id": id, "face": face, "material": material}));
     }
 
+    /// Paint or Remove Paint clicked in a section or an elevation on surface `on`, which paint names `face`: empty where it has no
+    /// name for it, none on a cut. A component's face where its family names one, else the element's. Says what it did, as the
+    /// view may not show it: it draws a surface's pattern, not its colour.
+    pub(crate) fn paint_seen(&mut self, m: &Model, on: view3d::Surface, face: Option<&'static str>) {
+        let remove = self.tool == Tool::Unpaint;
+        let Some(face) = face else {
+            let text = t("The section cuts it there, and a cut has no face to paint: click a face it shows beyond the line.");
+            self.status = Status { text: text.into(), error: true, folders: Vec::new() };
+            return;
+        };
+        let before = self.session.history().len();
+        // A face of no form of its family (an adaptive component's, an imported mesh's) takes paint on the whole of it.
+        match m.component_face(on.id, on.at, on.normal).filter(|at| !at.form.is_nil()) {
+            Some(at) => self.paint_component_face(on.id, at, remove),
+            None => self.paint_face(on.id, Some(face).filter(|f| !f.is_empty()), remove),
+        }
+        if self.session.history().len() == before {
+            return;
+        }
+        let text = match self.painting() {
+            _ if remove => t("The paint is off that face.").to_string(),
+            Some(name) if bimcraft_core::render::paint_shows_in_section(&self.session.model, &name) => {
+                tf("Painted with {}.", &[name.as_str()])
+            }
+            Some(name) => tf(
+                "Painted with {}. It has no surface pattern, which is all this view shows of a material: a 3D view shows its color.",
+                &[name.as_str()],
+            ),
+            None => return,
+        };
+        self.status = Status { text, error: false, folders: Vec::new() };
+    }
+
     /// Paint (PT) on component `id`: the face `at` of it clicked takes the material in the Options Bar, painted on the shared
     /// nested instance it is part of where it is one's; with `remove`, that face's paint comes off, or, where it has
     /// none of its own, the whole component's, as Remove Paint took off before.
@@ -2708,9 +2758,9 @@ impl BimApp {
         let flying = self.orbit.fly.is_some() && !self.passive;
         let fly_keys = if flying && !self.keys_taken(ui.ctx()) { crate::fly::Keys::held(ui.ctx()) } else { crate::fly::Keys::default() };
         let fly_look = if flying { crate::fly::look(ui.ctx()) } else { egui::Vec2::ZERO };
-        let fly_wheel = if flying && input.motion.is_none() { ui.input(|i| i.smooth_scroll_delta.y) } else { 0.0 };
-        let input = if flying { Input { scroll: ViewScroll::default(), pinch: 1.0, ..input } } else { input };
-        let Input { ppp, size: (w, h), hover, pinch, shift, latest, asked, .. } = input;
+        let fly_wheel = if flying { input.slid.y + input.wheel } else { 0.0 };
+        let input = if flying { Input { slid: egui::Vec2::ZERO, wheel: 0.0, pinch: 1.0, ..input } } else { input };
+        let Input { ppp, size: (w, h), hover, wheel, pinch, shift, latest, asked, .. } = input;
         let px = |p: Pos2| input.px(p);
         let mut model = self.view_model();
         // A release can arrive while the renderer is still building the previous pointer position.
@@ -2744,11 +2794,13 @@ impl BimApp {
                 self.orbit.placement_drag = Some(drag);
             }
         }
-        // Door and Window: the opening a click would make in the wall under the cursor.
+        // What a click of a tool that picks by the camera would do under the cursor.
         let on_view = hover.filter(|at| rect.contains(*at)).map(px);
         if !placement_captured {
-            self.opening_hover(&model, on_view);
             self.dormer_hover_3d(on_view);
+        }
+        // What it finds is every pane's: a 3D view beside the active view leaves it alone.
+        if !placement_captured && !self.passive {
             self.camera_hover_3d(&model, on_view);
         }
         // Move, Copy, Rotate, Mirror and Level: the point a click takes.
@@ -2840,8 +2892,8 @@ impl BimApp {
             _ => Vec::new(),
         };
         // Place on Face: the Component tool placing a work plane-based family on the face clicked.
-        let placing_on_face = matches!(self.tool, Tool::Component)
-            && (self.placing_sprinkler() || self.placing_valve() || (self.place_on_face && self.placing_on_work_plane()));
+        let placing_on_face =
+            matches!(self.tool, Tool::Component) && (self.placing_sprinkler() || self.placing_valve() || self.placing_on_a_face());
         // Site's points the view shows, and which is selected: read before the view's state is borrowed.
         let shown_points = self.points_in_3d();
         // A sweep or a fascia picked is lit alone, over its wall or its roof (`sweep_edit.rs`, `fascias.rs`), which neither the
@@ -2880,7 +2932,14 @@ impl BimApp {
                 }
             }
         };
-        if elsewhere && o.camera.is_some() && o.drag.is_none() && !input.scroll.moving() && pinch == 1.0 && input.motion.is_none() {
+        if elsewhere
+            && o.camera.is_some()
+            && o.drag.is_none()
+            && input.slid == egui::Vec2::ZERO
+            && wheel == 0.0
+            && pinch == 1.0
+            && input.motion.is_none()
+        {
             o.camera = None;
         }
         // The view stands from the model anew: a camera view where its camera looks from, which needs no fitting; another is
@@ -2947,6 +3006,9 @@ impl BimApp {
         let surface = |picker: &Option<Picker>, cam: &Camera, at: Pos2| picker.as_ref()?.surface(fresh.then_some(scene), cam, px(at));
         // The wheel and a pinch zoom toward what's under the cursor; the 3D mouse moves the camera.
         if !placement_captured {
+            if input.native_turn == Some(true) && input.slid != egui::Vec2::ZERO {
+                o.about = scene.orbit_pivot(&cam, &self.selection);
+            }
             cam = o.zoom(ui.ctx(), &input, cam, fresh.then_some(scene));
         }
         if let Some(fly) = o.fly.as_mut().filter(|_| flying) {
@@ -3132,36 +3194,11 @@ impl BimApp {
         }
         // A selected sweep's end grips (`sweep_edit.rs`): a drag along the wall moves that end, shortening or lengthening it.
         let sweep_grips = sweep_edit::grips(&model, self.sweep_sel.filter(|_| modify));
-        let sweep_grip_at = |cam: &Camera, at: Pos2| {
-            sweep_grips.iter().find(|g| on_screen(cam, rect, ppp, g.at).distance(at) <= crate::section_box::GRIP + 2.0).cloned()
-        };
-        if o.sweep_edit.grip.is_none()
-            && o.grip.is_none()
-            && o.handle.is_none()
-            && o.boxing.is_none()
-            && !held
-            && response.drag_started_by(PointerButton::Primary)
-            && let Some(origin) = ui.input(|i| i.pointer.press_origin())
-            && let Some(g) = sweep_grip_at(&cam, origin)
-        {
-            o.sweep_edit.grip = Some(g);
-        }
-        if sweep_grips.is_empty() {
-            o.sweep_edit.grip = None;
-        }
-        o.sweep_edit.held = match (&o.sweep_edit.grip, latest) {
-            (Some(g), Some(now)) => cam.on_plane(px(now), g.at[2]).map(|q| g.offset_to(q)),
-            _ => None,
-        };
-        let mut sweep_extent = None;
-        if response.drag_stopped()
-            && let (Some(g), Some(to)) = (o.sweep_edit.grip.take(), o.sweep_edit.held.take())
-        {
-            sweep_extent = g.command(to);
-        }
-        o.sweep_edit.hot_grip = (o.sweep_edit.grip.is_none() && o.handle.is_none() && o.drag.is_none())
-            .then(|| hover.and_then(|at| sweep_grip_at(&cam, at)))
-            .flatten();
+        let free = o.grip.is_none() && o.handle.is_none() && o.boxing.is_none() && o.drag.is_none() && !held;
+        let to = |g: &sweep_edit::Grip, at: Pos2| cam.on_plane(px(at), g.at[2]).map(|q| g.offset_to(q));
+        // The drag's state is every pane's: a 3D view beside the active view leaves it alone.
+        let mut drag = || o.sweep_edit.drag(ui, &response, &sweep_grips, free, &|q| on_screen(&cam, rect, ppp, q), &to);
+        let sweep_extent = if self.passive { None } else { drag() };
         o.hot_handle = if o.grip.is_none() && o.boxing.is_none() && o.drag.is_none() && o.handle.is_none() {
             hover.and_then(|at| handle_at(&cam, at)).map(|(h, _)| h)
         } else {
@@ -3296,8 +3333,8 @@ impl BimApp {
                 ui.ctx().request_repaint();
             }
         }
-        // A drag captures the selection's centre when it begins. Trackpad turns use the current selection.
-        if response.drag_started() || input.scroll.turn != egui::Vec2::ZERO {
+        // A drag captures the selection's centre when it begins.
+        if response.drag_started() {
             o.about = scene.orbit_pivot(&cam, &self.selection);
         } else if !response.dragged() {
             o.about = None;
@@ -4345,7 +4382,6 @@ impl BimApp {
                     self.site_click_3d(q, reach);
                 }
             }
-            Some(_) if matches!(self.tool, Tool::Door | Tool::Window) => self.place_opening_3d(),
             Some(on) if self.tool == Tool::DormerCut => self.dormer_cut_click(on.is_some()),
             Some(_) if by_camera::picks_by_camera(&self.tool) => self.camera_click(None),
             Some(_) if arraying => {}
@@ -4415,11 +4451,9 @@ impl BimApp {
         if patched {
             self.open_work_plane();
         }
-        // The opening the Door or Window tool would place, as a shadow.
-        self.paint_opening(&p, &screen);
         self.paint_dormer_cut(&p, &screen);
-        self.paint_by_camera(&p, &screen, true);
-        self.paint_sweep_edit(ui, &p, &screen, hover, true);
+        self.paint_by_camera(&p, &screen, !self.passive);
+        self.paint_sweep_edit(ui, &p, &screen, Some(&(&cam).into()));
         let marks = self.connector_marks(ui, &model, hovered, None, &|q| Some(screen(q)).filter(|at| at.is_finite()));
         crate::connectors::paint(&p, &marks, hover);
         // The edit tool's point, the shadow of what it would move and the line to it; on a plane facing the camera, a word saying so.
